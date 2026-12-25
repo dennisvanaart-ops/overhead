@@ -94,6 +94,10 @@ export default function Home() {
         </div>
       </header>
 
+      <div className="px-6 py-1 text-[10px] text-gray-500 text-right">
+        Vliegtuigdata: <a className="underline" href="https://adsb.fi/">adsb.fi</a>
+        {" · reserve: "}<a className="underline" href="https://www.adsb.lol/">adsb.lol</a>
+      </div>
       {/* Primary aircraft or empty state */}
       <main className="flex-1">
         {primary ? (
