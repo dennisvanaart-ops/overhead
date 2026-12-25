@@ -1,7 +1,7 @@
 /**
- * adsb.lol API client
+ * ADS-B aircraft position client: adsb.fi primary, adsb.lol limited reserve
  *
- * Endpoint: GET https://api.adsb.lol/v2/lat/{lat}/lon/{lon}/dist/{nm}
+ * Endpoint: GET https://opendata.adsb.fi/api/v3/lat/{lat}/lon/{lon}/dist/{nm}
  * - dist is in nautical miles (1 km ≈ 0.53996 nm)
  * - No authentication required
  * - Free, community-run ADS-B aggregator
@@ -20,8 +20,6 @@
 
 import type { Aircraft } from "@/types/aircraft";
 
-const ADSB_BASE_URL = "https://api.adsb.lol/v2";
-const REQUEST_TIMEOUT = 10_000;
 const KM_TO_NM = 0.539957;
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -73,6 +71,7 @@ interface AdsbAc {
   on_ground?: boolean;
   ownOp?: string;      // operator
   category?: string;
+  seen_pos?: number; // age of reported position in seconds
 }
 
 interface AdsbResponse {
@@ -406,66 +405,150 @@ export async function fetchRoute(callsign: string, lat: number, lon: number): Pr
 // Public API
 // ────────────────────────────────────────────────────────────────────────────
 
-export async function fetchNearbyAircraft(
-  lat: number,
-  lon: number,
-  radiusKm: number = 50
-): Promise<Aircraft[]> {
-  const nm = Math.round(radiusKm * KM_TO_NM);
-  const url = `${ADSB_BASE_URL}/lat/${lat.toFixed(4)}/lon/${lon.toFixed(4)}/dist/${nm}`;
 
+export type PositionSource = "adsb.fi" | "adsb.lol";
+export interface NearbySnapshot {
+  aircraft: Aircraft[];
+  source: PositionSource;
+  sourceUrl: string;
+  observedAt: string;
+}
+
+const POSITION_PROVIDERS = {
+  "adsb.fi": { base: "https://opendata.adsb.fi/api/v3", home: "https://adsb.fi/", intervalMs: 2000 },
+  // Keyless adsb.lol permits 500 per day. At most 432/day on a single server,
+  // only when the independent primary provider is unavailable.
+  "adsb.lol": { base: "https://api.adsb.lol/v2", home: "https://www.adsb.lol/", intervalMs: 200_000 },
+} as const;
+const positionState: Record<PositionSource, { nextAt: number; backoffUntil: number }> = {
+  "adsb.fi": { nextAt: 0, backoffUntil: 0 },
+  "adsb.lol": { nextAt: 0, backoffUntil: 0 },
+};
+const POSITION_CACHE_MS = 15_000;
+const positionCache = new Map<string, { snapshot: NearbySnapshot; expires: number }>();
+const positionInFlight = new Map<string, Promise<NearbySnapshot>>();
+
+function providerRetryMs(response: Response, defaultMs: number): number {
+  const header = response.headers.get("retry-after");
+  if (!header) return defaultMs;
+  const seconds = Number(header);
+  const ms = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(header) - Date.now();
+  return Number.isFinite(ms) ? Math.max(defaultMs, ms) : defaultMs;
+}
+
+function readAircraft(data: unknown, lat: number, lon: number, radiusKm: number): Aircraft[] {
+  if (!data || typeof data !== "object" || !Array.isArray((data as AdsbResponse).ac)) {
+    throw new AdsbError("INVALID_RESPONSE", ERROR_MESSAGES.INVALID_RESPONSE);
+  }
+  const timestamp = (data as AdsbResponse).now;
+  if (typeof timestamp === "number") {
+    const millis = timestamp < 1e12 ? timestamp * 1000 : timestamp;
+    if (Date.now() - millis > 60_000 || millis - Date.now() > 60_000) {
+      throw new AdsbError("INVALID_RESPONSE", "Vliegtuigposities zijn niet actueel.");
+    }
+  }
+  return (data as Required<Pick<AdsbResponse, "ac">>).ac
+    .filter((ac) => ac && typeof ac.hex === "string" && /^~?[0-9a-f]{6}$/i.test(ac.hex)
+      && validPosition(ac.lat, ac.lon)
+      && (ac.seen_pos === undefined || (typeof ac.seen_pos === "number" && ac.seen_pos >= 0 && ac.seen_pos <= 60))
+      && (ac.flight === undefined || typeof ac.flight === "string"))
+    .map(normalise)
+    .filter((a) => !a.onGround && a.latitude != null && a.longitude != null
+      && distance(lat, lon, a.latitude, a.longitude) <= radiusKm + 0.1);
+}
+
+async function requestPositions(source: PositionSource, lat: number, lon: number, radiusKm: number): Promise<NearbySnapshot> {
+  const config = POSITION_PROVIDERS[source], state = positionState[source];
+  const now = Date.now();
+  if (state.backoffUntil > now) throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
+  const wait = Math.max(0, state.nextAt - now);
+  // Never queue a large burst or use the emergency source to defeat its quota.
+  if (wait > (source === "adsb.fi" ? 3000 : 0)) throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
+  state.nextAt = now + wait + config.intervalMs;
+  if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+  if (state.backoffUntil > Date.now()) throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
+
+  const nm = Math.min(250, Math.ceil(radiusKm * KM_TO_NM));
+  const url = `${config.base}/lat/${lat.toFixed(4)}/lon/${lon.toFixed(4)}/dist/${nm}`;
   let response: Response;
   try {
     response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT),
+      headers: { Accept: "application/json", "User-Agent": "Overhead/1.2 (+https://github.com/dennisvanaart-ops/overhead)" },
+      signal: AbortSignal.timeout(6000),
+      cache: "no-store",
+      redirect: "error",
     });
-  } catch (err) {
-    if (err instanceof DOMException && err.name === "TimeoutError") {
-      console.error(`[adsb.lol] Timeout na ${REQUEST_TIMEOUT}ms`);
-      throw new AdsbError("TIMEOUT", ERROR_MESSAGES["TIMEOUT"]);
-    }
-    console.error(`[adsb.lol] Netwerkfout:`, err);
-    throw new AdsbError("NETWORK", ERROR_MESSAGES["NETWORK"]);
+  } catch (error) {
+    state.backoffUntil = Date.now() + 30_000;
+    console.warn(`[${source}] Positiebron niet bereikbaar`);
+    throw new AdsbError(error instanceof DOMException && error.name === "TimeoutError" ? "TIMEOUT" : "NETWORK", ERROR_MESSAGES.NETWORK);
   }
-
-  if (response.status === 429) {
-    console.warn(`[adsb.lol] Rate limit bereikt`);
-    throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES["RATE_LIMIT"]);
+  if (response.status === 429 || response.status === 403) {
+    state.backoffUntil = Date.now() + providerRetryMs(response, source === "adsb.lol" ? 24 * 60 * 60_000 : (response.status === 403 ? 24 * 60 * 60_000 : 60_000));
+    console.warn(`[${source}] HTTP ${response.status}; respecteren wachttijd databron`);
+    throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
   }
-
   if (!response.ok) {
-    console.error(`[adsb.lol] HTTP ${response.status} van ${url}`);
-    throw new AdsbError("SERVER_ERROR", ERROR_MESSAGES["SERVER_ERROR"]);
+    state.backoffUntil = Date.now() + (response.status >= 500 ? 30_000 : 60 * 60_000);
+    console.warn(`[${source}] HTTP ${response.status}`);
+    throw new AdsbError("SERVER_ERROR", ERROR_MESSAGES.SERVER_ERROR);
   }
-
-  let data: AdsbResponse;
   try {
-    data = await response.json();
-  } catch {
-    console.error(`[adsb.lol] Ongeldige JSON response`);
-    throw new AdsbError("INVALID_RESPONSE", ERROR_MESSAGES["INVALID_RESPONSE"]);
+    const aircraft = readAircraft(await response.json(), lat, lon, radiusKm);
+    return { aircraft, source, sourceUrl: config.home, observedAt: new Date().toISOString() };
+  } catch (error) {
+    state.backoffUntil = Date.now() + 30_000;
+    if (error instanceof AdsbError) throw error;
+    throw new AdsbError("INVALID_RESPONSE", ERROR_MESSAGES.INVALID_RESPONSE);
   }
+}
 
-  if (!Array.isArray(data.ac)) {
-    return [];
+export async function fetchNearbySnapshot(lat: number, lon: number, radiusKm = 50): Promise<NearbySnapshot> {
+  if (!validPosition(lat, lon) || !Number.isFinite(radiusKm) || radiusKm < 1 || radiusKm > 463) {
+    throw new AdsbError("INVALID_RESPONSE", "Ongeldige positie of straal.");
   }
-
-  const aircraft = data.ac
-    .map(normalise)
-    .filter(
-      (a) =>
-        a.latitude !== null &&
-        a.longitude !== null &&
-        !a.onGround
-    );
-
-  // Prefetch public aircraft routes in one compliant batch while the radar continues.
-  // Limit to the first fifty aircraft; individual displayed callsigns can also enqueue.
-  for (const a of aircraft.slice(0, MAX_BATCH)) {
-    if (a.callsign && a.latitude != null && a.longitude != null) {
-      enqueueRoute(a.callsign, a.latitude, a.longitude, a.icao24);
+  // Exact same area combines concurrent calls; short cache expires rather than
+  // returning obsolete positions as live to the existing Nest client.
+  const key = `${lat.toFixed(4)}:${lon.toFixed(4)}:${radiusKm}`;
+  const cached = positionCache.get(key);
+  if (cached && cached.expires > Date.now()) return cached.snapshot;
+  const running = positionInFlight.get(key);
+  if (running) return running;
+  if (positionInFlight.size >= 4) throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
+  const task = (async () => {
+    let snapshot: NearbySnapshot;
+    try {
+      snapshot = await requestPositions("adsb.fi", lat, lon, radiusKm);
+    } catch (primaryError) {
+      // Only fall back after failure or a provider-issued backoff. A local
+      // request burst must not turn into additional traffic at the other source.
+      if (positionState["adsb.fi"].backoffUntil <= Date.now()) throw primaryError;
+      try {
+        snapshot = await requestPositions("adsb.lol", lat, lon, radiusKm);
+      } catch {
+        throw primaryError;
+      }
     }
-  }
-  return aircraft;
+    positionCache.delete(key);
+    positionCache.set(key, { snapshot, expires: Date.now() + POSITION_CACHE_MS });
+    while (positionCache.size > 64) {
+      const oldest = positionCache.keys().next().value;
+      if (oldest === undefined) break;
+      positionCache.delete(oldest);
+    }
+    for (const a of snapshot.aircraft.slice(0, MAX_BATCH)) {
+      if (a.callsign && a.latitude != null && a.longitude != null) {
+        enqueueRoute(a.callsign, a.latitude, a.longitude, a.icao24);
+      }
+    }
+    return snapshot;
+  })();
+  positionInFlight.set(key, task);
+  try { return await task; }
+  finally { positionInFlight.delete(key); }
+}
+
+// Preserve the original exported helper for any existing server clients.
+export async function fetchNearbyAircraft(lat: number, lon: number, radiusKm = 50): Promise<Aircraft[]> {
+  return (await fetchNearbySnapshot(lat, lon, radiusKm)).aircraft;
 }
