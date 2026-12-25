@@ -18,24 +18,11 @@
  *   verticalRate : m/s
  */
 
-import { Aircraft } from "@/types/aircraft";
+import type { Aircraft } from "@/types/aircraft";
 
 const ADSB_BASE_URL = "https://api.adsb.lol/v2";
-const ADSB_ROUTE_URL = "https://api.adsb.lol/api/0/route";
 const REQUEST_TIMEOUT = 10_000;
-const ROUTE_TIMEOUT = 5_000;
 const KM_TO_NM = 0.539957;
-
-// Server-side route cache: callsign → {departure, arrival, cachedAt}
-const ROUTE_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minuten
-
-interface RouteCacheEntry {
-  departureAirport: string | null;
-  arrivalAirport: string | null;
-  cachedAt: number;
-}
-
-const routeCache = new Map<string, RouteCacheEntry>();
 
 // ────────────────────────────────────────────────────────────────────────────
 // Error types
@@ -140,64 +127,279 @@ function normalise(ac: AdsbAc): Aircraft {
 export interface RouteResult {
   departureAirport: string | null;
   arrivalAirport: string | null;
+  routeSource?: "adsb.im" | "adsbdb" | null;
 }
 
-/**
- * Haalt vertrek- en aankomstluchthaven op voor een callsign.
- *
- * Endpoint: GET https://api.adsb.lol/api/0/route/{callsign}/{lat}/{lon}
- * Response: { airport_codes: "EHAM-LEMD" | "unknown", ... }
- *
- * Resultaten worden 5 minuten gecached per callsign.
- * Geeft altijd een RouteResult terug (nulls bij ontbreking/fout).
- */
-export async function fetchRoute(
-  callsign: string,
-  lat: number,
-  lon: number
-): Promise<RouteResult> {
-  const key = callsign.trim().toUpperCase();
-  if (!key) return { departureAirport: null, arrivalAirport: null };
+type RouteCacheEntry = { result: RouteResult; expires: number };
+type RoutePlane = { callsign: string; lat: number; lng: number; icao?: string };
 
-  // Cache check
-  const cached = routeCache.get(key);
-  if (cached && Date.now() - cached.cachedAt < ROUTE_CACHE_TTL_MS) {
-    return { departureAirport: cached.departureAirport, arrivalAirport: cached.arrivalAirport };
+// ADSB.im requires a contactable User-Agent, non-commercial use, HTTP,
+// and collecting callsigns for at least 30 seconds before a routeset POST.
+// Requests contain only public aircraft positions, never the viewer's location.
+const ROUTE_URL = "http://adsb.im/api/0/routeset";
+const ROUTE_AGENT = "Overhead/1.1 (+https://github.com/dennisvanaart-ops/overhead)";
+const ROUTE_WINDOW_MS = 35_000;
+const ROUTE_TTL_MS = 5 * 60_000;
+const UNKNOWN_TTL_MS = 2 * 60_000;
+const MAX_BATCH = 50;
+const primaryCache = new Map<string, RouteCacheEntry>();
+const fallbackCache = new Map<string, RouteCacheEntry>();
+const queue = new Map<string, RoutePlane & { touchedAt: number }>();
+const inBatch = new Set<string>();
+const fallbackInFlight = new Map<string, Promise<RouteResult>>();
+let batchTimer: ReturnType<typeof setTimeout> | null = null;
+let batchRunning = false;
+let batchBackoffUntil = 0;
+let fallbackBackoffUntil = 0;
+let fallbackRequests: number[] = [];
+
+function unknownRoute(): RouteResult {
+  return { departureAirport: null, arrivalAirport: null, routeSource: null };
+}
+
+function callsignKey(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const key = value.trim().toUpperCase();
+  return /^[A-Z0-9]{2,12}$/.test(key) ? key : "";
+}
+
+function validPosition(lat: unknown, lon: unknown): boolean {
+  return typeof lat === "number" && Number.isFinite(lat) && Math.abs(lat) <= 90 &&
+    typeof lon === "number" && Number.isFinite(lon) && Math.abs(lon) <= 180;
+}
+
+function cacheGet(cache: Map<string, RouteCacheEntry>, key: string): RouteResult | undefined {
+  const entry = cache.get(key);
+  if (!entry || entry.expires <= Date.now()) {
+    cache.delete(key);
+    return undefined;
   }
+  return entry.result;
+}
 
-  const url = `${ADSB_ROUTE_URL}/${encodeURIComponent(key)}/${lat.toFixed(4)}/${lon.toFixed(4)}`;
+function cacheSet(cache: Map<string, RouteCacheEntry>, key: string, result: RouteResult, expiry?: number) {
+  const ttl = result.departureAirport && result.arrivalAirport ? ROUTE_TTL_MS : UNKNOWN_TTL_MS;
+  cache.delete(key);
+  cache.set(key, { result, expires: Math.min(Date.now() + ttl, expiry ?? Infinity) });
+  // Small, temporary in-process caches; no route database or bulk publication.
+  if (cache.size > 512) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+}
 
-  let data: { airport_codes?: string } | null = null;
+function airportCode(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const code = value.trim().toUpperCase();
+  return /^[A-Z0-9]{3,4}$/.test(code) ? code : null;
+}
+
+function pair(codes: unknown, routeSource: "adsb.im" | "adsbdb"): RouteResult {
+  if (typeof codes !== "string") return unknownRoute();
+  const parts = codes.split("-");
+  // Never guess a current leg from an ambiguous multi-stop route.
+  if (parts.length !== 2) return unknownRoute();
+  const departureAirport = airportCode(parts[0]);
+  const arrivalAirport = airportCode(parts[1]);
+  if (!departureAirport || !arrivalAirport || departureAirport === arrivalAirport) return unknownRoute();
+  return { departureAirport, arrivalAirport, routeSource };
+}
+
+interface BatchRoute {
+  callsign?: string;
+  airport_codes?: string;
+  _airport_codes_iata?: string;
+  current_leg?: string;
+  current_leg_expires?: number;
+  plausible?: boolean | number;
+}
+
+// The provider supplies inferred routes, not guaranteed flight plans.
+// Only show routes that the provider judged plausible for the transmitted position.
+export function parseBatchRoute(row: unknown, now = Date.now()): RouteResult {
+  if (!row || typeof row !== "object") return unknownRoute();
+  const item = row as BatchRoute;
+  if (item.plausible !== true && item.plausible !== 1) return unknownRoute();
+  if (item.current_leg && typeof item.current_leg_expires === "number" &&
+      item.current_leg_expires * 1000 > now) {
+    const current = pair(item.current_leg, "adsb.im");
+    if (current.departureAirport) return current;
+  }
+  const route = pair(item.airport_codes, "adsb.im");
+  if (route.departureAirport) return route;
+  return pair(item._airport_codes_iata, "adsb.im");
+}
+
+function scheduleBatch() {
+  if (batchTimer || batchRunning || !queue.size) return;
+  const delay = Math.max(ROUTE_WINDOW_MS, batchBackoffUntil - Date.now());
+  batchTimer = setTimeout(() => {
+    batchTimer = null;
+    void flushBatch();
+  }, delay);
+  // Node service runs continuously; do not keep a build/test process alive solely for a route job.
+  (batchTimer as unknown as { unref?: () => void }).unref?.();
+}
+
+function enqueueRoute(callsign: unknown, lat: number, lon: number, icao?: string) {
+  const key = callsignKey(callsign);
+  if (!key || !validPosition(lat, lon) || cacheGet(primaryCache, key) || inBatch.has(key)) return;
+  if (!queue.has(key) && queue.size >= 100) {
+    for (const [cs, item] of queue) {
+      if (Date.now() - item.touchedAt > 120_000) queue.delete(cs);
+    }
+    if (queue.size >= 100) return;
+  }
+  queue.set(key, {
+    callsign: key,
+    touchedAt: Date.now(),
+    lat: Math.round(lat * 10_000) / 10_000,
+    lng: Math.round(lon * 10_000) / 10_000,
+    ...(typeof icao === "string" && /^[0-9a-f]{6}$/i.test(icao) ? { icao: icao.toLowerCase() } : {}),
+  });
+  scheduleBatch();
+}
+
+function retryWait(response: Response, defaultMs: number): number {
+  const header = response.headers.get("retry-after");
+  if (!header) return defaultMs;
+  const seconds = Number(header);
+  const ms = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(header) - Date.now();
+  return Number.isFinite(ms) ? Math.max(defaultMs, Math.min(24 * 60 * 60_000, ms)) : defaultMs;
+}
+
+async function flushBatch() {
+  if (batchRunning || !queue.size) return;
+  for (const [cs, item] of queue) {
+    if (Date.now() - item.touchedAt > 120_000) queue.delete(cs);
+  }
+  if (!queue.size) return;
+  batchRunning = true;
+  const planes: RoutePlane[] = [...queue.values()].slice(0, MAX_BATCH).map(({ touchedAt: _touchedAt, ...plane }) => plane);
+  for (const plane of planes) {
+    queue.delete(plane.callsign);
+    inBatch.add(plane.callsign);
+  }
   try {
-    const res = await fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(ROUTE_TIMEOUT),
+    const res = await fetch(ROUTE_URL, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json", "User-Agent": ROUTE_AGENT },
+      body: JSON.stringify({ planes }),
+      signal: AbortSignal.timeout(8_000),
+      redirect: "error",
+      cache: "no-store",
     });
-    if (res.ok) {
-      data = await res.json();
-    } else {
-      console.warn(`[adsb.lol route] HTTP ${res.status} voor callsign ${key}`);
+    if (!res.ok) {
+      batchBackoffUntil = Date.now() + retryWait(res, res.status === 403 ? 30 * 60_000 : res.status === 429 ? 10 * 60_000 : 2 * 60_000);
+      console.warn(`[adsb.im route] HTTP ${res.status}; batching gepauzeerd`);
+      return;
     }
-  } catch (err) {
-    console.warn(`[adsb.lol route] Fout voor callsign ${key}:`, err instanceof Error ? err.message : err);
-  }
-
-  let departureAirport: string | null = null;
-  let arrivalAirport: string | null = null;
-
-  if (data?.airport_codes && data.airport_codes !== "unknown") {
-    const parts = data.airport_codes.split("-");
-    departureAirport = parts[0] || null;
-    arrivalAirport = parts[parts.length - 1] || null;
-    // Als vertrek en aankomst gelijk zijn, was de split ongeldig
-    if (departureAirport === arrivalAirport) {
-      departureAirport = null;
-      arrivalAirport = null;
+    const data: unknown = await res.json();
+    if (!Array.isArray(data)) throw new Error("Onverwachte route-response");
+    const results = new Map<string, BatchRoute>();
+    for (const row of data) {
+      if (!row || typeof row !== "object") continue;
+      const key = callsignKey((row as BatchRoute).callsign);
+      if (key && inBatch.has(key)) results.set(key, row as BatchRoute);
     }
+    let plausible = 0;
+    for (const plane of planes) {
+      const row = results.get(plane.callsign);
+      const result = parseBatchRoute(row);
+      const expiry = row?.current_leg_expires;
+      const expires = typeof expiry === "number" && expiry * 1000 > Date.now() ? expiry * 1000 : undefined;
+      cacheSet(primaryCache, plane.callsign, result, expires);
+      if (result.departureAirport) plausible++;
+    }
+    console.info(`[adsb.im route] ${plausible}/${planes.length} plausibele routes`);
+  } catch (error) {
+    batchBackoffUntil = Date.now() + 2 * 60_000;
+    console.warn("[adsb.im route] Tijdelijk niet bereikbaar:", error instanceof Error ? error.message : "onbekende fout");
+  } finally {
+    for (const plane of planes) inBatch.delete(plane.callsign);
+    batchRunning = false;
+    scheduleBatch();
   }
+}
 
-  routeCache.set(key, { departureAirport, arrivalAirport, cachedAt: Date.now() });
-  return { departureAirport, arrivalAirport };
+interface DirectoryAirport {
+  icao_code?: string;
+  iata_code?: string;
+  latitude?: number;
+  longitude?: number;
+}
+interface DirectoryRoute {
+  callsign?: string;
+  callsign_icao?: string;
+  callsign_iata?: string;
+  origin?: DirectoryAirport;
+  midpoint?: DirectoryAirport;
+  destination?: DirectoryAirport;
+}
+function distance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const rad = Math.PI / 180;
+  const a = Math.sin((lat2 - lat1) * rad / 2) ** 2 +
+    Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin((lon2 - lon1) * rad / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(Math.max(0, Math.min(1, a))));
+}
+
+// A callsign directory is a scheduled-route estimate only. A conservative
+// geographic check avoids showing a route that clearly cannot fit this flight.
+export function parseDirectoryRoute(body: unknown, key: string, lat: number, lon: number): RouteResult {
+  if (!body || typeof body !== "object" || !validPosition(lat, lon)) return unknownRoute();
+  const route = (body as { response?: { flightroute?: DirectoryRoute } }).response?.flightroute;
+  if (!route || route.midpoint || !route.origin || !route.destination) return unknownRoute();
+  if (![route.callsign, route.callsign_icao, route.callsign_iata].some(c => callsignKey(c) === key)) return unknownRoute();
+  const a = route.origin, b = route.destination;
+  if (!validPosition(a.latitude, a.longitude) || !validPosition(b.latitude, b.longitude)) return unknownRoute();
+  const length = distance(a.latitude!, a.longitude!, b.latitude!, b.longitude!);
+  const via = distance(a.latitude!, a.longitude!, lat, lon) + distance(lat, lon, b.latitude!, b.longitude!);
+  if (length < 10 || via > length + Math.max(120, length * 0.15)) return unknownRoute();
+  return pair(`${airportCode(a.icao_code) ?? airportCode(a.iata_code) ?? ""}-${airportCode(b.icao_code) ?? airportCode(b.iata_code) ?? ""}`, "adsbdb");
+}
+
+async function lookupDirectory(key: string, lat: number, lon: number): Promise<RouteResult> {
+  const cached = cacheGet(fallbackCache, key);
+  if (cached) return cached;
+  const running = fallbackInFlight.get(key);
+  if (running) return running;
+  // Only conventional airline callsigns, modest rate and no automated scraping/bulk storage.
+  if (!/^[A-Z]{3}[0-9][A-Z0-9]{0,5}$/.test(key) || Date.now() < fallbackBackoffUntil) return unknownRoute();
+  fallbackRequests = fallbackRequests.filter(t => Date.now() - t < 60_000);
+  if (fallbackRequests.length >= 10 || fallbackInFlight.size >= 4) return unknownRoute();
+  fallbackRequests.push(Date.now());
+  const task = (async () => {
+    let result = unknownRoute();
+    try {
+      const res = await fetch(`https://api.adsbdb.com/v0/callsign/${encodeURIComponent(key)}`, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(3_500),
+        cache: "no-store",
+        redirect: "error",
+      });
+      if (res.ok) {
+        result = parseDirectoryRoute(await res.json(), key, lat, lon);
+      } else if (res.status === 429 || res.status === 403) {
+        fallbackBackoffUntil = Date.now() + retryWait(res, 5 * 60_000);
+      }
+    } catch {
+      // The radar must keep working even if both route sources are unavailable.
+    }
+    cacheSet(fallbackCache, key, result);
+    return result;
+  })();
+  fallbackInFlight.set(key, task);
+  try { return await task; }
+  finally { fallbackInFlight.delete(key); }
+}
+
+export async function fetchRoute(callsign: string, lat: number, lon: number): Promise<RouteResult> {
+  const key = callsignKey(callsign);
+  if (!key || !validPosition(lat, lon)) return unknownRoute();
+  const primary = cacheGet(primaryCache, key);
+  if (primary?.departureAirport) return primary;
+  enqueueRoute(key, lat, lon);
+  return lookupDirectory(key, lat, lon);
 }
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -249,7 +451,7 @@ export async function fetchNearbyAircraft(
     return [];
   }
 
-  return data.ac
+  const aircraft = data.ac
     .map(normalise)
     .filter(
       (a) =>
@@ -257,4 +459,13 @@ export async function fetchNearbyAircraft(
         a.longitude !== null &&
         !a.onGround
     );
+
+  // Prefetch public aircraft routes in one compliant batch while the radar continues.
+  // Limit to the first fifty aircraft; individual displayed callsigns can also enqueue.
+  for (const a of aircraft.slice(0, MAX_BATCH)) {
+    if (a.callsign && a.latitude != null && a.longitude != null) {
+      enqueueRoute(a.callsign, a.latitude, a.longitude, a.icao24);
+    }
+  }
+  return aircraft;
 }

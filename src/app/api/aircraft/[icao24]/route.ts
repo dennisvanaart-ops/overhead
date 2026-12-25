@@ -7,7 +7,7 @@ import { resolveAirport } from "@/lib/airportResolver";
  * GET /api/aircraft/[icao24]?callsign=&lat=&lon=
  *
  * Geeft airline-naam (statische lookup), vertrek- en aankomstluchthaven
- * (adsb.lol route + lokale airport resolutie) terug.
+ * (plausibele ADSB.im-route of ADSBDB-dienstregeling + lokale airport resolutie) terug.
  *
  * Airport codes worden via resolveAirport() omgezet:
  *   ICAO (4-letter) → IATA (3-letter) als bekend, anders ICAO
@@ -33,12 +33,14 @@ export async function GET(
   let arrivalAirport: string | null = null;
   let departureAirportName: string | null = null;
   let arrivalAirportName: string | null = null;
+  let routeSource: "adsb.im" | "adsbdb" | null = null;
 
   if (callsign && lat && lon) {
     const latitude = parseFloat(lat);
     const longitude = parseFloat(lon);
     if (!isNaN(latitude) && !isNaN(longitude)) {
       const route = await fetchRoute(callsign, latitude, longitude);
+      routeSource = route.routeSource ?? null;
 
       if (route.departureAirport) {
         const dep = resolveAirport(route.departureAirport);
@@ -61,5 +63,7 @@ export async function GET(
     arrivalAirport,
     departureAirportName,
     arrivalAirportName,
+    routeSource,
+    routeEstimated: Boolean(departureAirport && arrivalAirport),
   });
 }
