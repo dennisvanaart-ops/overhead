@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchNearbyAircraft, AdsbError } from "@/lib/adsb";
+import { fetchNearbySnapshot, AdsbError } from "@/lib/adsb";
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
   const longitude = parseFloat(lon);
   const radiusKm = radius ? parseFloat(radius) : 50;
 
-  if (isNaN(latitude) || isNaN(longitude)) {
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180 || !Number.isFinite(radiusKm) || radiusKm < 1 || radiusKm > 463) {
     return NextResponse.json(
       { error: "Ongeldige coördinaten", errorType: "VALIDATION" },
       { status: 400 }
@@ -26,8 +26,8 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const aircraft = await fetchNearbyAircraft(latitude, longitude, radiusKm);
-    return NextResponse.json({ aircraft, count: aircraft.length });
+    const snapshot = await fetchNearbySnapshot(latitude, longitude, radiusKm);
+    return NextResponse.json({ ...snapshot, count: snapshot.aircraft.length });
   } catch (error) {
     if (error instanceof AdsbError) {
       console.error(`[API /aircraft] ${error.type}: ${error.message}`);
