@@ -17,8 +17,7 @@ Realtime webapp die laat zien welke vliegtuigen er boven en rond jouw locatie vl
 
 ### Vliegtuigdata
 
-Gebruikt [adsb.lol](https://adsb.lol/) voor realtime ADS-B vliegtuigdata.
-adsb.lol is een gratis, community-gedreven ADS-B aggregator zonder authenticatie.
+Gebruikt [adsb.fi](https://adsb.fi/) als primaire bron voor dit persoonlijke, niet-commerciële scherm. [adsb.lol](https://www.adsb.lol/) is een reservebron bij een storing. De API vermeldt de gebruikte bron en bronlink. De server deelt gelijktijdige aanvragen voor dezelfde locatie en bewaart posities maximaal 15 seconden.
 
 Per vliegtuig zijn direct beschikbaar:
 - Callsign / identificatie
@@ -67,7 +66,7 @@ src/
 ├── app/
 │   ├── api/
 │   │   ├── aircraft/
-│   │   │   ├── route.ts              # Proxy naar adsb.lol
+│   │   │   ├── route.ts              # Proxy naar ADS-B bronnen
 │   │   │   └── [icao24]/route.ts    # Airline + route lookup per vliegtuig
 │   │   └── geocode/route.ts         # Nominatim geocoding proxy
 │   ├── globals.css
@@ -86,7 +85,7 @@ src/
 │   ├── useFlightDetail.ts            # Airline lookup + vluchtdetails
 │   └── useLocation.ts                # Locatie via localStorage, geocoding of GPS
 ├── lib/
-│   ├── adsb.ts                       # adsb.lol API client + normalisatie
+│   ├── adsb.ts                       # ADS-B API client + normalisatie
 │   ├── airportResolver.ts            # ICAO/IATA lookup via lokale dataset
 │   ├── geocode.ts                    # Geocoding helper (client-side)
 │   ├── geo.ts                        # Afstandsberekening en relevantie-scoring
@@ -100,7 +99,7 @@ src/
 - Next.js (App Router)
 - TypeScript
 - Tailwind CSS
-- adsb.lol API (gratis, geen authenticatie)
+- adsb.fi en adsb.lol (persoonlijk gebruik)
 - OurAirports dataset (publiek domein)
 - Nominatim geocoding (OpenStreetMap)
 
@@ -108,13 +107,13 @@ src/
 
 ## Deployment notes
 
-### adsb.lol beperkingen
+### Databronnen en beperkingen
 
 - **Geen SLA**: community-gedreven, kan tijdelijk onbeschikbaar zijn
 - **Dekkingsgaten**: ADS-B-ontvangst afhankelijk van grondstations
-- **Rate limits**: onbekend/informeel; automatisch retry bij problemen
+- **Rate limits**: maximaal één aanvraag per twee seconden naar adsb.fi (bronlimiet 1/s); keyless adsb.lol hoogstens één aanvraag per 200 seconden en alleen bij storing. HTTP 429/403 en Retry-After worden gerespecteerd. Geen oude posities als live presenteren.
 
 ### Hosting
 
-adsb.lol is doorgaans bereikbaar vanuit cloudplatforms.
+Databronnen bieden geen beschikbaarheidsgarantie.
 Pas bij databronwijziging alleen `src/lib/adsb.ts` aan — de rest is bronagnostisch.
