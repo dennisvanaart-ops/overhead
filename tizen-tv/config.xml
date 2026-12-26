@@ -2,7 +2,7 @@
 <widget xmlns="http://www.w3.org/ns/widgets"
         xmlns:tizen="http://tizen.org/ns/widgets"
         id="https://github.com/dennisvanaart-ops/overhead"
-        version="1.0.0"
+        version="1.1.0"
         viewmodes="fullscreen">
 
   <name>Overhead</name>
@@ -21,13 +21,13 @@
        Zie images/icon.svg voor bronbestand. -->
   <icon src="images/icon.png"/>
 
-  <!-- Netwerktoegang: adsb.lol en Nominatim geocoding -->
+  <!-- Netwerktoegang: gedeelde Overhead-webapp -->
   <tizen:privilege name="http://tizen.org/privilege/internet"/>
   <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
 
   <!-- Toestaan van fetch-calls naar externe API's -->
-  <access origin="https://api.adsb.lol" subdomains="false"/>
-  <access origin="https://nominatim.openstreetmap.org" subdomains="false"/>
+  <access origin="https://overhead-production-30cb.up.railway.app" subdomains="false"/>
+  <tizen:allow-navigation>overhead-production-30cb.up.railway.app</tizen:allow-navigation>
 
   <tizen:setting screen-orientation="landscape"
                  context-menu="disable"
@@ -37,3 +37,4 @@
                  hw-key-event="true"/>
 
 </widget>
+

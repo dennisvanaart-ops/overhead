@@ -1,7 +1,6 @@
 # Overhead — Samsung TV (Tizen Web Application)
 
-Standalone Tizen Web App versie van Overhead.
-Werkt zonder GPS, zonder server, zonder hosted-app constructie.
+Vanaf versie 1.1.0 opent de Tizen-app de gedeelde, schermvullende Overhead-kaart voor Rotterdam: https://overhead-production-30cb.up.railway.app/tv/index.html . Dezelfde URL werkt ook in de tv-browser of als Overhead-tegel in Thuis. De kaart is vooraf opgeslagen (Kadaster / PDOK, BRT Achtergrondkaart, CC BY 4.0: https://www.pdok.nl/introductie/-/article/brt-achtergrondkaart). De bestaande 125 km-positieaanvraag wordt gedeeld met de Nest Hub; de kaart vraagt geen extra externe kaarttegels op. De pijltjestoetsen en OK kiezen een vlucht, ook buiten de 50 km-prioriteitszone. Bij het verlaten van de pagina stopt de verversing. De app vereist eenmalig installatie of update op de televisie; de gehoste pagina kan daarna onafhankelijk worden bijgewerkt.
 
 ---
 
@@ -12,7 +11,7 @@ Werkt zonder GPS, zonder server, zonder hosted-app constructie.
 | Tizen Studio | 4.x of hoger — [download](https://developer.tizen.org/development/tizen-studio) |
 | Samsung Smart TV | Tizen OS 4.0+ (modellen 2018+; Tizen 3.0 voor 2017) |
 | Netwerk | TV en PC op hetzelfde lokale netwerk |
-| Internetverbinding op TV | Ja — voor adsb.lol API en geocoding |
+| Internetverbinding op TV | Ja — voor de gedeelde Overhead-service |
 
 ---
 
@@ -159,3 +158,4 @@ tizen-tv/
     ├── icon.svg        ← Bronbestand voor icoon
     └── icon.png        ← Vereist door Tizen (zie icon-placeholder.md)
 ```
+
