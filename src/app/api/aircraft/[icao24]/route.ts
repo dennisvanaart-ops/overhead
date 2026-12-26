@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAirlineName } from "@/lib/airlines";
-import { fetchRoute } from "@/lib/adsb";
+import { fetchRoute, type AirportCoordinates } from "@/lib/adsb";
 import { resolveAirport } from "@/lib/airportResolver";
 
 /**
@@ -34,6 +34,10 @@ export async function GET(
   let departureAirportName: string | null = null;
   let arrivalAirportName: string | null = null;
   let routeSource: "adsb.im" | "adsbdb" | null = null;
+  let departureAirportCity: string | null = null;
+  let arrivalAirportCity: string | null = null;
+  let departureCoordinates: AirportCoordinates | null = null;
+  let arrivalCoordinates: AirportCoordinates | null = null;
 
   if (callsign && lat && lon) {
     const latitude = parseFloat(lat);
@@ -41,16 +45,20 @@ export async function GET(
     if (!isNaN(latitude) && !isNaN(longitude)) {
       const route = await fetchRoute(callsign, latitude, longitude);
       routeSource = route.routeSource ?? null;
+      departureCoordinates = route.departureCoordinates ?? null;
+      arrivalCoordinates = route.arrivalCoordinates ?? null;
 
       if (route.departureAirport) {
         const dep = resolveAirport(route.departureAirport);
         departureAirport = dep.displayCode;
         departureAirportName = dep.name;
+        departureAirportCity = dep.city;
       }
       if (route.arrivalAirport) {
         const arr = resolveAirport(route.arrivalAirport);
         arrivalAirport = arr.displayCode;
         arrivalAirportName = arr.name;
+        arrivalAirportCity = arr.city;
       }
     }
   }
@@ -64,6 +72,11 @@ export async function GET(
     departureAirportName,
     arrivalAirportName,
     routeSource,
+    departureAirportCity,
+    arrivalAirportCity,
+    departureCoordinates,
+    arrivalCoordinates,
     routeEstimated: Boolean(departureAirport && arrivalAirport),
   });
 }
+

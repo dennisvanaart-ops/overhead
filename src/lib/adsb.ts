@@ -123,10 +123,14 @@ function normalise(ac: AdsbAc): Aircraft {
 // Route lookup
 // ────────────────────────────────────────────────────────────────────────────
 
+export interface AirportCoordinates { latitude: number; longitude: number }
+
 export interface RouteResult {
   departureAirport: string | null;
   arrivalAirport: string | null;
   routeSource?: "adsb.im" | "adsbdb" | null;
+  departureCoordinates?: AirportCoordinates;
+  arrivalCoordinates?: AirportCoordinates;
 }
 
 type RouteCacheEntry = { result: RouteResult; expires: number };
@@ -211,6 +215,27 @@ interface BatchRoute {
   current_leg?: string;
   current_leg_expires?: number;
   plausible?: boolean | number;
+  _airports?: unknown;
+}
+
+function withBatchCoordinates(route: RouteResult, airports: unknown): RouteResult {
+  // Match by airport code, never by array order: current_leg may be a different
+  // leg of a multi-stop flight. Unmatched/invalid coordinates remain absent.
+  if (!route.departureAirport || !route.arrivalAirport || !Array.isArray(airports)) return route;
+  function find(code: string): AirportCoordinates | undefined {
+    for (const raw of airports as unknown[]) {
+      if (!raw || typeof raw !== "object") continue;
+      const a = raw as { icao?: unknown; iata?: unknown; lat?: unknown; lon?: unknown };
+      if (airportCode(a.icao) !== code && airportCode(a.iata) !== code) continue;
+      if (typeof a.lat === "number" && typeof a.lon === "number" && validPosition(a.lat, a.lon)) {
+        return { latitude: a.lat, longitude: a.lon };
+      }
+    }
+    return undefined;
+  }
+  const departureCoordinates = find(route.departureAirport);
+  const arrivalCoordinates = find(route.arrivalAirport);
+  return departureCoordinates && arrivalCoordinates ? { ...route, departureCoordinates, arrivalCoordinates } : route;
 }
 
 // The provider supplies inferred routes, not guaranteed flight plans.
@@ -222,11 +247,11 @@ export function parseBatchRoute(row: unknown, now = Date.now()): RouteResult {
   if (item.current_leg && typeof item.current_leg_expires === "number" &&
       item.current_leg_expires * 1000 > now) {
     const current = pair(item.current_leg, "adsb.im");
-    if (current.departureAirport) return current;
+    if (current.departureAirport) return withBatchCoordinates(current, item._airports);
   }
   const route = pair(item.airport_codes, "adsb.im");
-  if (route.departureAirport) return route;
-  return pair(item._airport_codes_iata, "adsb.im");
+  if (route.departureAirport) return withBatchCoordinates(route, item._airports);
+  return withBatchCoordinates(pair(item._airport_codes_iata, "adsb.im"), item._airports);
 }
 
 function scheduleBatch() {
@@ -354,7 +379,12 @@ export function parseDirectoryRoute(body: unknown, key: string, lat: number, lon
   const length = distance(a.latitude!, a.longitude!, b.latitude!, b.longitude!);
   const via = distance(a.latitude!, a.longitude!, lat, lon) + distance(lat, lon, b.latitude!, b.longitude!);
   if (length < 10 || via > length + Math.max(120, length * 0.15)) return unknownRoute();
-  return pair(`${airportCode(a.icao_code) ?? airportCode(a.iata_code) ?? ""}-${airportCode(b.icao_code) ?? airportCode(b.iata_code) ?? ""}`, "adsbdb");
+  const matched = pair(`${airportCode(a.icao_code) ?? airportCode(a.iata_code) ?? ""}-${airportCode(b.icao_code) ?? airportCode(b.iata_code) ?? ""}`, "adsbdb");
+  return matched.departureAirport && matched.arrivalAirport ? {
+    ...matched,
+    departureCoordinates: { latitude: a.latitude!, longitude: a.longitude! },
+    arrivalCoordinates: { latitude: b.latitude!, longitude: b.longitude! },
+  } : matched;
 }
 
 async function lookupDirectory(key: string, lat: number, lon: number): Promise<RouteResult> {
@@ -552,3 +582,4 @@ export async function fetchNearbySnapshot(lat: number, lon: number, radiusKm = 5
 export async function fetchNearbyAircraft(lat: number, lon: number, radiusKm = 50): Promise<Aircraft[]> {
   return (await fetchNearbySnapshot(lat, lon, radiusKm)).aircraft;
 }
+
