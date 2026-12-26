@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
     if (!enriched) {
       return NextResponse.json({ ...snapshot, count: snapshot.aircraft.length });
     }
-    const local = prepareNearbyRoutes(snapshot, latitude, longitude, radiusKm);
+    const { local, approaching, nextPollSeconds } = prepareNearbyRoutes(snapshot, latitude, longitude, radiusKm);
     // Actual measured positions inside the display circle only. Incoming
     // flights are prepared by the shared route queue, not shown prematurely.
     const aircraft = local.slice(0, 80).map(a => {
@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
         routeEstimated: Boolean(dep && arr),
       }};
     });
-    return NextResponse.json({ ...snapshot, aircraft, count: local.length, routeBatchVersion: 1 });
+    return NextResponse.json({ ...snapshot, aircraft, count: local.length, routeBatchVersion: 1, nextPollSeconds, prefetch: approaching.map(a=>({callsign:a.callsign,registration:a.registration,aircraftType:a.aircraftType,operator:a.operator})) });
   } catch (error) {
     if (error instanceof AdsbError) {
       console.error(`[API /aircraft] ${error.type}: ${error.message}`);

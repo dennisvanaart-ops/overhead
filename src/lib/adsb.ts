@@ -605,7 +605,7 @@ export async function fetchNearbySnapshot(lat: number, lon: number, radiusKm = 5
 /** Prioritize aircraft actually in range, then aircraft predicted to enter
  * within five minutes, using measured track/groundspeed only. Never publish
  * extrapolated positions. The next snapshot re-evaluates changed tracks. */
-export function prepareNearbyRoutes(snapshot: NearbySnapshot, lat: number, lon: number, radiusKm: number): Aircraft[] {
+export function prepareNearbyRoutes(snapshot: NearbySnapshot, lat: number, lon: number, radiusKm: number): { local: Aircraft[]; approaching: Aircraft[]; nextPollSeconds: number } {
   const local: { a: Aircraft; d: number }[] = [];
   const approaching: { a: Aircraft; eta: number }[] = [];
   for (const a of snapshot.aircraft) {
@@ -632,7 +632,11 @@ export function prepareNearbyRoutes(snapshot: NearbySnapshot, lat: number, lon: 
     if (a.callsign && !a.callsign.startsWith("LIFELN") && a.latitude != null && a.longitude != null)
       enqueueRoute(a.callsign, a.latitude, a.longitude, a.icao24);
   }
-  return local.map(x=>x.a);
+  const eta = approaching[0]?.eta ?? Infinity;
+  // Keep the radar at 15s while traffic is visible or imminent; in quiet
+  // periods relax to at most 45s, so unexpected new transponders are still found.
+  const nextPollSeconds = local.length ? 15 : Math.max(15, Math.min(45, Math.floor(eta / 2 / 5) * 5));
+  return { local: local.map(x=>x.a), approaching: approaching.slice(0,12).map(x=>x.a), nextPollSeconds };
 }
 
 // Preserve the original exported helper for any existing server clients.
