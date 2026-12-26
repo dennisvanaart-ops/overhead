@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchNearbySnapshot, AdsbError } from "@/lib/adsb";
+import { fetchNearbySnapshot, AdsbError, routeForSnapshot, prepareNearbyRoutes } from "@/lib/adsb";
+
+import { resolveAirport } from "@/lib/airportResolver";
+import { getAirlineName } from "@/lib/airlines";
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -26,8 +29,31 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const snapshot = await fetchNearbySnapshot(latitude, longitude, radiusKm);
-    return NextResponse.json({ ...snapshot, count: snapshot.aircraft.length });
+    const enriched = searchParams.get("routes") === "1";
+    const scanRadius = enriched ? Math.min(463, radiusKm + 75) : radiusKm;
+    const snapshot = await fetchNearbySnapshot(latitude, longitude, scanRadius, !enriched);
+    if (!enriched) {
+      return NextResponse.json({ ...snapshot, count: snapshot.aircraft.length });
+    }
+    const local = prepareNearbyRoutes(snapshot, latitude, longitude, radiusKm);
+    // Actual measured positions inside the display circle only. Incoming
+    // flights are prepared by the shared route queue, not shown prematurely.
+    const aircraft = local.slice(0, 80).map(a => {
+      const route = routeForSnapshot(a);
+      const dep = route.departureAirport ? resolveAirport(route.departureAirport) : null;
+      const arr = route.arrivalAirport ? resolveAirport(route.arrivalAirport) : null;
+      return { ...a, detail: {
+        airline: (a.callsign ? getAirlineName(a.callsign) : null) ?? a.operator,
+        aircraftType: a.aircraftType, registration: a.registration,
+        departureAirport: dep?.displayCode ?? null, arrivalAirport: arr?.displayCode ?? null,
+        departureAirportName: dep?.name ?? null, arrivalAirportName: arr?.name ?? null,
+        departureAirportCity: dep?.city ?? null, arrivalAirportCity: arr?.city ?? null,
+        departureCoordinates: route.departureCoordinates ?? null, arrivalCoordinates: route.arrivalCoordinates ?? null,
+        routeSource: route.routeSource ?? null,
+        routeEstimated: Boolean(dep && arr),
+      }};
+    });
+    return NextResponse.json({ ...snapshot, aircraft, count: local.length, routeBatchVersion: 1 });
   } catch (error) {
     if (error instanceof AdsbError) {
       console.error(`[API /aircraft] ${error.type}: ${error.message}`);

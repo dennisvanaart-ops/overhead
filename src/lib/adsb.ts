@@ -431,6 +431,29 @@ export async function fetchRoute(callsign: string, lat: number, lon: number): Pr
   return lookupDirectory(key, lat, lon);
 }
 
+
+/** Enrich a position snapshot without waiting for a route provider.
+ * The existing nearby request already queues callsigns for a 35-second batch.
+ * All clients share those in-process results and the directory rate limit.
+ */
+export function routeForSnapshot(a: Aircraft): RouteResult {
+  const key = callsignKey(a.callsign);
+  if (!key || key.startsWith("LIFELN") || a.latitude == null || a.longitude == null ||
+      !validPosition(a.latitude, a.longitude)) return unknownRoute();
+  const primary = cacheGet(primaryCache, key);
+  if (primary?.departureAirport && primary.arrivalAirport) return primary;
+  const fallback = cacheGet(fallbackCache, key);
+  enqueueRoute(key, a.latitude, a.longitude, a.icao24);
+  if (fallback?.departureAirport && fallback.arrivalAirport) return fallback;
+  // Give the bulk source the first chance. Only a negative answer or provider
+  // backoff permits the bounded directory fallback; never await a per-flight
+  // lookup in this endpoint. lookupDirectory deduplicates and rate limits.
+  if (!fallback && (primary || batchBackoffUntil > Date.now())) {
+    void lookupDirectory(key, a.latitude, a.longitude).catch(() => undefined);
+  }
+  return unknownRoute();
+}
+
 // ────────────────────────────────────────────────────────────────────────────
 // Public API
 // ────────────────────────────────────────────────────────────────────────────
@@ -533,13 +556,13 @@ async function requestPositions(source: PositionSource, lat: number, lon: number
   }
 }
 
-export async function fetchNearbySnapshot(lat: number, lon: number, radiusKm = 50): Promise<NearbySnapshot> {
+export async function fetchNearbySnapshot(lat: number, lon: number, radiusKm = 50, queueRoutes = true): Promise<NearbySnapshot> {
   if (!validPosition(lat, lon) || !Number.isFinite(radiusKm) || radiusKm < 1 || radiusKm > 463) {
     throw new AdsbError("INVALID_RESPONSE", "Ongeldige positie of straal.");
   }
   // Exact same area combines concurrent calls; short cache expires rather than
   // returning obsolete positions as live to the existing Nest client.
-  const key = `${lat.toFixed(4)}:${lon.toFixed(4)}:${radiusKm}`;
+  const key = `${lat.toFixed(4)}:${lon.toFixed(4)}:${radiusKm}:${queueRoutes ? "default" : "predict"}`;
   const cached = positionCache.get(key);
   if (cached && cached.expires > Date.now()) return cached.snapshot;
   const running = positionInFlight.get(key);
@@ -566,7 +589,7 @@ export async function fetchNearbySnapshot(lat: number, lon: number, radiusKm = 5
       if (oldest === undefined) break;
       positionCache.delete(oldest);
     }
-    for (const a of snapshot.aircraft.slice(0, MAX_BATCH)) {
+    for (const a of queueRoutes ? snapshot.aircraft.slice(0, MAX_BATCH) : []) {
       if (a.callsign && a.latitude != null && a.longitude != null) {
         enqueueRoute(a.callsign, a.latitude, a.longitude, a.icao24);
       }
@@ -576,6 +599,40 @@ export async function fetchNearbySnapshot(lat: number, lon: number, radiusKm = 5
   positionInFlight.set(key, task);
   try { return await task; }
   finally { positionInFlight.delete(key); }
+}
+
+
+/** Prioritize aircraft actually in range, then aircraft predicted to enter
+ * within five minutes, using measured track/groundspeed only. Never publish
+ * extrapolated positions. The next snapshot re-evaluates changed tracks. */
+export function prepareNearbyRoutes(snapshot: NearbySnapshot, lat: number, lon: number, radiusKm: number): Aircraft[] {
+  const local: { a: Aircraft; d: number }[] = [];
+  const approaching: { a: Aircraft; eta: number }[] = [];
+  for (const a of snapshot.aircraft) {
+    if (a.latitude == null || a.longitude == null) continue;
+    const d = distance(lat, lon, a.latitude, a.longitude);
+    if (d <= radiusKm + 0.1) { local.push({a,d}); continue; }
+    if (a.trueTrack == null || a.velocity == null || !Number.isFinite(a.trueTrack) ||
+        !Number.isFinite(a.velocity) || a.velocity <= 10) continue;
+    const east = ((a.longitude - lon + 540) % 360 - 180) * 111.195 * Math.cos(lat * Math.PI / 180);
+    const north = (a.latitude - lat) * 111.195;
+    const h = a.trueTrack * Math.PI / 180, speed = a.velocity / 1000;
+    const vx = Math.sin(h) * speed, vy = Math.cos(h) * speed;
+    const v2 = vx * vx + vy * vy, dot = east * vx + north * vy;
+    const c = east * east + north * north - radiusKm * radiusKm;
+    const discriminant = dot * dot - v2 * c;
+    if (dot >= 0 || discriminant < 0) continue;
+    const eta = (-dot - Math.sqrt(discriminant)) / v2;
+    if (eta >= 0 && eta <= 300) approaching.push({a,eta});
+  }
+  local.sort((a,b)=>a.d-b.d); approaching.sort((a,b)=>a.eta-b.eta);
+  // One bounded primary batch: nearby flights first, then incoming aircraft.
+  // Outside the radar, do not initiate individual directory fallback calls.
+  for (const a of [...local.map(x=>x.a), ...approaching.map(x=>x.a)].slice(0, MAX_BATCH)) {
+    if (a.callsign && !a.callsign.startsWith("LIFELN") && a.latitude != null && a.longitude != null)
+      enqueueRoute(a.callsign, a.latitude, a.longitude, a.icao24);
+  }
+  return local.map(x=>x.a);
 }
 
 // Preserve the original exported helper for any existing server clients.
