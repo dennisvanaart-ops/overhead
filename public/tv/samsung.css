@@ -1,0 +1,26 @@
+/* Samsung 16:9. Keep the radar clear beside the flight details. */
+.range { margin-right:auto; margin-left:3vw; color:var(--muted); font-size:1.15vw }
+.identity { position:relative }
+#badge { position:absolute; right:0; top:0; width:5vw; height:3.8vw; display:flex; align-items:center; justify-content:center; color:var(--cy) }
+h1 { max-width:22vw }
+.details { display:flex; justify-content:space-between; margin-top:2vh; border-top:1px solid var(--line); padding-top:1.4vh }
+.details div:last-child { text-align:right }
+.details div>span, #registration { color:var(--muted); font-size:1.05vw }
+.details strong { display:block; font-size:1.4vw; font-weight:400; margin-top:.4vh }
+#registration { margin:1vh 0 0 }
+footer { width:92.4vw; padding-top:1.2vh; background:var(--bg); box-shadow:0 4vw 0 4vw var(--bg) }
+#nearby { flex-direction:row; min-height:4.2vw }
+button.near { width:17%; padding:.5vh .8vw; border:0; border-left:1px solid var(--line); align-content:center }
+button.near strong { font-size:1.35vw }
+button.near span { font-size:1.13vw; color:var(--cy) }
+button.near em { font-size:.98vw }
+button.more { width:15%; text-align:center; justify-content:center }
+button.near:focus { background:#143543; outline-offset:0 }
+.foot { margin:.6vh 0 0; color:var(--muted) }
+#notice { color:var(--cy) }
+.air-marker:focus .focus-ring { stroke:var(--cy); stroke-width:2 }
+.geo,.geo-labels text { fill:#849eae }
+.air-marker[data-map-covered="true"] { visibility:hidden }
+#nearby button.more { margin-left:auto }
+#aircraft .sub { white-space:normal; line-height:1.2; max-height:2.4em }
+#aircraft .scene { margin-top:1.8vh }

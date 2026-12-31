@@ -1,21 +1,38 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overhead · Rotterdam</title><link rel="stylesheet" href="style.css?v=fullscreen-2"><script defer src="catalog.js"></script><script defer src="app.js?v=fullscreen-2"></script></head>
-<body><section class="map" aria-label="Kaart met vliegtuigen rond Rotterdam"><svg id="radar" viewBox="0 12 1024 576" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overhead · Rotterdam</title><link rel="stylesheet" href="night.css?v=samsung-120"><script defer src="catalog.js"></script><script defer src="app.js?v=samsung-120"></script><link rel="stylesheet" href="samsung.css?v=120"></head>
+<body data-range="125"><section class="map" aria-label="Kaart met vliegtuigen rond Rotterdam"><svg id="radar" viewBox="0 12 1024 576" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs><clipPath id="frame"><rect x="0" y="12" width="1024" height="576"/></clipPath>
-<linearGradient id="reading-veil" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f0f7fc" stop-opacity=".66"/><stop offset="54%" stop-color="#f0f7fc" stop-opacity=".49"/><stop offset="67%" stop-color="#f0f7fc" stop-opacity=".32"/><stop offset="76%" stop-color="#f0f7fc" stop-opacity="0"/></linearGradient>
-<linearGradient id="header-veil" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#eff6fb" stop-opacity=".76"/><stop offset="100%" stop-color="#eff6fb" stop-opacity="0"/></linearGradient></defs>
-<g clip-path="url(#frame)"><rect width="1024" height="600" fill="#94c1e0"/><image href="rotterdam-map-v2.png" xlink:href="rotterdam-map-v2.png" x="0" y="0" width="1024" height="600"/>
-<path d="M709 285H965M837 157V413" stroke="#718a9b" stroke-opacity=".5" fill="none"/><circle cx="837" cy="285" r="128" class="ring"/><circle cx="837" cy="285" r="64" class="ring dashed"/><g class="geo-labels" id="cities"></g>
-<text x="837" y="151" text-anchor="middle" class="geo">N</text><text x="843" y="408" class="geo">50 km</text><text x="843" y="344" class="geo">25 km</text><circle cx="837" cy="285" r="8" fill="none" stroke="#102b45" stroke-width="1.5"/><circle cx="837" cy="285" r="4" fill="#102b45"/><text x="837" y="306" text-anchor="middle" class="geo center">Rotterdam</text>
-<g id="planes"></g><rect width="1024" height="600" fill="url(#reading-veil)" pointer-events="none"/><rect width="1024" height="100" fill="url(#header-veil)" pointer-events="none"/>
-<text x="1015" y="583" text-anchor="end" class="credit">Kaart: © Kadaster / PDOK · Natural Earth</text></g></svg></section><header><strong>OVERHEAD</strong><span id="status"><i></i>Gegevens ophalen</span><span class="location">Rotterdam · 50 km-zone</span><time id="clock"></time></header>
+<linearGradient id="reading-veil" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#08161f"/><stop offset="33%" stop-color="#08161f"/><stop offset="42%" stop-color="#08161f" stop-opacity="0"/></linearGradient></defs>
+<g clip-path="url(#frame)"><rect width="1024" height="600" fill="#0c1a26"/><image href="rotterdam-map-night.png" xlink:href="rotterdam-map-night.png" x="0" y="0" width="1024" height="600"/>
+<circle cx="837" cy="285" r="128" class="ring"/>
+<circle cx="837" cy="285" r="64" class="ring dashed"/>
+<text x="843" y="344" class="geo">25 km</text>
+<text x="837" y="139" text-anchor="middle" class="geo">N</text><g class="geo-labels" id="cities"></g>
+<text x="837" y="151" text-anchor="middle" class="geo">50 km</text><circle cx="837" cy="285" r="3.5" fill="#dbe6ec"/><text x="845" y="300" class="geo center">Rotterdam</text>
+<g id="planes"></g><rect width="1024" height="600" fill="url(#reading-veil)" pointer-events="none"/>
+<text x="1015" y="458" text-anchor="end" class="credit">Kaart: © Kadaster / PDOK · Natural Earth</text></g></svg></section>
+<header><strong>OVERHEAD</strong><span class="range">Rotterdam &nbsp; · &nbsp; Radar 125 km &nbsp; · &nbsp; Voorrang binnen 50 km</span><div class="head-right"><time id="clock"></time><span id="status"><i></i>Gegevens ophalen</span></div></header>
 <main><section class="info" aria-live="polite">
 <div id="empty"><h1>Vliegtuiggegevens ophalen</h1><p>Even geduld.</p></div>
-<div id="aircraft" hidden><div class="identity"><span id="badge"></span><div><span id="flight"></span><h1 id="airline"></h1></div></div>
-<div class="route"><div class="airport"><small>Vertrek</small><strong id="dep">—</strong><span id="depcity"></span></div><div class="route-line"><span id="route-plane">✈</span></div><div class="airport arrival"><small>Aankomst</small><strong id="arr">—</strong><span id="arrcity"></span></div><div id="route-special" hidden></div></div>
-<div class="type-card"><div class="type-art" id="type-art" aria-hidden="true"></div><div><small id="type-category">Toesteltype</small><h2 id="type"></h2><p id="registration"></p></div></div>
-<div class="metrics"><article><small>Hoogte</small><div><strong id="alt">—</strong> m</div><p id="vertical"></p></article><article><small>Snelheid</small><div><strong id="speed">—</strong> km/h</div><p id="heading"></p></article><article><small>Afstand</small><div><strong id="distance">—</strong> km</div><p id="direction"></p></article></div></div>
-</section>
+<div id="aircraft" hidden>
+<div class="identity"><small id="type-category"></small><span id="badge"></span></div>
+<h1 id="flight"></h1>
+<p class="sub"><span id="airline"></span><span id="type"></span></p>
+<div class="route"><div class="airport"><strong id="dep">—</strong><span id="depcity"></span></div><div class="route-line"><span id="route-plane"></span></div><div class="airport arrival"><strong id="arr">—</strong><span id="arrcity"></span></div><div id="route-special" hidden></div></div>
+<div class="scene">
+<p class="speed"><strong id="speed">—</strong> km/u<span id="vertical"></span></p>
+<div class="type-art" id="type-art" aria-hidden="true"></div>
+<svg class="lines" viewBox="0 0 300 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="0" y1="52" x2="300" y2="52" class="ground"/><line x1="128" y1="0" x2="128" y2="52" class="drop"/><line x1="292" y1="52" x2="205" y2="0" class="sight"/><line x1="128" y1="52" x2="292" y2="52" class="reach"/><circle cx="292" cy="52" r="4.5" class="home"/></svg>
+<strong class="alt-km" id="alt-km"></strong><strong class="dist-km" id="dist-km"></strong><span class="home-label">Rotterdam</span>
+</div>
+<div class="look"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="44" class="dial"/><g id="needle"><line x1="50" y1="50" x2="50" y2="13" class="needle"/><circle cx="50" cy="13" r="7" class="tip"/></g><circle cx="50" cy="50" r="4" class="hub"/></svg><div><strong id="look"></strong><span id="elevation"></span></div></div>
+<div class="details">
+<div><span>Hoogte</span><strong><span id="alt"></span> m</strong></div>
+<div><span id="direction"></span><strong id="heading"></strong></div>
+</div>
+<p id="registration"></p><span id="distance" hidden></span>
 
-</main><footer><div class="footer-head"><span id="near-label">Ook op de kaart</span><span id="notice"></span></div><div id="nearby"></div></footer>
+</div>
+</section></main>
+<footer><div class="footer-head"><span id="near-label">Ook op de kaart</span><span id="notice"></span></div><div id="nearby" data-per="5" data-detail></div><p class="foot">Pijltjes om te navigeren · OK om te kiezen</p></footer>
 </body></html>

@@ -1,6 +1,6 @@
 # Overhead — Samsung TV (Tizen Web Application)
 
-Vanaf versie 1.1.0 opent de Tizen-app de gedeelde, schermvullende Overhead-kaart voor Rotterdam: https://overhead-production-30cb.up.railway.app/tv/index.html . Dezelfde URL werkt ook in de tv-browser of als Overhead-tegel in Thuis. De kaart is vooraf opgeslagen (Kadaster / PDOK, BRT Achtergrondkaart, CC BY 4.0: https://www.pdok.nl/introductie/-/article/brt-achtergrondkaart). De bestaande 125 km-positieaanvraag wordt gedeeld met de Nest Hub; de kaart vraagt geen extra externe kaarttegels op. De pijltjestoetsen en OK kiezen een vlucht, ook buiten de 50 km-prioriteitszone. Bij het verlaten van de pagina stopt de verversing. De app vereist eenmalig installatie of update op de televisie; de gehoste pagina kan daarna onafhankelijk worden bijgewerkt.
+Vanaf versie 1.2.0 opent de Tizen-app de donkere, schermvullende Overhead-kaart voor Rotterdam: https://overhead-production-30cb.up.railway.app/tv/index.html . Dezelfde URL werkt ook in de tv-browser of als Overhead-tegel in Thuis. De kaart is vooraf opgeslagen (Kadaster / PDOK, BRT Achtergrondkaart, CC BY 4.0: https://www.pdok.nl/introductie/-/article/brt-achtergrondkaart). De bestaande 125 km-positieaanvraag wordt gedeeld met de Nest Hub; de kaart vraagt geen extra externe kaarttegels op. De pijltjestoetsen en OK kiezen een vlucht, ook buiten de 50 km-prioriteitszone. Bij het verlaten van de pagina stopt de verversing. De app vereist eenmalig installatie of update op de televisie; de gehoste pagina kan daarna onafhankelijk worden bijgewerkt.
 
 ---
 
@@ -83,79 +83,12 @@ Het `.wgt` bestand installeren via de TV:
 
 ---
 
-## TV-bediening
+## TV-bediening en bereik
 
-| Actie | Knop |
-|---|---|
-| Locatie wijzigen | Terug-knop op afstandsbediening |
-| Locatie bevestigen | OK / Enter |
-| App verlaten | Terug op het locatiescherm |
+Na publicatie opent ook de bestaande Tizen-launcher de nachtweergave via `/tv/index.html`. De lichte versie staat op `/tv/day.html` en het oorspronkelijke nachtontwerp op `/tv/night.html`.
 
-D-pad navigeert tussen invoerveld en knop op het locatiescherm.
-
----
-
-## Hoe de app werkt
-
-### Locatie
-- Bij eerste start: invoerscherm met plaatsnaam of postcode
-- Geocoding via [Nominatim](https://nominatim.openstreetmap.org/) (OpenStreetMap, HTTPS)
-- Locatie wordt opgeslagen in `localStorage` van de TV-browser
-- Volgende keer: app start direct zonder invoerscherm
-- Terugknop → locatiescherm om locatie te wijzigen
-
-### Vliegtuigdata
-- [adsb.lol](https://api.adsb.lol) — geen API-sleutel vereist
-- Straal: 80 km rondom de opgegeven locatie
-- Auto-refresh: elke 15 seconden
-- Route (vertrek → aankomst): via `api.adsb.lol/api/0/route/...`, 5 min gecachet
-
-### Luchthavens
-- Lokale dataset: 8 164 luchthavens (OurAirports, publiek domein)
-- ICAO → IATA omzetting lokaal in `js/airports.js`
-- Geen externe API-call voor luchthavennamen
-
----
-
-## Netwerktoegang (config.xml)
-
-De app mag alleen verbinden met:
-- `https://api.adsb.lol` — vliegtuigdata
-- `https://nominatim.openstreetmap.org` — geocoding
-
-Andere domeinen zijn geblokkeerd door Tizen's access policy.
-
----
-
-## Technische details
-
-| Gegeven | Waarde |
-|---|---|
-| Tizen required_version | 4.0 |
-| Package ID | `overheadtv` |
-| App ID | `overheadtv.Overhead` |
-| Schermoriëntatie | landscape (fullscreen) |
-| Framework | Geen (plain JS + Web APIs) |
-| Bundler | Geen — statische bestanden |
-| Serververeiste | Geen |
-
----
-
-## Bestanden in deze map
-
-```
-tizen-tv/
-├── config.xml          ← Tizen app manifest
-├── index.html          ← App entry point
-├── README-tv.md        ← Dit bestand
-├── css/
-│   └── app.css         ← TV-stijlen (donker, grote typografie)
-├── js/
-│   ├── app.js          ← Hoofdlogica (locatie, refresh, render)
-│   ├── airlines.js     ← ICAO prefix → airline naam
-│   └── airports.js     ← 8 164 luchthavens, ICAO/IATA lookup
-└── images/
-    ├── icon.svg        ← Bronbestand voor icoon
-    └── icon.png        ← Vereist door Tizen (zie icon-placeholder.md)
-```
-
+- Gebruik de pijltjestoetsen en OK om een toestel op de kaart of in de lijst te kiezen. De laatste knop bladert door de lijst.
+- De kaart toont een uitsnede rond Rotterdam. De lijst bevat de overige toestellen tot 125 km, ook buiten de kaart. Het geselecteerde toestel staat apart links.
+- Binnen 50 km wisselt de selectie automatisch om de 20 seconden. Bij handmatige selectie verschijnen de positie en vluchtgegevens direct. De route volgt zodra die bekend is.
+- De tv gebruikt dezelfde positieaanvraag als de Nest Hub. De server voegt 75 km toe aan de 50 km-zone bij `routes=1`. De kaart gebruikt `mapAircraft`.
+- De oude lokale scripts in `tizen-tv/js` worden door de launcher niet geladen.
