@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Double only the known Nest Overhead clock. Default is dry-run; --apply installs on Pi."""
+"""Enlarge only the known Nest Overhead clock. Default is dry-run; --apply installs on Pi."""
 from __future__ import annotations
 import argparse
 import ast
@@ -13,41 +13,49 @@ import subprocess
 import tempfile
 
 PY_OLD = "svg_text(997,44,datetime.now(TZ).strftime('%H:%M'),28,INK,True,85,'end')"
-PY_NEW = "svg_text(997,50,datetime.now(TZ).strftime('%H:%M'),56,INK,True,180,'end')"
+PY_NEW = "svg_text(997,60,datetime.now(TZ).strftime('%H:%M'),80,INK,True,245,'end')"
+PY_NEW_56 = "svg_text(997,50,datetime.now(TZ).strftime('%H:%M'),56,INK,True,180,'end')"
 PY_LOCATION = "svg_text(906,43,LABEL+' · straal 50 km',18,MUTED,width=245,anchor='end')"
-PY_LOCATION_NEW = "svg_text(800,43,LABEL+' · straal 50 km',18,MUTED,width=245,anchor='end')"
+PY_LOCATION_NEW = "svg_text(730,43,LABEL+' · straal 50 km',18,MUTED,width=245,anchor='end')"
+PY_LOCATION_NEW_56 = "svg_text(800,43,LABEL+' · straal 50 km',18,MUTED,width=245,anchor='end')"
 PY_STATUS = "svg_text(204,39,status,17,MUTED,width=460)"
-PY_STATUS_NEW = "svg_text(204,39,status,17,MUTED,width=340)"
+PY_STATUS_NEW = "svg_text(204,39,status,17,MUTED,width=260)"
+PY_STATUS_NEW_56 = "svg_text(204,39,status,17,MUTED,width=340)"
 JS_OLD = "text(997,44,new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}),28,INK,true,85,'end')"
-JS_NEW = "text(997,50,new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}),56,INK,true,180,'end')"
+JS_NEW = "text(997,60,new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}),80,INK,true,245,'end')"
+JS_NEW_56 = "text(997,50,new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}),56,INK,true,180,'end')"
 JS_LOCATION = "text(906,43,'Rotterdam · 50 km-zone',18,MUTED,false,245,'end')"
-JS_LOCATION_NEW = "text(800,43,'Rotterdam · 50 km-zone',18,MUTED,false,245,'end')"
+JS_LOCATION_NEW = "text(730,43,'Rotterdam · 50 km-zone',18,MUTED,false,245,'end')"
+JS_LOCATION_NEW_56 = "text(800,43,'Rotterdam · 50 km-zone',18,MUTED,false,245,'end')"
 JS_STATUS = "text(204,39,view.error?'Verbinding onderbroken':'Live ADS-B · '+count+' toestel'+(count!==1?'len':''),17,MUTED,false,460)"
-JS_STATUS_NEW = "text(204,39,view.error?'Verbinding onderbroken':'Live ADS-B · '+count+' toestel'+(count!==1?'len':''),17,MUTED,false,340)"
+JS_STATUS_NEW = "text(204,39,view.error?'Verbinding onderbroken':'Live ADS-B · '+count+' toestel'+(count!==1?'len':''),17,MUTED,false,260)"
+JS_STATUS_NEW_56 = "text(204,39,view.error?'Verbinding onderbroken':'Live ADS-B · '+count+' toestel'+(count!==1?'len':''),17,MUTED,false,340)"
 
 
 def patch_known(text: str, javascript: bool = False) -> str:
-    triples = ((JS_OLD,JS_NEW,JS_LOCATION,JS_LOCATION_NEW,JS_STATUS,JS_STATUS_NEW) if javascript else
-               (PY_OLD,PY_NEW,PY_LOCATION,PY_LOCATION_NEW,PY_STATUS,PY_STATUS_NEW))
-    old,new,location,location_new,status,status_new=triples
-    if text.count(new)==1 and old not in text:
-        if text.count(location_new)!=1 or text.count(status_new)!=1:
-            raise ValueError('Onvolledige klokpatch aangetroffen; niets wijzigen.')
-        return text
-    if any(text.count(part)!=1 for part in (old,location,status)) or new in text:
-        raise ValueError('Onbekende Overhead-kop; niets gewijzigd. Vergelijk eerst de actuele bron.')
-    return text.replace(old,new,1).replace(location,location_new,1).replace(status,status_new,1)
+    prefix='JS' if javascript else 'PY'
+    values=globals()
+    target=tuple(values[prefix+'_'+part] for part in ('NEW','LOCATION_NEW','STATUS_NEW'))
+    versions=[target,
+              tuple(values[prefix+'_'+part+'_56'] for part in ('NEW','LOCATION_NEW','STATUS_NEW')),
+              tuple(values[prefix+'_'+part] for part in ('OLD','LOCATION','STATUS'))]
+    all_clocks=[version[0] for version in versions]
+    for version in versions:
+        if all(text.count(part)==1 for part in version) and all(clock not in text for clock in all_clocks if clock!=version[0]):
+            for old,new in zip(version,target):text=text.replace(old,new,1)
+            return text
+    raise ValueError('Onbekende of onvolledige Overhead-kop; niets gewijzigd. Vergelijk eerst de actuele bron.')
 
 
 def patch_python(source: str) -> str:
     # The original Pi renderer is Python. Some later installers embed the JS
     # renderer as a string: decode only that literal, never execute its contents.
-    if PY_OLD in source or PY_NEW in source:
+    if any(clock in source for clock in (PY_OLD,PY_NEW,PY_NEW_56)):
         result=patch_known(source)
     else:
         tree=ast.parse(source)
         candidates=[n for n in ast.walk(tree) if isinstance(n,ast.Constant) and isinstance(n.value,str)
-                    and (JS_OLD in n.value or JS_NEW in n.value)]
+                    and any(clock in n.value for clock in (JS_OLD,JS_NEW,JS_NEW_56))]
         if len(candidates)!=1:
             raise ValueError('Geen eenduidige bekende Nest-klok gevonden; niets gewijzigd.')
         node=candidates[0]
@@ -96,7 +104,7 @@ def apply(path: Path,image: str) -> None:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         original=path.read_bytes();changed=patch_python(original.decode()).encode()
         if changed==original:
-            print('Klok is al 56 px; geen herstart nodig.');return
+            print('Klok is al 80 px; geen herstart nodig.');return
         if "'--test'" not in original.decode() and '"--test"' not in original.decode():
             raise ValueError('Ingebouwde rooktest ontbreekt; niets gewijzigd.')
         fd,name=tempfile.mkstemp(prefix='.clock-candidate-',suffix='.py',dir=path.parent)
@@ -123,7 +131,7 @@ def apply(path: Path,image: str) -> None:
                 replace_atomically(path,original,mode)
                 docker('restart','nest-keuken')
                 raise
-            print('Klok gewijzigd: 28 → 56 px. Reserve: '+str(backup))
+            print('Klok gewijzigd: 28/56 → 80 px. Reserve: '+str(backup))
             print('Renderer in container gecontroleerd. Controleer nu ook het echte Overhead-scherm op Keuken.')
         finally:
             candidate.unlink(missing_ok=True)
@@ -137,7 +145,7 @@ def main() -> None:
     if args.check_file:
         if args.apply:parser.error('--check-file en --apply mogen niet samen')
         before=args.check_file.read_text();after=patch_python(before)
-        print('Bekende kop; 28 → 56 px klaar.' if before!=after else 'Deze klok is al vergroot.')
+        print('Bekende kop; 28/56 → 80 px klaar.' if before!=after else 'Deze klok is al vergroot.')
         return
     path,image=installation()
     if not args.apply:

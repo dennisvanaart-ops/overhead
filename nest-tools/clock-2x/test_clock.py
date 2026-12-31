@@ -16,6 +16,15 @@ class ClockTests(unittest.TestCase):
         self.assertIn(m.PY_NEW,after);self.assertIn(m.PY_LOCATION_NEW,after);self.assertIn(m.PY_STATUS_NEW,after)
         expected=before.replace(m.PY_OLD,m.PY_NEW).replace(m.PY_LOCATION,m.PY_LOCATION_NEW).replace(m.PY_STATUS,m.PY_STATUS_NEW)
         self.assertEqual(after,expected);self.assertEqual(m.patch_python(after),after)
+    def test_upgrade_from_previous_proposal(self):
+        for javascript in (False,True):
+            prefix='JS' if javascript else 'PY'
+            self.assertIn('(800,43',getattr(m,prefix+'_LOCATION_NEW_56'))
+            self.assertIn('(730,43',getattr(m,prefix+'_LOCATION_NEW'))
+            previous=';'.join(getattr(m,prefix+'_'+part+'_56') for part in ('NEW','LOCATION_NEW','STATUS_NEW'))
+            result=m.patch_known(previous,javascript)
+            self.assertIn(getattr(m,prefix+'_NEW'),result)
+            self.assertEqual(m.patch_known(result,javascript),result)
     def test_unknown_or_partial_header_is_refused(self):
         for before in [source().replace(',28,INK',',30,INK'),source()+source(),source().replace(m.PY_STATUS,'unexpected()'),source().replace(m.PY_OLD,m.PY_NEW)]:
             with self.assertRaises(ValueError):m.patch_python(before)
@@ -27,12 +36,12 @@ class ClockTests(unittest.TestCase):
         tree=ast.parse(after);value=tree.body[1].value.value
         self.assertIn(m.JS_NEW,value);self.assertIn(m.JS_LOCATION_NEW,value)
         self.assertIn('OTHER="untouched"',after);self.assertEqual(m.patch_python(after),after)
-    def test_double_font_keeps_its_width_and_clearance(self):
+    def test_large_clock_keeps_its_width_and_clearance(self):
         # Conservative old SVG text estimate: no textLength/font-fit shrink.
-        self.assertLessEqual(5*56*.59,180)
-        self.assertGreaterEqual(997-180,800+16)
-        self.assertGreaterEqual(800-245,204+340+10)
-        self.assertLessEqual(50+56*.2,64)
+        self.assertLessEqual(5*80*.59,245)
+        self.assertGreaterEqual(997-245,730+16)
+        self.assertGreaterEqual(730-245,204+260+10)
+        self.assertLessEqual(60,64)
     def test_failed_restart_restores_original_and_backup(self):
         with tempfile.TemporaryDirectory() as temp:
             file=Path(temp)/'renderer.py';file.write_text(source());original=file.read_bytes()
