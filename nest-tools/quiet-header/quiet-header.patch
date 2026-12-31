@@ -1,0 +1,22 @@
+--- a/overhead_switch.py
++++ b/overhead_switch.py
+@@ -935,9 +935,9 @@
+     out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="600" viewBox="0 0 1024 600" font-family="Arial, DejaVu Sans, sans-serif"><rect width="1024" height="600" fill="{BG}"/>']
+     out.append(radar(view.get('radar_flights',flights) if not error else [],bool(flights) and not preparing,view.get('_map_href')))
+-    out+=[svg_text(28,41,'OVERHEAD',23,INK,True,140,spacing=2),circle(192,32,5,'#dc9c36' if error or loading or stale else '#219e79'),svg_text(204,39,status,17,MUTED,width=260),svg_text(730,43,LABEL+' · 50 km-zone',18,MUTED,width=245,anchor='end'),svg_text(997,60,datetime.now(TZ).strftime('%H:%M'),80,INK,True,245,'end'),f'<path d="M0 64H1024" stroke="{BORDER}"/>']
++    out+=[svg_text(28,43,LABEL+' · 50 km-zone',18,MUTED,width=640),svg_text(976,82,datetime.now(TZ).strftime('%H:%M'),80,INK,True,245,'end'),(svg_text(28,66,status,16,MUTED,width=640) if stale else '')]
+     if not flights or error or loading or preparing:
+         title='Vluchtroutes ophalen' if preparing else 'Vliegtuiggegevens ophalen' if loading else 'Gegevens tijdelijk niet beschikbaar' if error else 'Geen toestellen binnen 50 km' if view.get('outside_only') else 'Geen toestellen op de kaart'
+-        hint='De radar is actueel. De vluchtkaart verschijnt zodra de route klaarstaat.' if preparing else 'Even geduld. Overhead probeert het opnieuw.' if loading or error else 'Tik op een vliegtuig op de kaart om de details te bekijken.' if view.get('outside_only') else 'Nieuwe toestellen verschijnen automatisch op de kaart.'
+-        out += [svg_text(28,217,'RUSTIG IN DE LUCHT' if not error and not loading and not preparing else 'OVERHEAD',16,BLUE,True,620,spacing=1.5),svg_text(28,285,title,42,INK,True,640)]
++        hint='Tik op een vliegtuig voor details.' if view.get('outside_only') and not (preparing or loading or error) else ''
++        out += [svg_text(28,285,title,42,INK,True,640)]
+         words=hint.split();rows=['']
+         for w in words:
+@@ -1647,5 +1647,5 @@
+     s=flight_svg({'flights':[a],'radar_flights':[a,west],'count':1,'_map_href':'/local-map.png'})
+     root=ET.fromstring(s)
+-    assert s.index('data-key="plane-abc124"')<s.index('data-key="map-reading-veil"')<s.index('OVERHEAD')
++    assert s.index('data-key="plane-abc124"')<s.index('data-key="map-reading-veil"')<s.index('50 km-zone')
+     assert s.index('data-key="plane-abc124"')<s.index('fill-opacity="0.84"')
+     assert 'width="1024" height="600" href="/local-map.png"' in s
