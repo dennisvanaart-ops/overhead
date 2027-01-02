@@ -1,0 +1,1767 @@
+{
+  "sourceRepository": "https://github.com/Jxck-S/airline-logos",
+  "sourceCommit": "e0b218991caef4832e0db911136173e8eead942a",
+  "purpose": "Local airline identification; assets retain their owners marks and colours.",
+  "aliases": {
+    "EJU": "EZY",
+    "EZS": "EZY",
+    "KLC": "KLM",
+    "TVF": "TRA",
+    "RUK": "RYR"
+  },
+  "names": {
+    "KLM": "KLM Royal Dutch Airlines",
+    "TRA": "Transavia",
+    "MPH": "Martinair",
+    "BAW": "British Airways",
+    "DLH": "Lufthansa",
+    "AFR": "Air France",
+    "EZY": "easyJet",
+    "RYR": "Ryanair",
+    "EWG": "Eurowings",
+    "SAS": "Scandinavian Airlines",
+    "FIN": "Finnair",
+    "AUA": "Austrian Airlines",
+    "SWR": "Swiss International",
+    "TAP": "TAP Air Portugal",
+    "IBE": "Iberia",
+    "VLG": "Vueling",
+    "BEL": "Brussels Airlines",
+    "NAX": "Norwegian",
+    "WZZ": "Wizz Air",
+    "TVS": "Travel Service",
+    "AEE": "Aegean Airlines",
+    "THY": "Turkish Airlines",
+    "LOT": "LOT Polish Airlines",
+    "CSA": "Czech Airlines",
+    "ICE": "Icelandair",
+    "SIA": "Singapore Airlines",
+    "FDX": "FedEx",
+    "UPS": "UPS Airlines",
+    "GTI": "Atlas Air",
+    "CLX": "Cargolux",
+    "UAE": "Emirates",
+    "QTR": "Qatar Airways",
+    "ETD": "Etihad Airways",
+    "ELY": "El Al",
+    "SAA": "South African Airways",
+    "AAL": "American Airlines",
+    "DAL": "Delta Air Lines",
+    "UAL": "United Airlines",
+    "ACA": "Air Canada",
+    "CPA": "Cathay Pacific",
+    "CCA": "Air China",
+    "JAL": "Japan Airlines",
+    "ANA": "All Nippon Airways",
+    "KAL": "Korean Air",
+    "BER": "Air Berlin",
+    "NOS": "Neos",
+    "TUI": "TUI fly",
+    "CFG": "Condor",
+    "VOE": "Volotea",
+    "TVF": "Transavia France",
+    "HVN": "Vietnam Airlines",
+    "PGT": "Pegasus Airlines",
+    "NSZ": "Norwegian Air Sweden",
+    "ITY": "ITA Airways",
+    "SLM": "Surinam Airways",
+    "LIFE": "Hulpdienst"
+  },
+  "colors": {
+    "KLM": "#30b1dc",
+    "UAE": "#f67866",
+    "TRA": "#70d08a",
+    "IBE": "#f3b84f",
+    "ITY": "#83adf0",
+    "SLM": "#f7d857",
+    "DLH": "#ffcc43",
+    "AFR": "#a5bdeb",
+    "BAW": "#8faee6",
+    "EZY": "#fd9949",
+    "RYR": "#f8d14f",
+    "THY": "#f67866",
+    "QTR": "#cf9cb8",
+    "SAS": "#92a9df",
+    "LIFE": "#ffd548",
+    "FIN": "#0c0243",
+    "NSZ": "#e5212d",
+    "DAL": "#e31837",
+    "VLG": "#F9B700",
+    "WZZ": "#C6007E",
+    "NAX": "#D81F26",
+    "EWG": "#8E44AD",
+    "SWR": "#E30613",
+    "TAP": "#006F3C",
+    "TUI": "#EE2E7B",
+    "CFG": "#F26522",
+    "AUA": "#C8102E",
+    "BEL": "#1C1C6E",
+    "UAL": "#005DAA",
+    "AAL": "#0078D2"
+  },
+  "iata": {
+    "KLM": "KL",
+    "UAE": "EK",
+    "TRA": "HV",
+    "IBE": "IB",
+    "ITY": "AZ",
+    "SLM": "PY",
+    "DLH": "LH",
+    "AFR": "AF",
+    "BAW": "BA",
+    "EZY": "U2",
+    "RYR": "FR",
+    "THY": "TK",
+    "QTR": "QR",
+    "SAS": "SK",
+    "LIFE": "MAA",
+    "FIN": "AY",
+    "NSZ": "D8",
+    "DAL": "DL",
+    "TFL": "OR",
+    "CND": "CD",
+    "MPH": "MP",
+    "BEL": "SN",
+    "JAF": "TB",
+    "EJU": "U2",
+    "EZS": "U2",
+    "RUK": "FR",
+    "EWG": "EW",
+    "AUA": "OS",
+    "SWR": "LX",
+    "TAP": "TP",
+    "IBS": "I2",
+    "VLG": "VY",
+    "AEA": "UX",
+    "WZZ": "W6",
+    "WMT": "W6",
+    "WUK": "W6",
+    "AEE": "A3",
+    "PGT": "PC",
+    "SXS": "XQ",
+    "CAI": "XC",
+    "LOT": "LO",
+    "ICE": "FI",
+    "EIN": "EI",
+    "VIR": "VS",
+    "LGL": "LG",
+    "BTI": "BT",
+    "CTN": "OU",
+    "ASL": "JU",
+    "ROT": "RO",
+    "LZB": "FB",
+    "CSA": "OK",
+    "TVS": "QS",
+    "EXS": "LS",
+    "TOM": "BY",
+    "TUI": "X3",
+    "CFG": "DE",
+    "VOE": "V7",
+    "TVF": "TO",
+    "NOZ": "DY",
+    "WIF": "WF",
+    "DTR": "DX",
+    "FLI": "RC",
+    "GRL": "GL",
+    "DLA": "EN",
+    "CLH": "CL",
+    "EDW": "WK",
+    "KMM": "KM",
+    "CYP": "CY",
+    "CCM": "XK",
+    "CRL": "SS",
+    "FBU": "BF",
+    "FWI": "TX",
+    "BLA": "0B",
+    "AHY": "J2",
+    "KZR": "KC",
+    "UZB": "HY",
+    "ETD": "EY",
+    "FDB": "FZ",
+    "ABY": "G9",
+    "SVA": "SV",
+    "KNE": "XY",
+    "GFA": "GF",
+    "OMA": "WY",
+    "KAC": "KU",
+    "JZR": "J9",
+    "RJA": "RJ",
+    "MEA": "ME",
+    "ELY": "LY",
+    "MSR": "MS",
+    "RAM": "AT",
+    "TAR": "TU",
+    "DAH": "AH",
+    "ETH": "ET",
+    "KQA": "KQ",
+    "SAA": "SA",
+    "RWD": "WB",
+    "MAU": "MK",
+    "ATC": "TC",
+    "AAL": "AA",
+    "UAL": "UA",
+    "ACA": "AC",
+    "WJA": "WS",
+    "TSC": "TS",
+    "ASA": "AS",
+    "JBU": "B6",
+    "SWA": "WN",
+    "NKS": "NK",
+    "FFT": "F9",
+    "HAL": "HA",
+    "AMX": "AM",
+    "CMP": "CM",
+    "AVA": "AV",
+    "LAN": "LA",
+    "GLO": "G3",
+    "AZU": "AD",
+    "ARG": "AR",
+    "BWA": "BW",
+    "SIA": "SQ",
+    "TGW": "TR",
+    "CPA": "CX",
+    "CRK": "HX",
+    "HKE": "UO",
+    "CCA": "CA",
+    "CES": "MU",
+    "CSN": "CZ",
+    "CHH": "HU",
+    "CSC": "3U",
+    "CXA": "MF",
+    "DKH": "HO",
+    "CQH": "9C",
+    "CDG": "SC",
+    "CSZ": "ZH",
+    "AMU": "NX",
+    "CAL": "CI",
+    "EVA": "BR",
+    "JAL": "JL",
+    "ANA": "NH",
+    "APJ": "MM",
+    "JJP": "GK",
+    "KAL": "KE",
+    "AAR": "OZ",
+    "JJA": "7C",
+    "JNA": "LJ",
+    "TWB": "TW",
+    "ABL": "BX",
+    "ESR": "ZE",
+    "THA": "TG",
+    "BKP": "PG",
+    "AIQ": "FD",
+    "HVN": "VN",
+    "VJC": "VJ",
+    "BAV": "QH",
+    "MAS": "MH",
+    "AXM": "AK",
+    "XAX": "D7",
+    "GIA": "GA",
+    "RBA": "BI",
+    "PAL": "PR",
+    "CEB": "5J",
+    "AIC": "AI",
+    "IGO": "6E",
+    "SEJ": "SG",
+    "ALK": "UL",
+    "PIA": "PK",
+    "BBC": "BG",
+    "QFA": "QF",
+    "JST": "JQ",
+    "VOZ": "VA",
+    "ANZ": "NZ",
+    "FJI": "FJ",
+    "ANG": "PX",
+    "CLX": "CV",
+    "UPS": "5X",
+    "FDX": "FX",
+    "GTI": "5Y",
+    "BCS": "QY",
+    "TAY": "3V",
+    "ABW": "RU",
+    "CKS": "K4",
+    "PAC": "PO",
+    "CKK": "CK"
+  },
+  "assets": {
+    "AAL": {
+      "path": "radarbox_logos/AAL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AAL.png",
+      "sha256": "3ef94c38daf15a2421412ddec1e575972076a5a2d09952031c91ddc5967cca27",
+      "bytes": 2180,
+      "width": 54,
+      "height": 54
+    },
+    "AAR": {
+      "path": "radarbox_logos/AAR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AAR.png",
+      "sha256": "c7059965b0fee7fb4f046ae782e8f98cddbc4e0f8d4efc6e32328712d2ed56f8",
+      "bytes": 900,
+      "width": 54,
+      "height": 54
+    },
+    "ABD": {
+      "path": "flightaware_logos/ABD.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/flightaware_logos/ABD.png",
+      "sha256": "1af56b509174ee3d04ce843e8fc2b77def8dce6e92cbf872665bae5a38999fc9",
+      "bytes": 2783,
+      "width": 90,
+      "height": 90
+    },
+    "ABL": {
+      "path": "radarbox_logos/ABL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ABL.png",
+      "sha256": "19489d43469a76828a3ed9615115ced317dfee0f2cac22eec46f40490245ae1f",
+      "bytes": 4964,
+      "width": 54,
+      "height": 54
+    },
+    "ABW": {
+      "path": "radarbox_logos/ABW.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ABW.png",
+      "sha256": "5a045eaed679e34600b58bf92717589a18608ffe1722ad3721224ddcbda6ea3b",
+      "bytes": 2325,
+      "width": 54,
+      "height": 54
+    },
+    "ABY": {
+      "path": "radarbox_logos/ABY.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ABY.png",
+      "sha256": "f0ccc2419857dea398cdba475025358fe95ccb279bb3086f34628d13a4255b2c",
+      "bytes": 1149,
+      "width": 54,
+      "height": 54
+    },
+    "ACA": {
+      "path": "radarbox_logos/ACA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ACA.png",
+      "sha256": "b215d6661172bc1c53a228f16951a7fe3c478fee3aad4a734689170299be98b8",
+      "bytes": 1992,
+      "width": 54,
+      "height": 54
+    },
+    "AEA": {
+      "path": "radarbox_logos/AEA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AEA.png",
+      "sha256": "c1f84428f23a11228f7e6355ff6709590152034ec214e72911eaf3fb7a51f8f6",
+      "bytes": 1418,
+      "width": 54,
+      "height": 54
+    },
+    "AEE": {
+      "path": "radarbox_logos/AEE.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AEE.png",
+      "sha256": "a26a09762cf6e6b9798da186a87321f72e763e9954fa7f5ce711336336d48cf9",
+      "bytes": 1149,
+      "width": 54,
+      "height": 54
+    },
+    "AFR": {
+      "path": "radarbox_logos/AFR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AFR.png",
+      "sha256": "81ef0881dad83487658f8f19fabf7c5ce8e7cb368dd809a7485566c6287ec4c4",
+      "bytes": 444,
+      "width": 54,
+      "height": 54
+    },
+    "AHY": {
+      "path": "radarbox_logos/AHY.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AHY.png",
+      "sha256": "ff5100658eb5910334c226ed93bffdbcfd84411edb50b6a3013d75a1b4213035",
+      "bytes": 1984,
+      "width": 54,
+      "height": 54
+    },
+    "AIC": {
+      "path": "radarbox_logos/AIC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AIC.png",
+      "sha256": "b6f881d14bc6368996c3a29c776b09c3b2534e6482f7468df338f03136e8f26c",
+      "bytes": 2019,
+      "width": 54,
+      "height": 54
+    },
+    "AIQ": {
+      "path": "radarbox_logos/AIQ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AIQ.png",
+      "sha256": "d18e925b39021e65cc91a6ce74251b21a22a62fdff27a13aef48240d4f62ee44",
+      "bytes": 1900,
+      "width": 54,
+      "height": 54
+    },
+    "ALK": {
+      "path": "radarbox_logos/ALK.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ALK.png",
+      "sha256": "68174541ffe6cdb999fa26ac553a4a047b26e8cb8aab875c802cb03d655abc5a",
+      "bytes": 1358,
+      "width": 54,
+      "height": 54
+    },
+    "AMU": {
+      "path": "radarbox_logos/AMU.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AMU.png",
+      "sha256": "68e1eadac2cf237a5e3f78149b71e64e615784cd093e60cfa33bd1f4783c9f23",
+      "bytes": 1452,
+      "width": 54,
+      "height": 54
+    },
+    "AMX": {
+      "path": "radarbox_logos/AMX.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AMX.png",
+      "sha256": "21a9b689d42532805c042ed34e8534a2e42ee98919d6c58b98f7f58b4e6fd398",
+      "bytes": 1080,
+      "width": 54,
+      "height": 54
+    },
+    "ANA": {
+      "path": "radarbox_logos/ANA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ANA.png",
+      "sha256": "495fcdb60192c2bc242051923514b53cd21f0fe6c6b114ef4f5aeab39ac9bbfb",
+      "bytes": 1077,
+      "width": 54,
+      "height": 54
+    },
+    "ANG": {
+      "path": "radarbox_logos/ANG.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ANG.png",
+      "sha256": "ef4dff8a546a163cbb89afed9541169978aacac79cb3aa7ec245cdc2f323ed94",
+      "bytes": 2526,
+      "width": 54,
+      "height": 54
+    },
+    "ANZ": {
+      "path": "radarbox_logos/ANZ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ANZ.png",
+      "sha256": "063945c6b31e4bc3e3b68c061e83a7eeac47ba28791262484873a3bb355fbde5",
+      "bytes": 1389,
+      "width": 54,
+      "height": 54
+    },
+    "APJ": {
+      "path": "radarbox_logos/APJ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/APJ.png",
+      "sha256": "56555466183c6ab4e56d749b23beaecef1dfdd8aeea7970f58ed35f5ec3cc7f0",
+      "bytes": 2306,
+      "width": 54,
+      "height": 54
+    },
+    "ARG": {
+      "path": "radarbox_logos/ARG.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ARG.png",
+      "sha256": "929014eb49b12730c53f4a539120509c6572fd1e4a034b2e8a55dcd80763eb65",
+      "bytes": 567,
+      "width": 54,
+      "height": 54
+    },
+    "ASA": {
+      "path": "radarbox_logos/ASA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ASA.png",
+      "sha256": "a0a16f6e1f3d18a7b51ef4be4b79540befe9f6869905e80e58b6d747b7da220e",
+      "bytes": 1672,
+      "width": 54,
+      "height": 54
+    },
+    "ASL": {
+      "path": "radarbox_logos/ASL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ASL.png",
+      "sha256": "74db5afcf8c9df919bdb84210e2d45d014ed665e555c7b0b113dc8310312d630",
+      "bytes": 1802,
+      "width": 54,
+      "height": 54
+    },
+    "ATC": {
+      "path": "flightaware_logos/ATC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/flightaware_logos/ATC.png",
+      "sha256": "e7072cf869912e09ee2622c5b5f28627b6bdc2b682405472a8cf2b38e0539eab",
+      "bytes": 3375,
+      "width": 90,
+      "height": 90
+    },
+    "AUA": {
+      "path": "radarbox_logos/AUA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AUA.png",
+      "sha256": "78e155938a41b0955b37b2f4d231c15b491b806d0e6505f11e15ae1c0b7ac568",
+      "bytes": 1047,
+      "width": 54,
+      "height": 54
+    },
+    "AVA": {
+      "path": "radarbox_logos/AVA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AVA.png",
+      "sha256": "c0530914edec655eed2b7bac5dccefe1bbe8e6b917c04b075f4a7087ea161d63",
+      "bytes": 804,
+      "width": 54,
+      "height": 54
+    },
+    "AXM": {
+      "path": "radarbox_logos/AXM.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AXM.png",
+      "sha256": "243e2dcc7d285e9e04534edbbd5cc40bdcc8350af32fb91697627a3d6c98c110",
+      "bytes": 4067,
+      "width": 54,
+      "height": 54
+    },
+    "AZU": {
+      "path": "radarbox_logos/AZU.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/AZU.png",
+      "sha256": "272a1465cc5327a40b455e6769884fd21a7bfaa3c73058ea03be21c380486362",
+      "bytes": 1525,
+      "width": 54,
+      "height": 54
+    },
+    "BAV": {
+      "path": "radarbox_logos/BAV.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BAV.png",
+      "sha256": "9a46c87554f436762d911d46d15c62a2ed140d968b7546baabe574ad2e54aff3",
+      "bytes": 1124,
+      "width": 54,
+      "height": 54
+    },
+    "BAW": {
+      "path": "radarbox_logos/BAW.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BAW.png",
+      "sha256": "8f5a456661bea6fda64d49363978aa939ca3ca1ebcbb278638839c164b3f9f3e",
+      "bytes": 647,
+      "width": 54,
+      "height": 54
+    },
+    "BBC": {
+      "path": "radarbox_logos/BBC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BBC.png",
+      "sha256": "4d219d43507fc56f703ab959c1d1154e4511a96cc8365556b095b204d1174ee2",
+      "bytes": 1528,
+      "width": 54,
+      "height": 54
+    },
+    "BCS": {
+      "path": "radarbox_logos/BCS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BCS.png",
+      "sha256": "fd6880d3d37f12cbb9da6549846bb68547300fbb04a237c866a61a639ce7ed79",
+      "bytes": 989,
+      "width": 54,
+      "height": 54
+    },
+    "BEL": {
+      "path": "radarbox_logos/BEL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BEL.png",
+      "sha256": "5e608eb92915e94a561fc8d608ebf8264c674415a84a86d45b767768703c141d",
+      "bytes": 4083,
+      "width": 54,
+      "height": 54
+    },
+    "BER": {
+      "path": "radarbox_logos/BER.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BER.png",
+      "sha256": "fb8995d3d6b37ec4d983e06cea1e28f19e8f3cf743917d1eb3627ba3ae4cec16",
+      "bytes": 1565,
+      "width": 54,
+      "height": 54
+    },
+    "BKP": {
+      "path": "radarbox_logos/BKP.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BKP.png",
+      "sha256": "583f1d5f40ec7f98f4b0938a7a771c5460559439a11eef5eb3e6a3e7e0f62df3",
+      "bytes": 1352,
+      "width": 54,
+      "height": 54
+    },
+    "BLA": {
+      "path": "radarbox_logos/BLA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BLA.png",
+      "sha256": "47504545de12fdea0ddf91fb452b3de876533039e9cbdd7c5409c8aea95f687a",
+      "bytes": 3704,
+      "width": 54,
+      "height": 54
+    },
+    "BTI": {
+      "path": "radarbox_logos/BTI.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BTI.png",
+      "sha256": "d569aba6d9858a5862e481e3e5b535ce1c17ec6499d7e9ec300de3d424c3078c",
+      "bytes": 1356,
+      "width": 54,
+      "height": 54
+    },
+    "BWA": {
+      "path": "radarbox_logos/BWA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/BWA.png",
+      "sha256": "8f47d9e54fe3429a29aef19fe799793809cc9c1dcff77042b6fbf830a9489245",
+      "bytes": 2363,
+      "width": 54,
+      "height": 54
+    },
+    "CAI": {
+      "path": "radarbox_logos/CAI.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CAI.png",
+      "sha256": "18387388db83e370ebff6f761d40b4426aace98f5a3f0541cf7481d3602c096b",
+      "bytes": 1344,
+      "width": 54,
+      "height": 54
+    },
+    "CAL": {
+      "path": "radarbox_logos/CAL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CAL.png",
+      "sha256": "8203b4f00718d18710fb73a99eddb5ee0e513c975b6b5994ccf586d942c0f097",
+      "bytes": 4561,
+      "width": 54,
+      "height": 54
+    },
+    "CCA": {
+      "path": "radarbox_logos/CCA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CCA.png",
+      "sha256": "1420f41d2afbcb2b52d8064b9f1e2465632eda23c40ef4aacb977f8f1ad2caca",
+      "bytes": 1734,
+      "width": 54,
+      "height": 54
+    },
+    "CCM": {
+      "path": "radarbox_logos/CCM.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CCM.png",
+      "sha256": "041fa6ce3cb709d16ecf7d99733c4749b3beaeb7e799db60bb356c1d819d0b76",
+      "bytes": 788,
+      "width": 54,
+      "height": 54
+    },
+    "CDG": {
+      "path": "radarbox_logos/CDG.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CDG.png",
+      "sha256": "9877786113fd5cc1b721fdd09806617634d98abbfc8ed38860eb60fe01cbf3d6",
+      "bytes": 4719,
+      "width": 54,
+      "height": 54
+    },
+    "CEB": {
+      "path": "radarbox_logos/CEB.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CEB.png",
+      "sha256": "05e1e29fca51e422d956ff48915d7595e4df6d45696129607fb9fd0848978a33",
+      "bytes": 3094,
+      "width": 54,
+      "height": 54
+    },
+    "CES": {
+      "path": "radarbox_logos/CES.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CES.png",
+      "sha256": "6edf29f95f2fa35ca939265f07af4a085bdc1845a4e21190903162c1d6b0b380",
+      "bytes": 2704,
+      "width": 54,
+      "height": 54
+    },
+    "CFG": {
+      "path": "radarbox_logos/CFG.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CFG.png",
+      "sha256": "a0df490088adfe613beaaf46e72f17d6634619f1ebc482397b361219c6f8bcdc",
+      "bytes": 962,
+      "width": 54,
+      "height": 54
+    },
+    "CHH": {
+      "path": "radarbox_logos/CHH.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CHH.png",
+      "sha256": "15d27e87e3747ca8dcbfbc32d482b78329b73c354fd231623f741642d01fa29b",
+      "bytes": 2604,
+      "width": 54,
+      "height": 54
+    },
+    "CKK": {
+      "path": "flightaware_logos/CKK.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/flightaware_logos/CKK.png",
+      "sha256": "6ede0a64cf64f31ad9a54fb27a1cdd716a3ce905effedc59ea6ae2158504d07b",
+      "bytes": 2763,
+      "width": 90,
+      "height": 90
+    },
+    "CKS": {
+      "path": "radarbox_logos/CKS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CKS.png",
+      "sha256": "9cb8ebab018936b6d611f455ab925ae57a05265f189871a09d9744cca3266540",
+      "bytes": 5831,
+      "width": 54,
+      "height": 54
+    },
+    "CLH": {
+      "path": "radarbox_logos/CLH.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CLH.png",
+      "sha256": "192f37b4610278ca41b64bc9f6c2a403317f85e9813b45419e568941cdee4aab",
+      "bytes": 1969,
+      "width": 54,
+      "height": 54
+    },
+    "CLX": {
+      "path": "radarbox_logos/CLX.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CLX.png",
+      "sha256": "46b86fac3f1d5ab3dc80f595722c9efa0a2fa91cadc9dab2df4956ce0eb9b3be",
+      "bytes": 3102,
+      "width": 54,
+      "height": 54
+    },
+    "CMP": {
+      "path": "radarbox_logos/CMP.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CMP.png",
+      "sha256": "4ebb4b3926ceba746f704ab8411fc2fbc968525947d68548a1ff7dea6d2f2596",
+      "bytes": 2036,
+      "width": 54,
+      "height": 54
+    },
+    "CND": {
+      "path": "radarbox_logos/CND.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CND.png",
+      "sha256": "18387388db83e370ebff6f761d40b4426aace98f5a3f0541cf7481d3602c096b",
+      "bytes": 1344,
+      "width": 54,
+      "height": 54
+    },
+    "CPA": {
+      "path": "radarbox_logos/CPA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CPA.png",
+      "sha256": "dff7840d8d1b386b5ee663dd44faddd25bb7d1118c9c235946467290b9af17d7",
+      "bytes": 1157,
+      "width": 54,
+      "height": 54
+    },
+    "CQH": {
+      "path": "radarbox_logos/CQH.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CQH.png",
+      "sha256": "84fc12b157542c9ae462ff2bbf94a83a6b0c95def437cc0e05efe842fc867bd3",
+      "bytes": 1529,
+      "width": 54,
+      "height": 54
+    },
+    "CRK": {
+      "path": "radarbox_logos/CRK.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CRK.png",
+      "sha256": "26d811006e41b2b36645920daacff400bb8d8b65117ee2a98b78d8b757c5a909",
+      "bytes": 1858,
+      "width": 54,
+      "height": 54
+    },
+    "CRL": {
+      "path": "radarbox_logos/CRL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CRL.png",
+      "sha256": "5c73e35bfcb295d0990e07eae52aa24eed37874634cf25fb8115961b4077e2e3",
+      "bytes": 2259,
+      "width": 54,
+      "height": 54
+    },
+    "CSA": {
+      "path": "radarbox_logos/CSA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CSA.png",
+      "sha256": "16f4d08c830745f0556f360d4551c6455abcacc36392649a11a7aa4f570f8089",
+      "bytes": 1452,
+      "width": 54,
+      "height": 54
+    },
+    "CSC": {
+      "path": "radarbox_logos/CSC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CSC.png",
+      "sha256": "e395d0cc7fdd5df8d97c7837d93e6b76e500ff7d7b5776dff36182ee85373420",
+      "bytes": 2362,
+      "width": 54,
+      "height": 54
+    },
+    "CSN": {
+      "path": "radarbox_logos/CSN.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CSN.png",
+      "sha256": "d37aa8446bac740419bde8e4c3204d4634b109d8746767a4db9c7471d1bd06a3",
+      "bytes": 4200,
+      "width": 54,
+      "height": 54
+    },
+    "CSZ": {
+      "path": "radarbox_logos/CSZ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CSZ.png",
+      "sha256": "7fe5bdd966bb5ad7ffe4b473e262c709ff93d0b638d9770bf70f8c3496727e74",
+      "bytes": 1894,
+      "width": 54,
+      "height": 54
+    },
+    "CTN": {
+      "path": "radarbox_logos/CTN.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CTN.png",
+      "sha256": "b30038a8d9f488028229bc3a408d55d8b764bcfa58ed3e13fbf52d5194e8633c",
+      "bytes": 1119,
+      "width": 54,
+      "height": 54
+    },
+    "CXA": {
+      "path": "radarbox_logos/CXA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CXA.png",
+      "sha256": "3fc981cd2f3afd3a0738a7a47150f3cb9472685c5fce105f72a34946c6b9c602",
+      "bytes": 743,
+      "width": 54,
+      "height": 54
+    },
+    "CYP": {
+      "path": "radarbox_logos/CYP.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/CYP.png",
+      "sha256": "23a6a1fe9f66cd07d1d40e5473d8daf5ee8c74a54240d72383c41a5baeee4247",
+      "bytes": 1584,
+      "width": 54,
+      "height": 54
+    },
+    "DAH": {
+      "path": "radarbox_logos/DAH.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/DAH.png",
+      "sha256": "3d7b0385575784ed4fbd77ceac7f3373768de9fb26d0b982c41fa00c4ec8d622",
+      "bytes": 1850,
+      "width": 54,
+      "height": 54
+    },
+    "DAL": {
+      "path": "radarbox_logos/DAL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/DAL.png",
+      "sha256": "66cf159427f1c75c04b372b74cb069f1ceab05131b734203eec0758a9a11f555",
+      "bytes": 1391,
+      "width": 70,
+      "height": 70
+    },
+    "DKH": {
+      "path": "radarbox_logos/DKH.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/DKH.png",
+      "sha256": "1dde2af0bccf10e5844efe1fd4fe12486b4b97582e256c7cf6b8e389d35ec69d",
+      "bytes": 3058,
+      "width": 54,
+      "height": 54
+    },
+    "DLA": {
+      "path": "radarbox_logos/DLA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/DLA.png",
+      "sha256": "d1bca38672f7c89f4321a24ad1740f9991ec98ee3360ebcb90b7bb087832dbef",
+      "bytes": 1057,
+      "width": 54,
+      "height": 54
+    },
+    "DLH": {
+      "path": "radarbox_logos/DLH.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/DLH.png",
+      "sha256": "3d832250c43590a3f6dc9bad7af52f805de476078552ad8b148b0d1fde977c98",
+      "bytes": 2077,
+      "width": 54,
+      "height": 54
+    },
+    "DTR": {
+      "path": "radarbox_logos/DTR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/DTR.png",
+      "sha256": "bbf3c0e67752d79f9ce9152b84d691c27fc8ed618199fd4e4962e7757a9263d0",
+      "bytes": 2368,
+      "width": 54,
+      "height": 54
+    },
+    "EDW": {
+      "path": "radarbox_logos/EDW.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/EDW.png",
+      "sha256": "5c25af537e3d7355ad554f56846dfb7dac01a5c871da6a83917b86d905900807",
+      "bytes": 3052,
+      "width": 54,
+      "height": 54
+    },
+    "EIN": {
+      "path": "radarbox_logos/EIN.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/EIN.png",
+      "sha256": "0ad629b73ce0de3c12d7cce7df2755e265ec7db01d9c931f03d18482f89e3504",
+      "bytes": 1199,
+      "width": 54,
+      "height": 54
+    },
+    "EJU": {
+      "path": "radarbox_logos/EJU.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/EJU.png",
+      "sha256": "8622bd6951a347e4dbdc2e74c330d73334acab62a725c293983dae18b3ef05fe",
+      "bytes": 870,
+      "width": 54,
+      "height": 54
+    },
+    "ELY": {
+      "path": "radarbox_logos/ELY.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ELY.png",
+      "sha256": "2e6d11795cfe2b68b09534d86d1ae2ecc916388fd9fb1718f9ed33ac11f211a1",
+      "bytes": 520,
+      "width": 54,
+      "height": 54
+    },
+    "ESR": {
+      "path": "radarbox_logos/ESR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ESR.png",
+      "sha256": "0dcfc42012600b993e082015fcae3016e8560e96d1f0114433451b74ae28ad5b",
+      "bytes": 3432,
+      "width": 54,
+      "height": 54
+    },
+    "ETD": {
+      "path": "radarbox_logos/ETD.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ETD.png",
+      "sha256": "eb203a4dc44774a86c29ae6c9e229397d3138ee675916118d1f009df5e8df3d6",
+      "bytes": 1115,
+      "width": 54,
+      "height": 54
+    },
+    "ETH": {
+      "path": "radarbox_logos/ETH.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ETH.png",
+      "sha256": "8ac3b9a93c0d4e1dad0e8edd281338817d97e905be40d2b4ca04addc7f09c3b5",
+      "bytes": 1459,
+      "width": 54,
+      "height": 54
+    },
+    "EVA": {
+      "path": "radarbox_logos/EVA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/EVA.png",
+      "sha256": "86b147c5d4e815b7ab2b38f8d755e363e2eba3f324f73436a2774a45ab7e3c11",
+      "bytes": 2656,
+      "width": 54,
+      "height": 54
+    },
+    "EWG": {
+      "path": "radarbox_logos/EWG.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/EWG.png",
+      "sha256": "46e127b6311881348052d52a7928722eb89c64a39ea62e009639ac06440e79ec",
+      "bytes": 2045,
+      "width": 54,
+      "height": 54
+    },
+    "EXS": {
+      "path": "radarbox_logos/EXS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/EXS.png",
+      "sha256": "98313474319661d4d0ac3752751c992e75de852c75ad74f28a4fdb3aa1ac4b78",
+      "bytes": 1181,
+      "width": 54,
+      "height": 54
+    },
+    "EZS": {
+      "path": "radarbox_logos/EZS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/EZS.png",
+      "sha256": "8622bd6951a347e4dbdc2e74c330d73334acab62a725c293983dae18b3ef05fe",
+      "bytes": 870,
+      "width": 54,
+      "height": 54
+    },
+    "EZY": {
+      "path": "radarbox_logos/EZY.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/EZY.png",
+      "sha256": "8622bd6951a347e4dbdc2e74c330d73334acab62a725c293983dae18b3ef05fe",
+      "bytes": 870,
+      "width": 54,
+      "height": 54
+    },
+    "FBU": {
+      "path": "radarbox_logos/FBU.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/FBU.png",
+      "sha256": "c09dcc637474376432b1985fc2bb3b632f7e35c1422e544626fa12f21ec0a3cb",
+      "bytes": 5445,
+      "width": 54,
+      "height": 54
+    },
+    "FDB": {
+      "path": "radarbox_logos/FDB.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/FDB.png",
+      "sha256": "9f2370f3710cecab960ca06a6bd11860370fe246b7fffd8664b8694cc6011d5b",
+      "bytes": 1205,
+      "width": 54,
+      "height": 54
+    },
+    "FDX": {
+      "path": "radarbox_logos/FDX.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/FDX.png",
+      "sha256": "c7bec6fc21ad752ff664edb4609a10daeb513af8a2ce8b92885968c0cec05ef8",
+      "bytes": 1419,
+      "width": 54,
+      "height": 54
+    },
+    "FFT": {
+      "path": "radarbox_logos/FFT.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/FFT.png",
+      "sha256": "0d23e3cc2f82f241164687d4392d76c1c5dbf59eb1eae853d8f5eab0e4575af6",
+      "bytes": 681,
+      "width": 54,
+      "height": 54
+    },
+    "FIN": {
+      "path": "radarbox_logos/FIN.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/FIN.png",
+      "sha256": "d8b0c1f0d8b14267f0f3615434d12e85a01689809da063f76f647c4dfaf40bf2",
+      "bytes": 1287,
+      "width": 54,
+      "height": 54
+    },
+    "FJI": {
+      "path": "radarbox_logos/FJI.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/FJI.png",
+      "sha256": "76dd526550ba740d073aae6e2bbb8ac23c712011b16ac1c826b9f70e6f973b5d",
+      "bytes": 2920,
+      "width": 54,
+      "height": 54
+    },
+    "FLI": {
+      "path": "radarbox_logos/FLI.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/FLI.png",
+      "sha256": "6de1b030ae28247698bd145f9245dfa48bf7606cf3bc1594609cac229ebee7bc",
+      "bytes": 785,
+      "width": 54,
+      "height": 54
+    },
+    "FWI": {
+      "path": "radarbox_logos/FWI.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/FWI.png",
+      "sha256": "a13c4f46c7c3bc973d81f399cd47d80cd59fdfae1cb6f630fc2ce5961f97f628",
+      "bytes": 2595,
+      "width": 54,
+      "height": 54
+    },
+    "GFA": {
+      "path": "radarbox_logos/GFA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/GFA.png",
+      "sha256": "245330d11c7309a0389bd2737c3fa8b809146a780dd33ff57cbda408ca48bc16",
+      "bytes": 1950,
+      "width": 54,
+      "height": 54
+    },
+    "GIA": {
+      "path": "radarbox_logos/GIA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/GIA.png",
+      "sha256": "33fb8f9d9142e42be76e5466e96c26f831965f64b6d56428d6880bffeab4a3d9",
+      "bytes": 1296,
+      "width": 54,
+      "height": 54
+    },
+    "GLO": {
+      "path": "radarbox_logos/GLO.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/GLO.png",
+      "sha256": "e654c0477003f95dc446db30e4b810841dfbe8fcca16f1488a601942ee58f0bf",
+      "bytes": 2938,
+      "width": 54,
+      "height": 54
+    },
+    "GRL": {
+      "path": "radarbox_logos/GRL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/GRL.png",
+      "sha256": "d476c9691f58f3ccac96f85eb2ceb7be76951a62fa53ddf80abf031c762f26f4",
+      "bytes": 1374,
+      "width": 54,
+      "height": 54
+    },
+    "GTI": {
+      "path": "radarbox_logos/GTI.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/GTI.png",
+      "sha256": "76420b8993b86683d4c2babe103f25f39b9dde3009f522cb7cc12df580cdf45d",
+      "bytes": 1738,
+      "width": 54,
+      "height": 54
+    },
+    "HAL": {
+      "path": "radarbox_logos/HAL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/HAL.png",
+      "sha256": "37a26575536303282ee030eecc0b376890ca7dd4bb34250d83557543e3d228f0",
+      "bytes": 2336,
+      "width": 54,
+      "height": 54
+    },
+    "HKE": {
+      "path": "radarbox_logos/HKE.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/HKE.png",
+      "sha256": "c5c641c5ed71d566823eb0b759606e30f19c0718929f88d111717135de18dcbb",
+      "bytes": 792,
+      "width": 54,
+      "height": 54
+    },
+    "HVN": {
+      "path": "radarbox_logos/HVN.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/HVN.png",
+      "sha256": "85c6cff4d65b0d150a1feb26bfd43a378bf762bbd52e8dc209dc85e50912de83",
+      "bytes": 1304,
+      "width": 54,
+      "height": 54
+    },
+    "IBE": {
+      "path": "radarbox_logos/IBE.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/IBE.png",
+      "sha256": "c6db88f093c1a7ac69f41e25c93135297a072ee3ad0e275167e56eab0d1274b4",
+      "bytes": 1414,
+      "width": 54,
+      "height": 54
+    },
+    "IBS": {
+      "path": "radarbox_logos/IBS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/IBS.png",
+      "sha256": "c6db88f093c1a7ac69f41e25c93135297a072ee3ad0e275167e56eab0d1274b4",
+      "bytes": 1414,
+      "width": 54,
+      "height": 54
+    },
+    "ICE": {
+      "path": "radarbox_logos/ICE.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ICE.png",
+      "sha256": "3f5a5732e23cb118d23a55b9305cd2a0fa414a78de574657fbd8922a3a4139b7",
+      "bytes": 1459,
+      "width": 54,
+      "height": 54
+    },
+    "IGO": {
+      "path": "radarbox_logos/IGO.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/IGO.png",
+      "sha256": "b7464d1817f519d8a1a5be134c7499d0a08692131a514c18903f265a58cb09fb",
+      "bytes": 1486,
+      "width": 54,
+      "height": 54
+    },
+    "ITY": {
+      "path": "radarbox_logos/ITY.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ITY.png",
+      "sha256": "d1744bc1814fd70c17cec0906fd0b09ef94d47e922f923951587fd2b5f65700c",
+      "bytes": 5539,
+      "width": 54,
+      "height": 54
+    },
+    "JAF": {
+      "path": "radarbox_logos/JAF.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/JAF.png",
+      "sha256": "54d384a0e45d0dc5fec24a1c77f3f2fcc2431e6f9699f68bc1efb859fa35bd0a",
+      "bytes": 1037,
+      "width": 54,
+      "height": 54
+    },
+    "JAL": {
+      "path": "radarbox_logos/JAL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/JAL.png",
+      "sha256": "3978666e4c99cfe97299ff8f9164a5b31f738d47d0cd2b8ccf2f636a588014aa",
+      "bytes": 1863,
+      "width": 54,
+      "height": 54
+    },
+    "JBU": {
+      "path": "radarbox_logos/JBU.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/JBU.png",
+      "sha256": "29fdbad2662fc7290cfdad57d4cfb25190e45e7e53be4551e9a4c8198b8370ad",
+      "bytes": 997,
+      "width": 54,
+      "height": 54
+    },
+    "JJA": {
+      "path": "radarbox_logos/JJA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/JJA.png",
+      "sha256": "4008a8a02ad677b0f42fcacb13883f270e221f43fdb5dee7272a8569503677cb",
+      "bytes": 1129,
+      "width": 54,
+      "height": 54
+    },
+    "JJP": {
+      "path": "radarbox_logos/JJP.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/JJP.png",
+      "sha256": "b8beed9ae1d7aae295a8ee6c9d04dee39da65b605803e2c782d9a681bd7800d9",
+      "bytes": 893,
+      "width": 54,
+      "height": 54
+    },
+    "JNA": {
+      "path": "radarbox_logos/JNA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/JNA.png",
+      "sha256": "f66029baa9d674af3cae33dec971a1d58a7e311c7b62fb4db112c0085b066062",
+      "bytes": 1354,
+      "width": 54,
+      "height": 54
+    },
+    "JST": {
+      "path": "radarbox_logos/JST.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/JST.png",
+      "sha256": "b8beed9ae1d7aae295a8ee6c9d04dee39da65b605803e2c782d9a681bd7800d9",
+      "bytes": 893,
+      "width": 54,
+      "height": 54
+    },
+    "JZR": {
+      "path": "radarbox_logos/JZR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/JZR.png",
+      "sha256": "bd4b2a08e4034f6a90223ab4aff775469954f2a4569ca6e0ca747a578461df66",
+      "bytes": 2456,
+      "width": 54,
+      "height": 54
+    },
+    "KAC": {
+      "path": "radarbox_logos/KAC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/KAC.png",
+      "sha256": "a38c010c03155030ec6b0cc31cba0ac35ac8ade256a782674c596de06671e6ad",
+      "bytes": 679,
+      "width": 54,
+      "height": 54
+    },
+    "KAL": {
+      "path": "radarbox_logos/KAL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/KAL.png",
+      "sha256": "d3198362ae8158cf1f74cd7b2b3a6baf22b6c0ca09124e3dfd04d52ae756886d",
+      "bytes": 2188,
+      "width": 54,
+      "height": 54
+    },
+    "KLC": {
+      "path": "flightaware_logos/KLC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/flightaware_logos/KLC.png",
+      "sha256": "875101261c0d6a001d664b4f0ff8777eb018e7a10c54554710c2c58b9e9efb33",
+      "bytes": 2918,
+      "width": 90,
+      "height": 90
+    },
+    "KLM": {
+      "path": "radarbox_logos/KLM.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/KLM.png",
+      "sha256": "00fc555f20b6d98dd8c44a706fd1d5849eae39ed15acf3d9921dc8cd07ee23b2",
+      "bytes": 895,
+      "width": 54,
+      "height": 54
+    },
+    "KMM": {
+      "path": "flightaware_logos/KMM.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/flightaware_logos/KMM.png",
+      "sha256": "83a63c5f9ed6c8b86e44e162863c86d3426c6eb76451f0eba9998dfae225abf9",
+      "bytes": 3313,
+      "width": 90,
+      "height": 90
+    },
+    "KNE": {
+      "path": "radarbox_logos/KNE.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/KNE.png",
+      "sha256": "2598935fe9164b33930598809320e06ee75575f13eef952dc9babb2b4db07329",
+      "bytes": 1029,
+      "width": 54,
+      "height": 54
+    },
+    "KQA": {
+      "path": "radarbox_logos/KQA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/KQA.png",
+      "sha256": "86e2736bd8e1d04a244061425568f82804189cefc147bb58eab593a141371bbd",
+      "bytes": 1971,
+      "width": 54,
+      "height": 54
+    },
+    "KZR": {
+      "path": "radarbox_logos/KZR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/KZR.png",
+      "sha256": "3f873cd45756131b9293922261d044562039270ed1e0e5ac99b6dcc248255977",
+      "bytes": 1723,
+      "width": 54,
+      "height": 54
+    },
+    "LAN": {
+      "path": "radarbox_logos/LAN.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/LAN.png",
+      "sha256": "5c84fcf590fe298b50237c8ab8d6aa48a3965a40323ba6af09bea55e129ecc8a",
+      "bytes": 1460,
+      "width": 54,
+      "height": 54
+    },
+    "LGL": {
+      "path": "radarbox_logos/LGL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/LGL.png",
+      "sha256": "4ba99804d0368708ba28e1cbd94bbb1818ce3432bc87e7e08c38e63c40041ce3",
+      "bytes": 1627,
+      "width": 54,
+      "height": 54
+    },
+    "LOT": {
+      "path": "radarbox_logos/LOT.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/LOT.png",
+      "sha256": "902c1500324bd96f8b12e72fa4268ed55bbbc144ecea9d30722d3ec742ff631d",
+      "bytes": 727,
+      "width": 54,
+      "height": 54
+    },
+    "LZB": {
+      "path": "radarbox_logos/LZB.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/LZB.png",
+      "sha256": "48ca1004f4e6b63afed5a66aaa8e0f661d55edd6fad09f64e6a8188be5d395ad",
+      "bytes": 2255,
+      "width": 54,
+      "height": 54
+    },
+    "MAS": {
+      "path": "radarbox_logos/MAS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/MAS.png",
+      "sha256": "edd5dc543a17f9cc2b163c98994bd4332e8e2c87f6d0c64a7520f3938ffa75b5",
+      "bytes": 1114,
+      "width": 54,
+      "height": 54
+    },
+    "MAU": {
+      "path": "radarbox_logos/MAU.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/MAU.png",
+      "sha256": "82f070313596fb7fd7f31a6af40eb5afc608acd8a409e4da6a13af7ecdcc89fa",
+      "bytes": 579,
+      "width": 54,
+      "height": 54
+    },
+    "MEA": {
+      "path": "radarbox_logos/MEA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/MEA.png",
+      "sha256": "0078a9975db4e026e22d97490b60c36fed36460fdd1ea4fb2516f43a7515d309",
+      "bytes": 2329,
+      "width": 54,
+      "height": 54
+    },
+    "MPH": {
+      "path": "flightaware_logos/MPH.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/flightaware_logos/MPH.png",
+      "sha256": "9e91d08eab373080a516701c0aaf14667cd3e82be9c951814ca0c1dbdbd15141",
+      "bytes": 2403,
+      "width": 90,
+      "height": 90
+    },
+    "MSR": {
+      "path": "radarbox_logos/MSR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/MSR.png",
+      "sha256": "e8b7f12822ea8e69fd975ace9e0688c103449f532fce1e29a0e6e0d57ae582cb",
+      "bytes": 1959,
+      "width": 54,
+      "height": 54
+    },
+    "NAX": {
+      "path": "radarbox_logos/NAX.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/NAX.png",
+      "sha256": "04b20f47a12897691d964d16e8a8842a21b6592e1624d9f9c3fa0613998fd8db",
+      "bytes": 1642,
+      "width": 54,
+      "height": 54
+    },
+    "NKS": {
+      "path": "radarbox_logos/NKS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/NKS.png",
+      "sha256": "7cbe914d4d7eea09466442c1a2e9877fd5521c91a47f82cbb32a9cbc1f14cbf4",
+      "bytes": 1638,
+      "width": 54,
+      "height": 54
+    },
+    "NOS": {
+      "path": "radarbox_logos/NOS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/NOS.png",
+      "sha256": "b5647d3110a66c00bf908f3bdbe7b67ac236ae370f4ffd21e0deffcf5afd927e",
+      "bytes": 796,
+      "width": 54,
+      "height": 54
+    },
+    "NOZ": {
+      "path": "radarbox_logos/NOZ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/NOZ.png",
+      "sha256": "e013a092e3814a027f6177dfefa11615475742b0ff6ff549a01daf5bd9b5e594",
+      "bytes": 5970,
+      "width": 54,
+      "height": 54
+    },
+    "NSZ": {
+      "path": "radarbox_logos/NSZ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/NSZ.png",
+      "sha256": "e013a092e3814a027f6177dfefa11615475742b0ff6ff549a01daf5bd9b5e594",
+      "bytes": 5970,
+      "width": 54,
+      "height": 54
+    },
+    "OMA": {
+      "path": "radarbox_logos/OMA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/OMA.png",
+      "sha256": "8edc568976f803e868c038e641e288029225c0676c3c566c67f2e45a2eb053b2",
+      "bytes": 3003,
+      "width": 54,
+      "height": 54
+    },
+    "PAC": {
+      "path": "radarbox_logos/PAC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/PAC.png",
+      "sha256": "e863388e1bb0cfa16b212d13b2bb97ee59b4df2a763f97da8c0ceb0e20a4f3fd",
+      "bytes": 5325,
+      "width": 54,
+      "height": 54
+    },
+    "PAL": {
+      "path": "radarbox_logos/PAL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/PAL.png",
+      "sha256": "5101d069411de39b023aec23be8fe5d851e207cb9b3a3df98bbaa2a3af97cd5b",
+      "bytes": 1717,
+      "width": 54,
+      "height": 54
+    },
+    "PGT": {
+      "path": "radarbox_logos/PGT.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/PGT.png",
+      "sha256": "c46c4165a48b431a0695e1f74bd29b826b6e89224d7f6a581e4817635a82e893",
+      "bytes": 2092,
+      "width": 54,
+      "height": 54
+    },
+    "PIA": {
+      "path": "radarbox_logos/PIA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/PIA.png",
+      "sha256": "22d47a20793e8a3308301661a9637ca2a220b05cba0ec53b351b4acb7ce3f3be",
+      "bytes": 1753,
+      "width": 54,
+      "height": 54
+    },
+    "QFA": {
+      "path": "radarbox_logos/QFA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/QFA.png",
+      "sha256": "8a195ec0246001d338e5bd2aa92f447d9f95ca2aa492b5622c7ba154736dd7c9",
+      "bytes": 2040,
+      "width": 54,
+      "height": 54
+    },
+    "QTR": {
+      "path": "radarbox_logos/QTR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/QTR.png",
+      "sha256": "e9d1be3e6e0a31710248b0ac15d686289b0e2496dd44b953e9110fa1d44670c9",
+      "bytes": 2137,
+      "width": 54,
+      "height": 54
+    },
+    "RAM": {
+      "path": "radarbox_logos/RAM.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/RAM.png",
+      "sha256": "24bf86be6994a1b9e7742fa3b93f9f8e62ce9a1a666265f4e432a1813166c043",
+      "bytes": 1483,
+      "width": 54,
+      "height": 54
+    },
+    "RBA": {
+      "path": "radarbox_logos/RBA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/RBA.png",
+      "sha256": "d31f6ae073ee9f2f54bc18e9675a6d0bd10dc5708bf56b37ee14de0372c324f6",
+      "bytes": 6302,
+      "width": 54,
+      "height": 54
+    },
+    "RJA": {
+      "path": "radarbox_logos/RJA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/RJA.png",
+      "sha256": "2417c5cb96ce017c0998b68172be9ad11b9d97c32733b1916d054fa98e1d6df9",
+      "bytes": 1751,
+      "width": 54,
+      "height": 54
+    },
+    "ROT": {
+      "path": "radarbox_logos/ROT.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/ROT.png",
+      "sha256": "4111d74be5fdd055ca07f9256978e32a7e85c1361e118c3684b6edaed35a396c",
+      "bytes": 1849,
+      "width": 54,
+      "height": 54
+    },
+    "RUK": {
+      "path": "flightaware_logos/RUK.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/flightaware_logos/RUK.png",
+      "sha256": "df1aa8ca8698792693b296b0310388b9bac7b74d8ad0b00813f7c0b056c4eb60",
+      "bytes": 4235,
+      "width": 90,
+      "height": 90
+    },
+    "RWD": {
+      "path": "radarbox_logos/RWD.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/RWD.png",
+      "sha256": "ba5eb6909239d7f289688c8ff3207ba97e460aa5341c01cde5dfefc55a3156da",
+      "bytes": 3693,
+      "width": 54,
+      "height": 54
+    },
+    "RYR": {
+      "path": "radarbox_logos/RYR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/RYR.png",
+      "sha256": "a9dc2fc3402b62547c5d446dc3fd3aa1bcc777f1f985ec5f5c9f5bfef48d0102",
+      "bytes": 1941,
+      "width": 54,
+      "height": 54
+    },
+    "SAA": {
+      "path": "radarbox_logos/SAA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SAA.png",
+      "sha256": "d78b6eea8c6abde9b1436a398a54f98fc3a0ff0201edbad958878735e2809b97",
+      "bytes": 3319,
+      "width": 54,
+      "height": 54
+    },
+    "SAS": {
+      "path": "radarbox_logos/SAS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SAS.png",
+      "sha256": "82ed40ce669844b021847579bb60f16874ccb202a44ee13cb102216863bfd8a0",
+      "bytes": 1401,
+      "width": 54,
+      "height": 54
+    },
+    "SEJ": {
+      "path": "radarbox_logos/SEJ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SEJ.png",
+      "sha256": "34730f2f0130e99c2c4cb9a73c3a9533a6a0f170331fa0d354d1ddda02dde34e",
+      "bytes": 1859,
+      "width": 54,
+      "height": 54
+    },
+    "SIA": {
+      "path": "radarbox_logos/SIA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SIA.png",
+      "sha256": "46bbce516f4f9c63fd587ff8c1a793b4bf98371e5001c8c3898f7a55229755cc",
+      "bytes": 1869,
+      "width": 54,
+      "height": 54
+    },
+    "SLM": {
+      "path": "radarbox_logos/SLM.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SLM.png",
+      "sha256": "162c83934325b3b01596ea76484e984f580013ad897cfb6dfc95cb8e592ecfe6",
+      "bytes": 985,
+      "width": 54,
+      "height": 54
+    },
+    "SVA": {
+      "path": "radarbox_logos/SVA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SVA.png",
+      "sha256": "d543fa8ad85cbe5fc2ab4878ea1d0e729605feed15b54e6bfc728d8253a6286c",
+      "bytes": 2360,
+      "width": 54,
+      "height": 54
+    },
+    "SWA": {
+      "path": "radarbox_logos/SWA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SWA.png",
+      "sha256": "2f8e847bd34350a0fcc018046aa2245d7c8e82b9562d12e0feddb51b474ab30e",
+      "bytes": 6855,
+      "width": 54,
+      "height": 54
+    },
+    "SWR": {
+      "path": "radarbox_logos/SWR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SWR.png",
+      "sha256": "fbba56311015b4efb15fd384f2605cc51251b413f76e19393912728f85ee745b",
+      "bytes": 1396,
+      "width": 54,
+      "height": 54
+    },
+    "SXS": {
+      "path": "radarbox_logos/SXS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/SXS.png",
+      "sha256": "6fffe64ed6a823d25ca175e83f0542336a274e58e6543a8047eb9ed231c49851",
+      "bytes": 1985,
+      "width": 54,
+      "height": 54
+    },
+    "TAP": {
+      "path": "radarbox_logos/TAP.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TAP.png",
+      "sha256": "5294baaeaba540e16c8ccb070db7e5a1f4386fb8c985ed216e5736cdc2d3483d",
+      "bytes": 956,
+      "width": 54,
+      "height": 54
+    },
+    "TAR": {
+      "path": "radarbox_logos/TAR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TAR.png",
+      "sha256": "2d37fd29cfe32f4d9f87fb02afec23202113229373e58bb56142d0f8553853f2",
+      "bytes": 828,
+      "width": 54,
+      "height": 54
+    },
+    "TAY": {
+      "path": "radarbox_logos/TAY.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TAY.png",
+      "sha256": "c25bc90f35bd8560c5fadea56b69f9e5200a2d67ae9d54ed634773652dbc073f",
+      "bytes": 5400,
+      "width": 54,
+      "height": 54
+    },
+    "TFL": {
+      "path": "radarbox_logos/TFL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TFL.png",
+      "sha256": "54d384a0e45d0dc5fec24a1c77f3f2fcc2431e6f9699f68bc1efb859fa35bd0a",
+      "bytes": 1037,
+      "width": 54,
+      "height": 54
+    },
+    "TGW": {
+      "path": "radarbox_logos/TGW.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TGW.png",
+      "sha256": "9e55bf79f5a283456d0c849fc6dac4e260b3aa431bd33d694609223bb13bcf9c",
+      "bytes": 6279,
+      "width": 54,
+      "height": 54
+    },
+    "THA": {
+      "path": "radarbox_logos/THA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/THA.png",
+      "sha256": "661998a9522fdd1eb961fba967e015c58892646ac8f950e2b328f7c08af0f6a2",
+      "bytes": 2863,
+      "width": 54,
+      "height": 54
+    },
+    "THY": {
+      "path": "radarbox_logos/THY.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/THY.png",
+      "sha256": "bb2d27f9c675390d1809b7878c14b02df51286a6c26e907c8837151d299c19df",
+      "bytes": 5846,
+      "width": 54,
+      "height": 54
+    },
+    "TOM": {
+      "path": "radarbox_logos/TOM.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TOM.png",
+      "sha256": "54d384a0e45d0dc5fec24a1c77f3f2fcc2431e6f9699f68bc1efb859fa35bd0a",
+      "bytes": 1037,
+      "width": 54,
+      "height": 54
+    },
+    "TRA": {
+      "path": "radarbox_logos/TRA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TRA.png",
+      "sha256": "7de16aa8ff01f66e30831c6b007f73593e158e4648c81989e026925beb25d4c8",
+      "bytes": 1361,
+      "width": 54,
+      "height": 54
+    },
+    "TSC": {
+      "path": "radarbox_logos/TSC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TSC.png",
+      "sha256": "75f88c072c6aeaa2664baf90a707a032fa60284ba858bb526cdf7f816d0cc41a",
+      "bytes": 1933,
+      "width": 54,
+      "height": 54
+    },
+    "TUI": {
+      "path": "radarbox_logos/TUI.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TUI.png",
+      "sha256": "54d384a0e45d0dc5fec24a1c77f3f2fcc2431e6f9699f68bc1efb859fa35bd0a",
+      "bytes": 1037,
+      "width": 54,
+      "height": 54
+    },
+    "TVF": {
+      "path": "radarbox_logos/TVF.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TVF.png",
+      "sha256": "7de16aa8ff01f66e30831c6b007f73593e158e4648c81989e026925beb25d4c8",
+      "bytes": 1361,
+      "width": 54,
+      "height": 54
+    },
+    "TVS": {
+      "path": "radarbox_logos/TVS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TVS.png",
+      "sha256": "11aa961a13080b790fb197fb3dd8f8c4cd54c9e11a7575e2a7e0e582166aa0d9",
+      "bytes": 1213,
+      "width": 54,
+      "height": 54
+    },
+    "TWB": {
+      "path": "radarbox_logos/TWB.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/TWB.png",
+      "sha256": "8373b567529b338ec1449ae119b5fb371e4047ec934c5d40849b805423a3c6e9",
+      "bytes": 1090,
+      "width": 54,
+      "height": 54
+    },
+    "UAE": {
+      "path": "radarbox_logos/UAE.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/UAE.png",
+      "sha256": "7e8a0ed9091407d3bdfe1a7aa41e217118c9a4e5c1928d15bb2da4cc0c20749d",
+      "bytes": 1741,
+      "width": 54,
+      "height": 54
+    },
+    "UAL": {
+      "path": "radarbox_logos/UAL.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/UAL.png",
+      "sha256": "e71a4800ea6d0154274763cf9d7b1eae6e1f43af4319af8091dd226047021e6a",
+      "bytes": 4463,
+      "width": 54,
+      "height": 54
+    },
+    "UPS": {
+      "path": "radarbox_logos/UPS.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/UPS.png",
+      "sha256": "53918972d0a130de22e8aaeaeadf713dc54785201e7ffcdec8b2f77d2bc62251",
+      "bytes": 5744,
+      "width": 54,
+      "height": 54
+    },
+    "UZB": {
+      "path": "radarbox_logos/UZB.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/UZB.png",
+      "sha256": "7347b19dde88beb2db4ed8b8a9b816df1b228e3de7f2fdb0f6c65017efe4f333",
+      "bytes": 6807,
+      "width": 54,
+      "height": 54
+    },
+    "VIR": {
+      "path": "radarbox_logos/VIR.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/VIR.png",
+      "sha256": "0641fd6df95fa4ffb53ac851e9ee65ffc5537a38bc28a7136c6b07b2b3bd02f2",
+      "bytes": 2910,
+      "width": 54,
+      "height": 54
+    },
+    "VJC": {
+      "path": "radarbox_logos/VJC.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/VJC.png",
+      "sha256": "e18de18e613e5e8b4b13b938a0dd6aed6d725564e03ef06322611b6a8223c486",
+      "bytes": 1570,
+      "width": 54,
+      "height": 54
+    },
+    "VLG": {
+      "path": "radarbox_logos/VLG.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/VLG.png",
+      "sha256": "67a953403a4b911eecff0d817e0ede368623eb7d081f419e3f2574cab10de3bb",
+      "bytes": 1966,
+      "width": 54,
+      "height": 54
+    },
+    "VOE": {
+      "path": "radarbox_logos/VOE.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/VOE.png",
+      "sha256": "20113d5c05d709e1cdbdcf7754a0af227a110a2dd2c02fdcf7836f0668fe5acc",
+      "bytes": 925,
+      "width": 54,
+      "height": 54
+    },
+    "VOZ": {
+      "path": "radarbox_logos/VOZ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/VOZ.png",
+      "sha256": "dcec7fa83ac860e08dccef3bf74fa1078a2dd409722dd662a8cded633240801a",
+      "bytes": 3326,
+      "width": 54,
+      "height": 54
+    },
+    "WIF": {
+      "path": "radarbox_logos/WIF.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/WIF.png",
+      "sha256": "b6cad57ee9bc4494271af6b63fc6d233fa07f3a00103e26c2e0f293b139fb70d",
+      "bytes": 622,
+      "width": 54,
+      "height": 54
+    },
+    "WJA": {
+      "path": "radarbox_logos/WJA.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/WJA.png",
+      "sha256": "088d9ac213179bcd5730a4c0781b71d6005368ba08bb5d3a96b4f8b3d364f680",
+      "bytes": 1523,
+      "width": 54,
+      "height": 54
+    },
+    "WMT": {
+      "path": "flightaware_logos/WMT.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/flightaware_logos/WMT.png",
+      "sha256": "0e7fb868dff76455417b8d5cf74afe1fd8e4986e1d701f7075f4ca6e0befa354",
+      "bytes": 3101,
+      "width": 90,
+      "height": 90
+    },
+    "WUK": {
+      "path": "radarbox_logos/WUK.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/WUK.png",
+      "sha256": "573cadb52e406d87327f5f2b227cd2e92db4ee3972e1e463fd1cebf23ddee1f0",
+      "bytes": 4018,
+      "width": 54,
+      "height": 54
+    },
+    "WZZ": {
+      "path": "radarbox_logos/WZZ.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/WZZ.png",
+      "sha256": "eb06d3d5f05724aa163810e2d3481ce3dbd0d207d55b8b8f996e6ec1a20298c7",
+      "bytes": 1928,
+      "width": 54,
+      "height": 54
+    },
+    "XAX": {
+      "path": "radarbox_logos/XAX.png",
+      "source": "https://raw.githubusercontent.com/Jxck-S/airline-logos/e0b218991caef4832e0db911136173e8eead942a/radarbox_logos/XAX.png",
+      "sha256": "d18e925b39021e65cc91a6ce74251b21a22a62fdff27a13aef48240d4f62ee44",
+      "bytes": 1900,
+      "width": 54,
+      "height": 54
+    }
+  }
+}

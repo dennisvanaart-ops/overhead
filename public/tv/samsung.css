@@ -218,3 +218,9 @@ button.near:not(.more) { grid-template-columns:minmax(max-content,1fr) auto }
 .nest-display #aircraft:not(.own) .dist-km::before { content:'Afstand' }
 .nest-display #aircraft:not(.own) .dist-km { left:17vw }
 .nest-display #aircraft:not(.own) .home-label { top:14.7vw }
+
+/* Keep dark airline artwork readable without recoloring the logo itself. */
+#badge.light-logo { background:#edf1f3;border-radius:.45vw }
+
+#qr.qr-retry img { visibility:hidden }
+#qr.qr-retry::after { content:'QR';position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;color:#102b45;font-size:1.3vw }
