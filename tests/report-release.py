@@ -1,0 +1,19 @@
+from pathlib import Path
+import json, html
+out=Path('coverage/live-tv')
+s=json.loads((out/'browser-status.json').read_text())
+t=json.loads((out/'traffic-report.json').read_text())
+clips=[]
+for key in ['initialLayout','normalLayout','finalLayout']:
+    clips.extend(s.get(key,{}).get('clipped',[]))
+clips.extend(s.get('own',{}).get('layout',{}).get('clipped',[]))
+result={'execution':s['execution'],'traffic':t,'clipped':clips,'keyboard':s['keyboard'],'ownFlight':s['own'],'pageErrors':s['pageErrors'],'consoleErrors':s['consoleErrors']}
+(out/'release-review.json').write_text(json.dumps(result,indent=2))
+(out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Overhead herstel</title><h1>Overhead herstel — echte bronnen</h1><a href="release-review.json">Meetgegevens</a>'+''.join('<h2>'+html.escape(p.name)+'</h2><img style="width:100%" src="'+p.name+'">' for p in sorted(out.glob('*.png'))))
+print(json.dumps({'clipped':clips,'traffic':t,'keyboard':s['keyboard'],'ownFlightProven':s['own'].get('tested'),'pageErrors':s['pageErrors']},indent=2))
+assert t['completeTenMinutes']
+assert all(x['spacingPassed'] for x in t['sources'].values()), 'Strikte bronlimiet niet gehaald; stop uitrol'
+assert not s['pageErrors']
+assert not clips, 'Tekst afgekapt; stop uitrol'
+assert s['own'].get('tested') and s['own'].get('mapVisible')
+assert s['keyboard']['reachable']==s['keyboard']['nodeCount']

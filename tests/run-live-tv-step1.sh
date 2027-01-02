@@ -37,8 +37,8 @@ rows=[json.loads(l) for l in Path(os.environ['OVERHEAD_TEST_TRACE']).read_text()
 start,end=state['monitorStart'],state['monitorEnd']; rows=[x for x in rows if start<=x['at']<=end]
 report={'account':os.environ['USER'],'runner':os.environ['RUNNER_NAME'],'measuredSeconds':(end-start)/1000,'completeTenMinutes':end-start>=600000,'sources':{}}
 for host,minimum in [('opendata.adsb.fi',2),('adsb.im',35)]:
- times=sorted(x['at'] for x in rows if x['host']==host and x['event']=='start')
- intervals=[(b-a)/1000 for a,b in zip(times,times[1:])]
+ times=sorted(int(x['monoNs']) for x in rows if x['host']==host and x['event']=='start')
+ intervals=[(b-a)/1_000_000_000 for a,b in zip(times,times[1:])]
  errors=[{'status':x['status'],'at':x['at']} for x in rows if x['host']==host and x['event']=='response' and 400<=x['status']<500]
  report['sources'][host]={'requests':len(times),'minimumIntervalSeconds':min(intervals,default=None),'minimumRequiredSeconds':minimum,'spacingPassed':all(t>=minimum for t in intervals),'http4xx':errors}
 (out/'traffic-report.json').write_text(json.dumps(report,indent=2)+'\n')

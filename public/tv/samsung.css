@@ -96,3 +96,16 @@ button.near.own strong { color:var(--ink) }
 .geo, .geo-labels text, .flight-label, .air-marker.selected .flight-label, .geo.center, .airport-marker text { font-size:10px; font-weight:400 }
 #qr-large p { font-size:var(--m) }
 .head-right { margin-left:auto }
+
+/* Herstel van de door Dennis goedgekeurde vaste weergave. */
+header>strong, #near-label { display:none }
+#status:not(.stale):not(.loading) { visibility:hidden }
+.air-marker.selected path, .air-marker.selected>circle:nth-of-type(2) { fill:#f28c28 }
+.air-marker.selected path { stroke:#f28c28 }
+.air-marker.selected .flight-label { fill:#f28c28 }
+button.near em { white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:break-word }
+button.near .tile-type { order:3; flex:0 0 100%; color:var(--muted); font-size:var(--s); margin-top:.4vh }
+button.near em { order:4 }
+#aircraft .sub { overflow:visible; max-height:none; margin-top:1.2vh; line-height:1.3 }
+#badge { top:.4vh; right:0 }
+#flight { max-width:21vw }
