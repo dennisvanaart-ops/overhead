@@ -7,7 +7,7 @@ clips=[]
 for key in ['initialLayout','normalLayout','finalLayout']:
     clips.extend(s.get(key,{}).get('clipped',[]))
 clips.extend(s.get('own',{}).get('layout',{}).get('clipped',[]))
-result={'execution':s['execution'],'traffic':t,'clipped':clips,'keyboard':s['keyboard'],'ownFlight':s['own'],'pageErrors':s['pageErrors'],'consoleErrors':s['consoleErrors'],'qrAccess':s.get('qrAccess'),'native':s.get('native'),'nest':s.get('nest')}
+result={'execution':s['execution'],'traffic':t,'clipped':clips,'keyboard':s['keyboard'],'ownFlight':s['own'],'pageErrors':s['pageErrors'],'consoleErrors':s['consoleErrors'],'qrAccess':s.get('qrAccess'),'native':s.get('native'),'nest':s.get('nest'),'selection':s.get('selection')}
 (out/'release-review.json').write_text(json.dumps(result,indent=2))
 (out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Overhead herstel</title><h1>Overhead herstel — echte bronnen</h1><a href="release-review.json">Meetgegevens</a>'+''.join('<h2>'+html.escape(p.name)+'</h2><img style="width:100%" src="'+p.name+'">' for p in sorted(out.glob('*.png'))))
 print(json.dumps({'clipped':clips,'traffic':t,'keyboard':s['keyboard'],'ownFlightProven':s['own'].get('tested'),'pageErrors':s['pageErrors']},indent=2))
@@ -25,3 +25,17 @@ assert s['own'].get('tested') and s['own'].get('mapVisible')
 assert s['own'].get('noOwnerCodeNeeded'), 'QR vereist nog een aparte code'
 assert s['own'].get('tileType') and s['own'].get('orangeMapPlane'), 'Eigen vlucht mist toestelregel of oranje vliegtuig'
 assert s['keyboard']['reachable']==s['keyboard']['nodeCount']
+
+assert s['selection']['restored'] and s['selection']['mode']=='own', 'Selected pinned flight not restored after reload'
+assert s['selection']['overview'] and s['selection']['quickReturn'], 'Overview or quick return failed'
+strip=s['selection']['strip']
+assert strip['qrFirst'] and strip['ownBeforeNearby'] and strip['qrClear'], 'QR/pin order or spacing incorrect'
+assert not set(strip['pinnedLabels']) & set(strip['nearbyLabels']), 'Pinned flight duplicated in rotating tiles'
+assert s['nest']['qrFirst'] and s['nest']['qrRight']<=s['nest']['ownLeft']+1, 'Nest QR is not fixed left of pinned flights'
+assert s['nest']['mainTop']<60, 'Nest left panel still starts too low'
+
+for geometry in [strip,s['nest']]:
+    assert abs(geometry['qrHeight']-geometry['rowHeight'])<=1 and abs(geometry['qrWidth']-geometry['qrHeight'])<=1, 'QR must be square and match the flight row height'
+
+stress=s['nest']['threePinGeometry']
+assert stress['right']<=stress['rowRight']+1 and abs(stress['qrHeight']-stress['rowHeight'])<=1 and abs(stress['qrWidth']-stress['qrHeight'])<=1, 'Three pinned tiles and full-height QR do not fit Nest'

@@ -1,7 +1,7 @@
 name: Overhead gerichte afronding op eigen Mac
 on:
   push:
-    branches: [codex/tv-uitrol-herstel-20270102]
+    branches: [codex/overhead-vast-volgen]
     paths: ['tests/**', 'public/tv/**', 'src/**', 'scripts/**', 'tizen-tv/**', 'next.config.ts', '.github/workflows/local-step1.yml']
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
         env:
           OVERHEAD_TEST_DURATION_SECONDS: 45
         run: |
+          node tests/selection.cjs
           bash tests/run-live-tv-step1.sh
           npm run build > coverage/live-tv/production-build.txt 2>&1
       - name: Controleer ongewijzigde bronlimieten en beoordeel nieuwe beelden
