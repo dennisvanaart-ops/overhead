@@ -12,6 +12,8 @@ node --version
 python3 tests/check-airline-logos.py
 npm install --no-audit --no-fund > "$OVERHEAD_TEST_DIR/install.log" 2>&1
 npm install --prefix "$OVERHEAD_TEST_DIR/tooling" --no-audit --no-fund playwright@1.66.1 > "$OVERHEAD_TEST_DIR/tools-install.log" 2>&1
+node tests/screen-pairing.cjs
+python3 tests/nest-screen.py
 export OVERHEAD_PLAYWRIGHT="$OVERHEAD_TEST_DIR/tooling/node_modules/playwright"
 export OVERHEAD_DATA_DIR="$OVERHEAD_TEST_DIR/data"
 export OVERHEAD_TEST_TRACE="$OVERHEAD_TEST_DIR/upstream.jsonl"

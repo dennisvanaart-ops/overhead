@@ -66,3 +66,5 @@ for prefix in ['DLH','SAS','FIN']:
 assert not logos['RYR']['light'], 'Bright Ryanair logo unnecessarily changed'
 
 assert s['logoAssets']['count']>=183 and not s['logoAssets']['failed'], 'One or more bundled airline logos cannot be decoded by the browser'
+
+assert s['qrRecovery']['recovered'] and not s['qrRecovery']['errors'], 'QR failure must remain visible and recover without a page reload'

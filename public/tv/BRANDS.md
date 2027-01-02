@@ -7,3 +7,17 @@ Every source URL, original file hash and dimensions are recorded in airline-bran
 All 183 airline codes already registered in the app are covered. The separate coverage check fails if a newly registered airline has no verified logo. Unknown operators retain the existing truthful text fallback; no replacement logo is invented.
 
 The original family aliases (Cityhopper, easyJet variants, Transavia France and Ryanair UK) are restored from the earlier fixed TV source. Existing SVG logo artwork is preferred; supplementary assets use a light backing, while the original bright Ryanair mark retains its dark backing. Dark original marks receive a contrasting light backing without recolouring them.
+
+# Nest QR recovery
+
+The eight-screen access limit and request authorization stay unchanged. Four
+positively identified, closed agent verification sessions are retired by their
+recorded hashes; every other saved screen and all flight records are preserved.
+The source verifier for each retired record is recorded alongside its hash.
+No actual screen capability is stored in this repository.
+
+Nest receives one private screen ID persisted on the Pi, independent of temporary
+Cast/browser storage. This ID is never committed or printed. A temporary QR error
+remains visible and can be retried immediately, with automatic bounded retries.
+Future maintenance must retire only demonstrably closed test sessions; do not
+clear all screens or expand the access limit without explicit approval.

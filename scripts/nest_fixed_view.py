@@ -92,7 +92,13 @@ HANDLER='''def fixed_view_request(handler, parsed, base):
 
 PROTECTED=['phase_of','presence_mode','effective_phase','Hub','run','coffee_num','grind_forecast','coffee_data','arc_color','coffee_svg','coffee_picture']
 
-def patch_renderer(source, html):
+def bind_screen(html, screen_id):
+    if not re.fullmatch(r'[a-z0-9]{16,40}',screen_id):raise ValueError('Invalid private screen identity')
+    if html.count('tvId=screenId()')!=1:raise ValueError('Unrecognized screen identity declaration')
+    return html.replace('tvId=screenId()','tvId='+json.dumps(screen_id),1)
+
+def patch_renderer(source, html, screen_id=None):
+    if screen_id is not None:html=bind_screen(html,screen_id)
     original_tree=ast.parse(source)
     original={n.name:ast.get_source_segment(source,n) for n in original_tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
     target=next(n for n in original_tree.body if isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='WEB_HTML' for x in n.targets))

@@ -14,19 +14,24 @@
 
 import { promises as fs, readFileSync } from "node:fs";
 import path from "node:path";
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { geoInterpolate } from "d3-geo";
 import type { Aircraft } from "@/types/aircraft";
 import { fetchRoute, fetchScheduledRoute, fetchTrackedAircraft, type RouteResult } from "@/lib/adsb";
 import { resolveAirport } from "@/lib/airportResolver";
 import { getAirlineName } from "@/lib/airlines";
 import { icaoPrefixesForIata } from "@/lib/airlineCodes";
+import retiredVerificationScreens from "@/data/retiredVerificationScreens.json";
 import rawCoordinates from "@/data/airportCoordinates.json";
 
 const AIRPORT_COORDINATES = rawCoordinates as unknown as Record<string, [number, number]>;
 
 export const MAX_OWN_FLIGHTS = 3;
 const MAX_SCREENS = 8;
+const RETIRED_VERIFICATION_SCREENS = new Set(retiredVerificationScreens.map(s => s.screenHash));
+function retiredVerificationScreen(screen: string): boolean {
+  return RETIRED_VERIFICATION_SCREENS.has(createHash("sha256").update(screen).digest("hex"));
+}
 const CRUISE_MS = 230; // m/s, used when the last measured speed is missing or implausible
 const LIVE_SECONDS = 180;
 const EARTH_KM = 6371;
@@ -125,7 +130,10 @@ function load() {
   try {
     const saved = JSON.parse(readFileSync(dataFile(), "utf8")) as { flights?: OwnFlight[]; screens?: string[] };
     if (Array.isArray(saved.flights)) store.flights = saved.flights.filter(f => f && typeof f.id === "string").slice(0, MAX_OWN_FLIGHTS);
-    if (Array.isArray(saved.screens)) store.screens = saved.screens.filter(s => SCREEN_ID.test(s)).slice(-MAX_SCREENS);
+    if (Array.isArray(saved.screens)) {
+      store.screens = saved.screens.filter(s => typeof s === "string" && SCREEN_ID.test(s) && !retiredVerificationScreen(s)).slice(-MAX_SCREENS);
+      if (store.screens.length !== saved.screens.length) save();
+    }
   } catch {
     // No file yet, or an unreadable one: start empty.
   }
@@ -178,7 +186,7 @@ export function hasKey(request: Request): boolean {
 
 export function pairScreen(screen: string): boolean {
   load();
-  if (!SCREEN_ID.test(screen)) return false;
+  if (!SCREEN_ID.test(screen) || retiredVerificationScreen(screen)) return false;
   if (!store.screens.includes(screen)) {
     if (store.screens.length >= MAX_SCREENS) return false;
     store.screens.push(screen);
