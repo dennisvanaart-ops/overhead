@@ -143,3 +143,5 @@ button.near em { order:4 }
 
 .nest-display.nest-all-own #nearby { display:none }
 .nest-display button.near .tile-type, .nest-display button.near em { font-size:1.5vw }
+
+.nest-display #aircraft.own .details { margin-bottom:1vh }
