@@ -78,3 +78,5 @@ for key in ['tvOwn','tvNormal','nestOwn','nestNormal']:
     assert scene['art']['width']>350 and scene['clock']>=70, 'Landscape aircraft or clock too small: '+key
 
 assert all(s['landscape'][k]['stableTypeRow'] for k in ['tvOwn','tvNormal','nestOwn','nestNormal']), 'Missing airline name moves the aircraft-type row'
+
+assert s['initialView']=='map', 'Existing map must remain the default on a fresh display'
