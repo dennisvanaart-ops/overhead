@@ -18,6 +18,7 @@ assert s['native']['ownCardVisible'] and s['native']['qrVisible'], 'Native TV-bu
 assert s['qrAccess']=={'withoutScreen':401,'unknownScreen':401}, 'Aanvragen zonder schermtoegang moeten geweigerd blijven'
 assert not clips, 'Tekst afgekapt; stop uitrol'
 assert s['nest']['width']==1024 and s['nest']['height']==600 and s['nest']['footerBottom']<=600, 'Nest viewport of footer klopt niet'
+assert s['nest']['ownTileWidth']>=256, 'Eigen-vluchttegel is te smal voor drie leesbare regels'
 assert s['nest']['clock']>=79 and s['nest']['tiles']==3, 'Nest mist grote klok of drie tegels'
 assert s['nest']['infoBottom']<s['nest']['footerTop'] and not s['nest']['layout']['clipped'], 'Nest-inhoud overlapt of is afgekapt'
 assert s['own'].get('tested') and s['own'].get('mapVisible')

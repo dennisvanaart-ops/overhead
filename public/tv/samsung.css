@@ -145,3 +145,5 @@ button.near em { order:4 }
 .nest-display button.near .tile-type, .nest-display button.near em { font-size:1.5vw }
 
 .nest-display #aircraft.own .details { margin-bottom:1vh }
+
+.nest-display #own button.near.own { flex:0 0 28vw; width:28vw; min-width:28vw }
