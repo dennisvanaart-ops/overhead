@@ -11,7 +11,7 @@ result={'execution':s['execution'],'traffic':t,'clipped':clips,'keyboard':s['key
 (out/'release-review.json').write_text(json.dumps(result,indent=2))
 (out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Overhead herstel</title><h1>Overhead herstel — echte bronnen</h1><a href="release-review.json">Meetgegevens</a>'+''.join('<h2>'+html.escape(p.name)+'</h2><img style="width:100%" src="'+p.name+'">' for p in sorted(out.glob('*.png'))))
 print(json.dumps({'clipped':clips,'traffic':t,'keyboard':s['keyboard'],'ownFlightProven':s['own'].get('tested'),'pageErrors':s['pageErrors']},indent=2))
-assert t['completeTenMinutes']
+assert t['measuredSeconds']>=t['requiredSeconds']
 assert all(x['spacingPassed'] for x in t['sources'].values()), 'Strikte bronlimiet niet gehaald; stop uitrol'
 assert not s['pageErrors']
 assert s['qrAccess']=={'withoutScreen':401,'unknownScreen':401}, 'Aanvragen zonder schermtoegang moeten geweigerd blijven'

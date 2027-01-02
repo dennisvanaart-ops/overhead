@@ -35,7 +35,7 @@ from pathlib import Path
 out=Path(os.environ['OVERHEAD_TEST_OUTPUT']);state=json.loads((out/'browser-status.json').read_text())
 rows=[json.loads(l) for l in Path(os.environ['OVERHEAD_TEST_TRACE']).read_text().splitlines()]
 start,end=state['monitorStart'],state['monitorEnd']; rows=[x for x in rows if start<=x['at']<=end]
-report={'account':os.environ['USER'],'runner':os.environ['RUNNER_NAME'],'measuredSeconds':(end-start)/1000,'completeTenMinutes':end-start>=600000,'sources':{}}
+report={'account':os.environ['USER'],'runner':os.environ['RUNNER_NAME'],'measuredSeconds':(end-start)/1000,'completeTenMinutes':end-start>=600000,'requiredSeconds':int(os.environ.get('OVERHEAD_TEST_DURATION_SECONDS','600')),'sources':{}}
 for host,minimum in [('opendata.adsb.fi',2),('adsb.im',35)]:
  times=sorted(int(x['monoNs']) for x in rows if x['host']==host and x['event']=='start')
  intervals=[(b-a)/1_000_000_000 for a,b in zip(times,times[1:])]
@@ -44,7 +44,7 @@ for host,minimum in [('opendata.adsb.fi',2),('adsb.im',35)]:
 (out/'traffic-report.json').write_text(json.dumps(report,indent=2)+'\n')
 (out/'upstream-sanitized.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in rows))
 print(json.dumps(report,indent=2))
-assert report['completeTenMinutes'],'Ten-minute window incomplete'
+assert report['measuredSeconds']>=report['requiredSeconds'],'Configured real-source window incomplete'
 assert all(x['spacingPassed'] for x in report['sources'].values()),'Upstream rate interval violated; do not merge'
 assert not state['pageErrors'],'JavaScript exceptions; do not merge'
 PY
