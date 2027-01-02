@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overhead · Rotterdam</title><link rel="stylesheet" href="style.css?v=fullscreen-2"><script defer src="catalog.js"></script><script defer src="app.js?v=fullscreen-2"></script></head>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overhead · Rotterdam</title><link rel="stylesheet" href="style.css?v=routes-125"><script defer src="catalog.js"></script><script defer src="app.js?v=routes-125"></script></head>
 <body><section class="map" aria-label="Kaart met vliegtuigen rond Rotterdam"><svg id="radar" viewBox="0 12 1024 576" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs><clipPath id="frame"><rect x="0" y="12" width="1024" height="576"/></clipPath>
 <linearGradient id="reading-veil" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f0f7fc" stop-opacity=".66"/><stop offset="54%" stop-color="#f0f7fc" stop-opacity=".49"/><stop offset="67%" stop-color="#f0f7fc" stop-opacity=".32"/><stop offset="76%" stop-color="#f0f7fc" stop-opacity="0"/></linearGradient>
@@ -14,7 +14,7 @@
 <div id="aircraft" hidden><div class="identity"><span id="badge"></span><div><span id="flight"></span><h1 id="airline"></h1></div></div>
 <div class="route"><div class="airport"><small>Vertrek</small><strong id="dep">—</strong><span id="depcity"></span></div><div class="route-line"><span id="route-plane">✈</span></div><div class="airport arrival"><small>Aankomst</small><strong id="arr">—</strong><span id="arrcity"></span></div><div id="route-special" hidden></div></div>
 <div class="type-card"><div class="type-art" id="type-art" aria-hidden="true"></div><div><small id="type-category">Toesteltype</small><h2 id="type"></h2><p id="registration"></p></div></div>
-<div class="metrics"><article><small>Hoogte</small><div><strong id="alt">—</strong> m</div><p id="vertical"></p></article><article><small>Snelheid</small><div><strong id="speed">—</strong> km/h</div><p id="heading"></p></article><article><small>Afstand</small><div><strong id="distance">—</strong> km</div><p id="direction"></p></article></div></div>
+<div class="metrics"><article><small id="alt-label">Hoogte</small><div><strong id="alt">—</strong> m</div></article><article><small>Snelheid</small><div><strong id="speed">—</strong> km/h</div></article><article><small id="distance-label">Afstand</small><div><strong id="distance">—</strong> km</div></article></div></div>
 </section>
 
 </main><footer><div class="footer-head"><span id="near-label">Ook op de kaart</span><span id="notice"></span></div><div id="nearby"></div></footer>
