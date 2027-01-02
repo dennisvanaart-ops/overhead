@@ -28,6 +28,8 @@ cleanup() {
 trap cleanup EXIT INT TERM
 for ((i=0;i<30;i++)); do if curl -fsS http://127.0.0.1:3294/tv/index.html -o /dev/null; then break; fi; sleep 1; done
 npx tsc --noEmit > "$OVERHEAD_TEST_OUTPUT/typecheck.txt" 2>&1
+python3 scripts/build_tv.py --skip-package --api-origin http://127.0.0.1:3294 --output "$OVERHEAD_TEST_DIR/native"
+export OVERHEAD_NATIVE_INDEX="$OVERHEAD_TEST_DIR/native/app/index.html"
 node tests/live-tv-step1.cjs
 python3 - <<'PY'
 import json,os
