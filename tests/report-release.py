@@ -25,3 +25,11 @@ assert s['own'].get('tested') and s['own'].get('mapVisible')
 assert s['own'].get('noOwnerCodeNeeded'), 'QR vereist nog een aparte code'
 assert s['own'].get('tileType') and s['own'].get('orangeMapPlane'), 'Eigen vlucht mist toestelregel of oranje vliegtuig'
 assert s['keyboard']['reachable']==s['keyboard']['nodeCount']
+
+assert s['selection']['restored'] and s['selection']['mode']=='own', 'Selected pinned flight not restored after reload'
+assert s['selection']['overview'] and s['selection']['quickReturn'], 'Overview or quick return failed'
+strip=s['selection']['strip']
+assert strip['qrFirst'] and strip['ownBeforeNearby'] and strip['qrClear'], 'QR/pin order or spacing incorrect'
+assert not set(strip['pinnedLabels']) & set(strip['nearbyLabels']), 'Pinned flight duplicated in rotating tiles'
+assert s['nest']['qrFirst'] and s['nest']['qrRight']<=s['nest']['ownLeft']+1, 'Nest QR is not fixed left of pinned flights'
+assert s['nest']['mainTop']<60, 'Nest left panel still starts too low'

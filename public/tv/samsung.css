@@ -147,3 +147,14 @@ button.near em { order:4 }
 .nest-display #aircraft.own .details { margin-bottom:1vh }
 
 .nest-display #own button.near.own { flex:0 0 28vw; width:28vw; min-width:28vw }
+
+/* 1.4.7: fixed QR, pinned flights and a deliberate return to overview. */
+.footer-row > #qr { margin:0 1.2vw 0 0;align-self:center;flex:0 0 7vh }
+#overview { position:absolute;right:18vw;top:3vh;min-height:42px;padding:.5vh 1vw;border:1px solid #536c78;border-radius:.5vw;background:#102732;color:var(--ink);font:inherit;pointer-events:auto }
+#overview[hidden] { display:none }
+.nest-display #overview { right:30vw;top:1.6vh;font-size:1.5vw }
+.nest-display main { margin-top:-8vh }
+.nest-display .airport strong { font-size:4vw }
+.nest-display .route-line { margin-top:3.3vh }
+.nest-display .footer-row > #qr { width:7vh;height:7vh;flex-basis:7vh;margin-right:1vw }
+.nest-display button.near.own { width:25vw;min-width:25vw;flex-basis:25vw }
