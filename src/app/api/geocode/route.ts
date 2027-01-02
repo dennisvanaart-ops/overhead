@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { rateLimit } from "@/lib/rateLimit";
 
 /**
  * Server-side proxy voor Nominatim geocoding.
@@ -7,11 +8,14 @@ import { NextRequest, NextResponse } from "next/server";
  * GET /api/geocode?q=Amsterdam
  */
 export async function GET(request: NextRequest) {
+  const limited = rateLimit(request, "geocode", 20);
+  if (limited) return limited;
+
   const query = request.nextUrl.searchParams.get("q");
 
-  if (!query || query.trim().length < 2) {
+  if (!query || query.trim().length < 2 || query.length > 200) {
     return NextResponse.json(
-      { error: "Zoekterm te kort." },
+      { error: "Zoekterm te kort of te lang." },
       { status: 400 }
     );
   }

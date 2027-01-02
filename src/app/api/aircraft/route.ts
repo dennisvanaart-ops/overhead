@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { rateLimit } from "@/lib/rateLimit";
 import { fetchNearbySnapshot, AdsbError, routeForSnapshot, prepareNearbyRoutes } from "@/lib/adsb";
 
 import type { Aircraft } from "@/types/aircraft";
@@ -6,6 +7,9 @@ import { resolveAirport } from "@/lib/airportResolver";
 import { getAirlineName } from "@/lib/airlines";
 
 export async function GET(request: NextRequest) {
+  const limited = rateLimit(request, "aircraft", 40);
+  if (limited) return limited;
+
   const searchParams = request.nextUrl.searchParams;
   const lat = searchParams.get("lat");
   const lon = searchParams.get("lon");

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { rateLimit } from "@/lib/rateLimit";
 import { getAirlineName } from "@/lib/airlines";
 import { fetchRoute, type AirportCoordinates } from "@/lib/adsb";
 import { resolveAirport } from "@/lib/airportResolver";
@@ -18,6 +19,9 @@ export async function GET(
   { params }: { params: Promise<{ icao24: string }> }
 ) {
   const { icao24 } = await params;
+  const limited = rateLimit(request, "aircraft-detail", 60);
+  if (limited) return limited;
+
   const sp = request.nextUrl.searchParams;
   const callsign = sp.get("callsign");
   const lat = sp.get("lat");
