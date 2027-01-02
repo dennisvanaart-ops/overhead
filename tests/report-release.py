@@ -39,3 +39,10 @@ for geometry in [strip,s['nest']]:
 
 stress=s['nest']['threePinGeometry']
 assert stress['right']<=stress['rowRight']+1 and abs(stress['qrHeight']-stress['rowHeight'])<=1 and abs(stress['qrWidth']-stress['qrHeight'])<=1, 'Three pinned tiles and full-height QR do not fit Nest'
+
+assert s['nest']['measurementSize']>=21 and s['nest']['labelSize']>=18 and s['nest']['speedSize']>=21, 'Nest measurements or their labels are still too small'
+
+assert s['nest']['tileDistanceSize']>=17, 'Nest flight-tile distance is still too small'
+
+assert s['stableLayout']['tv']['stable'] and s['stableLayout']['nest']['stable'], 'Missing metadata changes row height or left-panel positions'
+assert not s['nest']['normalLayout']['clipped'] and s['nest']['normalInfoBottom']<s['nest']['normalFooterTop'], 'Normal Nest aircraft dimensions do not fit'
