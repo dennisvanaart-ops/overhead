@@ -2,7 +2,7 @@
 <widget xmlns="http://www.w3.org/ns/widgets"
         xmlns:tizen="http://tizen.org/ns/widgets"
         id="https://github.com/dennisvanaart-ops/overhead"
-        version="1.2.0"
+        version="1.4.6"
         viewmodes="fullscreen">
 
   <name>Overhead</name>
@@ -15,19 +15,22 @@
                      package="overheadtv"
                      required_version="4.0"/>
 
+  <tizen:profile name="tv-samsung"/>
   <content src="index.html"/>
+  <access origin="https://overhead-production-30cb.up.railway.app" subdomains="false"/>
 
   <!-- Icoon: moet een PNG zijn (128×128 minimum).
        Zie images/icon.svg voor bronbestand. -->
   <icon src="images/icon.png"/>
 
-  <!-- Netwerktoegang: gedeelde Overhead-webapp -->
+  <!-- Netwerktoegang: adsb.lol en Nominatim geocoding -->
   <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
   <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
 
   <!-- Toestaan van fetch-calls naar externe API's -->
-  <access origin="https://overhead-production-30cb.up.railway.app" subdomains="false"/>
-  <tizen:allow-navigation>overhead-production-30cb.up.railway.app</tizen:allow-navigation>
+  <access origin="https://api.adsb.lol" subdomains="false"/>
+  <access origin="https://nominatim.openstreetmap.org" subdomains="false"/>
 
   <tizen:setting screen-orientation="landscape"
                  context-menu="disable"
@@ -37,4 +40,3 @@
                  hw-key-event="true"/>
 
 </widget>
-

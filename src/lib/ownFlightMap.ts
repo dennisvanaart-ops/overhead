@@ -256,8 +256,8 @@ export function renderOwnFlightMap(f: OwnFlight, theme: MapTheme = "day"): strin
     const p = projection(here) ?? FOCUS;
     out += `<g transform="translate(${n(p[0])} ${n(p[1])})"><circle r="17" ${t.ringFill} stroke="${theme === "night" ? ACCENT : INK}" stroke-width="1.6" ${e.estimated ? `stroke-dasharray="4 3"` : ""}/>` +
       (position?.track != null
-        ? `<path d="${PLANE}" transform="rotate(${Math.round(position.track)}) scale(1.35)" fill="${ACCENT}" stroke="${t.halo}" stroke-width=".8" stroke-linejoin="round"/>`
-        : `<circle r="5" fill="${ACCENT}" stroke="${t.halo}"/>`) + `</g>`;
+        ? `<path d="${PLANE}" transform="rotate(${Math.round(position.track)}) scale(1.35)" fill="${theme === "night" ? "#f28c28" : ACCENT}" stroke="${t.halo}" stroke-width=".8" stroke-linejoin="round"/>`
+        : `<circle r="5" fill="${theme === "night" ? "#f28c28" : ACCENT}" stroke="${t.halo}"/>`) + `</g>`;
   }
   if (withInset) out += inset(t, f, airborne || e.status === "ground" || e.status === "landed" ? position : null);
   out += `</svg>`;

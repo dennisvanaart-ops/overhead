@@ -1,0 +1,42 @@
+name: Overhead gerichte afronding op eigen Mac
+on:
+  push:
+    branches: [codex/tv-uitrol-herstel-20270102]
+    paths: ['tests/**', 'public/tv/**', 'src/**', 'scripts/**', 'tizen-tv/**', 'next.config.ts', '.github/workflows/local-step1.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: overhead-local-step1
+  cancel-in-progress: false
+jobs:
+  local:
+    runs-on: [self-hosted, macOS, overhead-xcode]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Echte bronnen en gerichte gewijzigde functies
+        if: ${{ !startsWith(github.event.head_commit.message, 'report:') }}
+        env:
+          OVERHEAD_TEST_DURATION_SECONDS: 45
+        run: |
+          bash tests/run-live-tv-step1.sh
+          npm run build > coverage/live-tv/production-build.txt 2>&1
+      - name: Controleer ongewijzigde bronlimieten en beoordeel nieuwe beelden
+        if: always()
+        run: |
+          test "$(id -un)" = filterlabrunner
+          test "$RUNNER_NAME" = overhead-mac-xcode273
+          python3 tests/check-provider-limits.py
+          python3 tests/report-release.py
+      - name: Bewaar uitsluitend het geschoonde verslag
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: overhead-stap1-mac
+          path: coverage/live-tv/
+          if-no-files-found: warn
+          retention-days: 7

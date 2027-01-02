@@ -57,7 +57,7 @@ var $=function(id){return document.getElementById(id)};
 var tv=(new URLSearchParams(location.search).get('tv')||'').toLowerCase(), key='', max=3, timer=0;
 try{key=localStorage.getItem('overhead-key')||''}catch(e){}
 function say(text,error){var m=$('message');m.textContent=text||'';m.className=error?'error':''}
-function api(path,options){options=options||{};options.headers=Object.assign({'x-overhead-key':key},options.headers||{});options.cache='no-store';
+function api(path,options){options=options||{};options.headers=Object.assign({'x-overhead-key':key,'x-overhead-tv':tv},options.headers||{});options.cache='no-store';
  return fetch(path,options).then(function(res){return res.json().catch(function(){return {}}).then(function(body){return {status:res.status,body:body}})})}
 function askKey(){$('app').hidden=true;$('key-form').hidden=false;$('key').focus()}
 function pair(){if(!/^[a-z0-9]{16,40}$/.test(tv))return Promise.resolve();

@@ -44,3 +44,6 @@ next-env.d.ts
 
 # eigen vluchten (lokale opslag)
 /.data
+
+.local/
+__pycache__/
