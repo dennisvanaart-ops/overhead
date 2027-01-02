@@ -55,7 +55,7 @@ function markerExposed(g){
  return !['header','.info','footer'].some(function(sel){var box=document.querySelector(sel).getBoundingClientRect();return point.x+margin>=box.left&&point.x-margin<=box.right&&point.y+margin>=box.top&&point.y-margin<=box.bottom});
 }
 function renderMap(){
- var parent=$('planes'),used=[{x:CX-42,y:CY-9,w:84,h:33},{x:CX-10,y:CY-R-18,w:20,h:18},{x:CX,y:CY+R-20,w:42,h:22},{x:CX,y:CY+R/2-20,w:42,h:22}];
+ var parent=$('planes'),used=[{x:CX-42,y:CY-9,w:84,h:33},{x:CX-10,y:CY-R-18,w:20,h:18},{x:CX,y:CY+R-20,w:42,h:22},{x:CX,y:CY+R/2-20,w:42,h:22}].concat(airportBoxes);
  var ordered=flights.slice().sort(function(a,b){return (id(a)===selected?-1:id(b)===selected?1:a.geo.d-b.geo.d)});
  ordered.forEach(function(a){used.push({x:a.geo.x-8,y:a.geo.y-8,w:16,h:16})});
  function overlap(b){return used.some(function(q){return !(b.x+b.w<q.x||q.x+q.w<b.x||b.y+b.h<q.y||q.y+q.h<b.y)})}
@@ -81,6 +81,11 @@ document.addEventListener('keydown',function(e){var key=e.key,k=e.keyCode;if(k==
 document.addEventListener('visibilitychange',function(){clearTimeout(timer);if(!document.hidden){suspended=false;poll()}});window.addEventListener('pagehide',function(){suspended=true;clearTimeout(timer)});window.addEventListener('pageshow',function(){suspended=false;if(!busy)poll()});
 var cities=[['Den Haag',52.08,4.30,-6,-5],['Leiden',52.16,4.49,5,-4],['Delft',52.01,4.36,-5,9],['Gouda',52.01,4.71,5,-4],['Dordrecht',51.81,4.67,5,12],['Hoek van Holland',51.98,4.13,-6,-5],['Utrecht',52.09,5.12,6,-5],['Amsterdam',52.37,4.90,6,-5],['Breda',51.59,4.78,5,10],['Hellevoetsluis',51.83,4.14,-5,10]];
 cities.forEach(function(c){var g=geo(c[1],c[2]);if(g.x<35||g.x>MAP_W-35||g.y<MAP_MIN_Y+12||g.y>MAP_MAX_Y-20)return;var t=node('text',{x:g.x+c[3],y:g.y+c[4],'text-anchor':c[3]<0?'end':'start'},$('cities'));t.textContent=c[0]});
+// Large airports inside the map frame. A marker that lies behind a card or the
+// footer is left out, as for aircraft.
+var airports=[['AMS',52.3086,4.7639,8,4],['RTM',51.9569,4.4372,-8,-6],['EIN',51.4501,5.3745,-8,4],['ANR',51.1894,4.4603,8,4],['BRU',50.9014,4.4844,8,4],['OST',51.1989,2.8622,8,4],['LEY',52.4603,5.5272,-8,4]],airportBoxes=[];
+function renderAirports(){var parent=$('airports');while(parent.firstChild)parent.removeChild(parent.firstChild);airportBoxes=[];airports.forEach(function(c){var g=geo(c[1],c[2]);if(g.x<14||g.x>MAP_W-14||g.y<MAP_MIN_Y+14||g.y>MAP_MAX_Y-14||!markerExposed(g))return;var grp=node('g',{class:'airport-marker',transform:'translate('+g.x.toFixed(1)+' '+g.y.toFixed(1)+')'},parent);node('circle',{r:4.5},grp);node('path',{d:'M-2.6 0H2.6'},grp);var t=node('text',{x:c[3],y:c[4],'text-anchor':c[3]<0?'end':'start'},grp);t.textContent=c[0];airportBoxes.push({x:g.x-6,y:g.y-6,w:12,h:12},{x:c[3]<0?g.x+c[3]-24:g.x+c[3],y:g.y+c[4]-10,w:24,h:12})})}
+window.addEventListener('resize',renderAirports);
 function tick(){text('clock',new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'}));if(lastGood&&Date.now()-lastGood>120000){flights=[];byId=new Map();selected='';manual='';render();return}if(!document.hidden&&!suspended){var before=selected,was=manual;selection();if(before!==selected||was!==manual)render();else if(failures)showStatus()}}
-setInterval(tick,1000);tick();poll();
+setInterval(tick,1000);tick();renderAirports();poll();
 })();

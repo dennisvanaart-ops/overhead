@@ -13,3 +13,4 @@ button.near{background:rgba(255,255,255,.88);pointer-events:auto}
 button.more{background:rgba(227,240,249,.9)}
 .air-marker{pointer-events:visiblePainted}
 .air-marker[data-map-covered="true"],.air-marker[data-map-covered="true"] *{pointer-events:none!important}
+.airport-marker circle{fill:#fff;stroke:var(--ink);stroke-width:1.8}.airport-marker path{stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}.airport-marker text{font-size:10.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#e5ecef;stroke-width:2.8px;stroke-linejoin:round}
