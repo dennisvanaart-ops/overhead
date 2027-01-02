@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overhead · Eigen vlucht</title>
+<style>
+:root{--ink:#dbe6ec;--muted:#93a7b4;--blue:#08161f;--line:#24404f;--warn:#f0a08c;--cy:#6fe3ee;--card:#0f2430}
+*{box-sizing:border-box}body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.4 Arial,Helvetica,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+header{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}header strong{letter-spacing:.34em;font-size:17px;font-weight:400;color:#c5d6de}header span{color:var(--muted)}
+h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+section,form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}label:first-child{margin-top:0}
+input{width:100%;font:inherit;font-size:20px;padding:12px;border:1px solid #3a5b70;border-radius:10px;color:var(--ink);background:#08161f;text-transform:uppercase;color-scheme:dark}
+input[type=date],input[type=password]{text-transform:none}
+.pair{display:flex;gap:12px}.pair div{flex:1}
+button{font:inherit;font-weight:700;border-radius:10px;border:0;padding:14px 16px;background:var(--cy);color:#08161f;width:100%;margin-top:18px}
+button.remove{width:auto;margin:0;padding:9px 12px;background:none;color:var(--warn);border:1px solid #6b4a44;font-size:15px}
+button:disabled{opacity:.5}
+p{margin:8px 0;color:var(--muted);font-size:15px}
+#message{font-weight:700;color:var(--ink);min-height:22px;margin:14px 2px 0}#message.error{color:var(--warn)}
+.flight{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.flight:first-child{border-top:0;padding-top:0}.flight:last-child{padding-bottom:0}
+.flight div{flex:1;min-width:0}.flight strong{font-size:19px;font-weight:400;color:var(--cy)}.flight span{display:block;color:var(--muted);font-size:15px}
+details{margin-top:14px}summary{font-size:15px;color:var(--muted);cursor:pointer}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header><strong>OVERHEAD</strong><span>Eigen vlucht</span></header>
+
+<form id="key-form" hidden>
+<label for="key">Toegangscode</label>
+<input id="key" type="password" autocomplete="current-password" required>
+<p>De code staat in de instellingen van de Overhead-server (OVERHEAD_OWN_KEY). Deze telefoon onthoudt de code.</p>
+<button>Opslaan</button>
+</form>
+
+<div id="app" hidden>
+<h2>Vluchten op het scherm</h2>
+<section id="list"></section>
+
+<h2>Vlucht toevoegen</h2>
+<form id="add-form">
+<label for="flight">Vluchtnummer</label>
+<input id="flight" placeholder="KL1234" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="10" required>
+<label for="date">Vertrekdatum</label>
+<input id="date" type="date" required>
+<details><summary>Vertrek en aankomst zelf invullen</summary>
+<div class="pair"><div><label for="from">Van</label><input id="from" placeholder="AMS" maxlength="4" autocapitalize="characters" autocomplete="off"></div>
+<div><label for="to">Naar</label><input id="to" placeholder="JFK" maxlength="4" autocapitalize="characters" autocomplete="off"></div></div>
+<p>Alleen nodig als de route niet vanzelf wordt gevonden.</p></details>
+<button id="add">Toevoegen</button>
+<p>Het vluchtnummer staat op het ticket. Wordt de vlucht na vertrek niet gevonden, vul dan de callsign in (KLM1234) of de registratie van het toestel (PH-BXA).</p>
+</form>
+<p id="message" role="status"></p>
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var tv=(new URLSearchParams(location.search).get('tv')||'').toLowerCase(), key='', max=3, timer=0;
+try{key=localStorage.getItem('overhead-key')||''}catch(e){}
+function say(text,error){var m=$('message');m.textContent=text||'';m.className=error?'error':''}
+function api(path,options){options=options||{};options.headers=Object.assign({'x-overhead-key':key},options.headers||{});options.cache='no-store';
+ return fetch(path,options).then(function(res){return res.json().catch(function(){return {}}).then(function(body){return {status:res.status,body:body}})})}
+function askKey(){$('app').hidden=true;$('key-form').hidden=false;$('key').focus()}
+function pair(){if(!/^[a-z0-9]{16,40}$/.test(tv))return Promise.resolve();
+ return api('/api/own-flights/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tv:tv})})}
+function row(f){var el=document.createElement('div');el.className='flight';var info=document.createElement('div'),name=document.createElement('strong'),line=document.createElement('span'),state=document.createElement('span');
+ name.textContent=f.label;line.textContent=f.departure&&f.arrival?(f.departure.city||f.departure.code)+' → '+(f.arrival.city||f.arrival.code):'Route nog onbekend';state.textContent=f.statusText;
+ info.appendChild(name);info.appendChild(line);info.appendChild(state);
+ var b=document.createElement('button');b.className='remove';b.type='button';b.textContent='Verwijderen';
+ b.onclick=function(){b.disabled=true;api('/api/own-flights?id='+encodeURIComponent(f.id),{method:'DELETE'}).then(function(){say(f.label+' is verwijderd.');load()})};
+ el.appendChild(info);el.appendChild(b);return el}
+function show(body){max=body.max||3;var list=$('list');list.textContent='';var flights=body.flights||[];
+ if(!flights.length){var p=document.createElement('p');p.textContent='Nog geen vluchten toegevoegd.';list.appendChild(p)}
+ flights.forEach(function(f){list.appendChild(row(f))});
+ $('add').disabled=flights.length>=max;$('add').textContent=flights.length>=max?'Maximaal '+max+' vluchten':'Toevoegen'}
+function load(){clearTimeout(timer);return api('/api/own-flights').then(function(r){
+ if(r.status===401){askKey();return false}
+ if(r.status!==200){say('De lijst kan nu niet worden opgehaald.',true);return false}
+ $('key-form').hidden=true;$('app').hidden=false;show(r.body);timer=setTimeout(load,30000);return true}).catch(function(){say('Geen verbinding met de server.',true);return false})}
+$('key-form').addEventListener('submit',function(e){e.preventDefault();key=$('key').value.trim();
+ load().then(function(ok){if(!ok){$('key').value='';return}try{localStorage.setItem('overhead-key',key)}catch(err){}pair().then(function(){say(tv?'Dit scherm is gekoppeld.':'')})})});
+$('add-form').addEventListener('submit',function(e){e.preventDefault();var button=$('add');button.disabled=true;say('Vlucht zoeken…');
+ api('/api/own-flights',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({flight:$('flight').value,date:$('date').value,from:$('from').value,to:$('to').value})}).then(function(r){
+  if(r.status===201){var f=r.body.flight;say(f.label+' staat op het scherm. '+(f.departure&&f.arrival?'Route: '+f.departure.code+' → '+f.arrival.code+'.':'De route volgt zodra de vlucht is gevonden.'));$('flight').value='';$('from').value='';$('to').value=''}
+  else if(r.status===401){askKey()}else say(r.body.error||'Toevoegen is mislukt.',true);
+  return load()}).catch(function(){say('Geen verbinding met de server.',true);button.disabled=false})});
+var now=new Date();$('date').value=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+load().then(function(ok){if(ok)pair()});
+})();
+</script>
+</body></html>
