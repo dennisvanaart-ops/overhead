@@ -144,7 +144,9 @@ type RoutePriority = 0 | 1;
 const ROUTE_URL = "http://adsb.im/api/0/routeset";
 const ROUTE_AGENT = "Overhead/1.1 (+https://github.com/dennisvanaart-ops/overhead)";
 const ROUTE_WINDOW_MS = 35_000;
-const ROUTE_TTL_MS = 5 * 60_000;
+// A route belongs to one flight; 15 minutes keeps the wider map from asking
+// for the same callsign again while the aircraft is still in view.
+const ROUTE_TTL_MS = 15 * 60_000;
 const UNKNOWN_TTL_MS = 2 * 60_000;
 const MAX_BATCH = 50;
 const primaryCache = new Map<string, RouteCacheEntry>();
