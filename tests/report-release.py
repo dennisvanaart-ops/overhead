@@ -68,3 +68,11 @@ assert not logos['RYR']['light'], 'Bright Ryanair logo unnecessarily changed'
 assert s['logoAssets']['count']>=183 and not s['logoAssets']['failed'], 'One or more bundled airline logos cannot be decoded by the browser'
 
 assert s['qrRecovery']['recovered'] and not s['qrRecovery']['errors'], 'QR failure must remain visible and recover without a page reload'
+
+assert s['landscape']['persistedAfterReload'] and s['landscape']['sameHeldFlight'] and s['landscape']['returnedToMap'], 'View choice must persist and preserve flight selection'
+for key in ['tvOwn','tvNormal','nestOwn','nestNormal']:
+    scene=s['landscape'][key]
+    assert scene['mode']=='landscape' and scene['realValuesMatch'], 'Landscape must show the same real measurements: '+key
+    assert scene['date'] and not scene['clipped'] and not scene['overlaps'], 'Landscape text clipped or overlapping: '+key
+    assert scene['metrics']['bottom']<scene['footer']['top'] and scene['qr']['width']>0, 'Landscape obscures metrics or QR: '+key
+    assert scene['art']['width']>350 and scene['clock']>=70, 'Landscape aircraft or clock too small: '+key
