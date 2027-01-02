@@ -163,9 +163,9 @@ function keyMatches(value: string | null): boolean {
 }
 
 /** With OVERHEAD_OWN_KEY set, a request needs that key (phone) or the id of a
- * screen that a phone with the key has paired (TV). Without it, all is open. */
+ * screen registered when its QR is drawn. The unguessable screen id grants
+ * access to Overhead flights only; no owner code is needed after scanning. */
 export function authorized(request: Request): boolean {
-  if (!keyRequired()) return true;
   load();
   if (keyMatches(request.headers.get("x-overhead-key"))) return true;
   const screen = request.headers.get("x-overhead-tv") ?? new URL(request.url).searchParams.get("tv") ?? "";
@@ -173,15 +173,15 @@ export function authorized(request: Request): boolean {
 }
 
 export function hasKey(request: Request): boolean {
-  return !keyRequired() || keyMatches(request.headers.get("x-overhead-key"));
+  return authorized(request);
 }
 
 export function pairScreen(screen: string): boolean {
   load();
   if (!SCREEN_ID.test(screen)) return false;
   if (!store.screens.includes(screen)) {
+    if (store.screens.length >= MAX_SCREENS) return false;
     store.screens.push(screen);
-    store.screens = store.screens.slice(-MAX_SCREENS);
     save();
   }
   return true;

@@ -15,8 +15,8 @@ export OVERHEAD_PLAYWRIGHT="$OVERHEAD_TEST_DIR/tooling/node_modules/playwright"
 export OVERHEAD_DATA_DIR="$OVERHEAD_TEST_DIR/data"
 export OVERHEAD_TEST_TRACE="$OVERHEAD_TEST_DIR/upstream.jsonl"
 export FR24_API_TOKEN=''
-export OVERHEAD_OWN_KEY
-OVERHEAD_OWN_KEY=$(node -e 'process.stdout.write(require("node:crypto").randomBytes(24).toString("hex"))')
+export OVERHEAD_OWN_KEY=''
+
 printf '%s' "$OVERHEAD_OWN_KEY" > "$OVERHEAD_TEST_DIR/key"
 export NODE_OPTIONS="--require $PWD/tests/trace-upstream.cjs"
 node -e 'const{spawn}=require("node:child_process");const fs=require("node:fs");const log=fs.openSync(process.env.OVERHEAD_TEST_DIR+"/server.log","a");const child=spawn("npm",["run","dev","--","--hostname","127.0.0.1","--port","3294"],{env:process.env,detached:true,stdio:["ignore",log,log]});fs.writeFileSync(process.env.OVERHEAD_TEST_DIR+"/server.pid",String(child.pid));child.unref()'
