@@ -134,7 +134,7 @@ function ownPoll(){clearTimeout(ownTimer);if(!$('own')||suspended||document.hidd
 }
 function toggleQr(open){qrOpen=open;$('qr-large').hidden=!open;clearTimeout(qrTimer);if(open)qrTimer=setTimeout(function(){toggleQr(false)},60000)}
 function render(){
- hide('overview',userMode==='auto'||userMode==='overview');document.body.setAttribute('data-selection-mode',userMode);showStatus();renderCard();renderOwnMap();renderNearby();renderOwn();renderMap();
+ hide('overview',userMode==='auto'||userMode==='overview');document.body.setAttribute('data-selection-mode',userMode);showStatus();renderCard();['dep','arr'].forEach(function(k){var n=$(k);if(n)n.classList.toggle('unknown-airport',n.textContent.length>4)});renderOwnMap();renderNearby();renderOwn();renderMap();
 }
 function prepare(p){var rows=Array.isArray(p.mapAircraft)?p.mapAircraft:p.aircraft||[];var found=new Map();rows.forEach(function(a){if(!a||a.onGround||!id(a)||!num(a.latitude)||!num(a.longitude)||Math.abs(a.latitude)>90||Math.abs(a.longitude)>180)return;var g=geo(a.latitude,a.longitude);// Keep aircraft outside the cropped map selectable in the Samsung list.
  if(rangeKm ? g.d>rangeKm : (g.x<8||g.x>MAP_W-8||g.y<MAP_MIN_Y+8||g.y>MAP_MAX_Y-8))return;
