@@ -40,7 +40,7 @@ body[data-view="landscape"] .scene .alt-km,
 body[data-view="landscape"] .scene .dist-km,
 body[data-view="landscape"] .scene .home-label,
 body[data-view="landscape"] #aircraft .details { display:none }
-body[data-view="landscape"] #landscape-metrics:not([hidden]) { display:flex;position:fixed;left:4.2vw;bottom:calc(var(--flight-row-height) + 5.5vh);width:46vw;padding-top:1.5vh;border-top:2px solid var(--cy);z-index:1;pointer-events:none }
+body[data-view="landscape"] #landscape-metrics:not([hidden]) { display:flex;position:fixed;left:4.2vw;bottom:calc(var(--flight-row-height) + 9vh);width:46vw;padding-top:1.5vh;border-top:2px solid var(--cy);z-index:1;pointer-events:none }
 #landscape-metrics > div { flex:1;min-width:0 }
 #landscape-metrics span { display:block;color:var(--muted);font-size:1.1vw;line-height:1.25 }
 #landscape-metrics strong { display:block;color:var(--ink);font-size:2.5vw;line-height:1.3;white-space:nowrap;font-weight:600 }
@@ -62,9 +62,9 @@ body.nest-display[data-view="landscape"] #aircraft .route-line { flex-basis:5vw;
 body.nest-display[data-view="landscape"] #aircraft .route-line::after { font-size:4.8vw;line-height:1.3 }
 body.nest-display[data-view="landscape"] #aircraft .sub { left:4.7vw;top:50vh;width:46vw;font-size:1.9vw }
 body.nest-display[data-view="landscape"] #airline { font-size:1.7vw }
-body.nest-display[data-view="landscape"] #own-status { left:4.7vw;top:58.5vh;font-size:1.5vw }
+body.nest-display[data-view="landscape"] #own-status { left:4.7vw;top:57vh;font-size:1.5vw }
 body.nest-display[data-view="landscape"] #aircraft .type-art { left:55vw;top:29vh;width:41vw;height:24vh }
 body.nest-display[data-view="landscape"] #landscape-metrics:not([hidden]) { left:4.7vw;width:57vw;bottom:calc(var(--flight-row-height) + 8vh) }
 .nest-display #landscape-metrics span { font-size:1.8vw }
 .nest-display #landscape-metrics strong { font-size:2.7vw }
-body.nest-display[data-view="landscape"] #landscape-arrival:not([hidden]) { left:4.7vw;top:63vh;font-size:1.6vw }
+body.nest-display[data-view="landscape"] #landscape-arrival:not([hidden]) { left:4.7vw;top:61vh;font-size:1.6vw }
