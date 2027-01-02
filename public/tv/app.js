@@ -5,8 +5,8 @@ var api='/api/aircraft?lat=51.92&lon=4.48&radius=50&routes=1&map=1', NS='http://
 var rangeKm=Number(document.body.getAttribute('data-range'));
 var cat=window.OVERHEAD_CATALOG, models=cat.AIRCRAFT_CATALOG, aliases={}, ambiguous={};
 var flights=[], byId=new Map(), markers=new Map(), buttons=new Map(), routes=new Map(), manual='', manualAt=0, selected='', nextAt=0, page=0, timer=0, busy=false, suspended=false, lastGood=0, failures=0;
-var $=function(id){return document.getElementById(id)}, num=function(v){return typeof v==='number'&&isFinite(v)}, rad=function(v){return v*Math.PI/180}, text=function(id,s){var e=$(id);s=String(s);if(e.textContent!==s)e.textContent=s}, id=function(a){return String(a.icao24||'').trim().toLowerCase()}, cs=function(a){return String(a.callsign||a.registration||a.icao24||'').trim().toUpperCase()};
-var format=function(v,d){return num(v)?v.toLocaleString('nl-NL',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):'—'}, dir=function(v){return ['N','NO','O','ZO','Z','ZW','W','NW'][Math.round((v+360)%360/45)%8]};
+var $=function(id){return document.getElementById(id)}, num=function(v){return typeof v==='number'&&isFinite(v)}, rad=function(v){return v*Math.PI/180}, text=function(id,s){var e=$(id);if(!e)return;s=String(s);if(e.textContent!==s)e.textContent=s}, id=function(a){return String(a.icao24||'').trim().toLowerCase()}, cs=function(a){return String(a.callsign||a.registration||a.icao24||'').trim().toUpperCase()};
+var format=function(v,d){return num(v)?v.toLocaleString('nl-NL',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):'—'};
 function geo(lat,lon){var p=rad(LAT),q=rad(lat),l=rad(lon-LON),v=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin(l/2)**2,d=12742*Math.asin(Math.sqrt(Math.max(0,Math.min(1,v)))),b=Math.atan2(Math.sin(l)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(l));return {x:CX+Math.sin(b)*d*SCALE,y:CY-Math.cos(b)*d*SCALE,d:d,b:(b*180/Math.PI+360)%360};}
 function node(name,attrs,parent){var n=document.createElementNS(NS,name);Object.keys(attrs||{}).forEach(function(k){n.setAttribute(k,attrs[k])});if(parent)parent.appendChild(n);return n;}
 function token(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,160)}
@@ -46,9 +46,9 @@ function renderCard(){
  var missing=rangeKm&&!routeState(a).ready?'…':'Onbekend';text('dep',dep||missing);text('arr',arr||missing);text('depcity',r.departureAirportCity||r.departureAirportName||'');text('arrcity',r.arrivalAirportCity||r.arrivalAirportName||'');var line=$('route-plane');line.parentNode.className='route-line'+(dep&&arr?'':' unknown');line.hidden=true; // No progress claim without reliable journey coordinates.
  text('type-category',v.category||'Toesteltype');text('type',v.name);var model=models[v.code];text('registration',model&&num(model.length)&&num(model.span)?format(model.length,1)+' m lang · '+format(model.span,1)+' m breed':a.registration||'');
  var art=$('type-art'), artkey=v.code+b.color;if(art.dataset.model!==artkey){art.dataset.model=artkey;art.innerHTML='<svg viewBox="0 0 310 105" xmlns="'+NS+'">'+(cat.AIRCRAFT_SHAPES[v.code]||cat.AIRCRAFT_SHAPES.GEN).replace(/#e1357a/g,b.color)+'</svg>'}
- text('alt',format(a.baroAltitude));text('speed',format(num(a.velocity)?a.velocity*3.6:null));text('distance',format(a.geo.d,1));text('vertical',num(a.verticalRate)?Math.abs(a.verticalRate)<.5?'Vliegt vlak':(a.verticalRate>0?'Stijgt ':'Daalt ')+format(Math.abs(a.verticalRate)*60)+' m/min':'');text('heading',num(a.trueTrack)?'Koers '+format(a.trueTrack)+'° · '+dir(a.trueTrack):'');text('direction',dir(a.geo.b)+' van Rotterdam');
- // Optional fields of the night layout (night.html): where to look from Rotterdam.
- if($('look')){var elev=num(a.baroAltitude)&&a.geo.d>0?Math.atan2(Math.max(0,a.baroAltitude)/1000,a.geo.d)*180/Math.PI:null;text('look','Kijk '+['noord','noordoost','oost','zuidoost','zuid','zuidwest','west','noordwest'][Math.round(a.geo.b/45)%8]);text('elevation',elev===null?'':format(elev)+'° boven de horizon');$('needle').setAttribute('transform','rotate('+a.geo.b.toFixed(0)+' 50 50)');text('alt-km',num(a.baroAltitude)?format(a.baroAltitude/1000,1)+' km':'');text('dist-km',format(a.geo.d,1)+' km')}
+ text('alt',format(a.baroAltitude));text('speed',format(num(a.velocity)?a.velocity*3.6:null));text('distance',format(a.geo.d,1));text('vertical',num(a.verticalRate)?Math.abs(a.verticalRate)<.5?'Vliegt vlak':(a.verticalRate>0?'Stijgt ':'Daalt ')+format(Math.abs(a.verticalRate)*60)+' m/min':'');text('alt-label',num(a.verticalRate)&&Math.abs(a.verticalRate)>=.5?(a.verticalRate>0?'Hoogte · stijgt':'Hoogte · daalt'):'Hoogte');
+ // Night layout: height and distance in the side view.
+ text('alt-km',num(a.baroAltitude)?format(a.baroAltitude/1000,1)+' km':'');text('dist-km',format(a.geo.d,1)+' km');text('reg-label',model&&num(model.length)&&num(model.span)?'Afmetingen':a.registration?'Registratie':'');
 }
 var airplane='M0 -10 L2.1 -3 L9 3 L9 5 L2 2 L1.6 7 L4 9 L4 10 L0 9 L-4 10 L-4 9 L-1.6 7 L-2 2 L-9 5 L-9 3 L-2.1 -3Z';
 // Keep map positions live behind the cards without letting the remote focus
@@ -62,7 +62,7 @@ function markerExposed(g){
  return !['header','.info','footer'].some(function(sel){var box=document.querySelector(sel).getBoundingClientRect();return point.x+margin>=box.left&&point.x-margin<=box.right&&point.y+margin>=box.top&&point.y-margin<=box.bottom});
 }
 function renderMap(){
- var parent=$('planes'),used=[{x:CX-42,y:CY-9,w:84,h:33},{x:CX-10,y:CY-R-18,w:20,h:18},{x:CX,y:CY+R-20,w:42,h:22},{x:CX,y:CY+R/2-20,w:42,h:22}];
+ var parent=$('planes'),used=[{x:CX-42,y:CY-9,w:130,h:33}].concat(airportBoxes);
  var ordered=flights.slice().sort(function(a,b){return (id(a)===selected?-1:id(b)===selected?1:a.geo.d-b.geo.d)});
  ordered.forEach(function(a){used.push({x:a.geo.x-8,y:a.geo.y-8,w:16,h:16})});
  function overlap(b){return used.some(function(q){return !(b.x+b.w<q.x||q.x+q.w<b.x||b.y+b.h<q.y||q.y+q.h<b.y)})}
@@ -83,7 +83,7 @@ function render(){
 }
 function prepare(p){var rows=Array.isArray(p.mapAircraft)?p.mapAircraft:p.aircraft||[];var found=new Map();rows.forEach(function(a){if(!a||a.onGround||!id(a)||!num(a.latitude)||!num(a.longitude)||Math.abs(a.latitude)>90||Math.abs(a.longitude)>180)return;var g=geo(a.latitude,a.longitude);// Keep aircraft outside the cropped map selectable in the Samsung list.
  if(rangeKm ? g.d>rangeKm : (g.x<8||g.x>MAP_W-8||g.y<MAP_MIN_Y+8||g.y>MAP_MAX_Y-8))return;
- a.geo=g;found.set(id(a),a)});flights=Array.from(found.values()).sort(function(a,b){return a.geo.d-b.geo.d});byId=found;flights.forEach(function(a){if(a.geo.d<=50.5||id(a)===manual)routeState(a)});if(routes.size>1000)routes.forEach(function(r,k){if(Date.now()-r.first>900000)routes.delete(k)});}
+ a.geo=g;found.set(id(a),a)});flights=Array.from(found.values()).sort(function(a,b){return a.geo.d-b.geo.d});byId=found;flights.forEach(routeState);if(routes.size>1000)routes.forEach(function(r,k){if(Date.now()-r.first>900000)routes.delete(k)});}
 function poll(){clearTimeout(timer);if(suspended||document.hidden||busy)return;busy=true;var control=typeof AbortController==='function'?new AbortController():null,deadline=control?setTimeout(function(){control.abort()},12000):0,delay=15000;
  var url=api+(manual&&/^[a-f0-9]{6}$/.test(manual)?'&focus='+manual:'');fetch(url,{cache:'no-store',signal:control?control.signal:undefined}).then(function(res){if(!res.ok)throw Error('HTTP '+res.status);return res.json()}).then(function(p){if(!Array.isArray(p.aircraft))throw Error('invalid');prepare(p);lastGood=Date.now();failures=0;delay=Math.max(15,Math.min(45,Number(p.nextPollSeconds)||15))*1000;selection();render()}).catch(function(){failures++;delay=Math.min(300000,30000*Math.pow(2,Math.min(failures-1,3)));showStatus()}).then(function(){clearTimeout(deadline);busy=false;if(!suspended&&!document.hidden)timer=setTimeout(poll,delay)});
 }
@@ -92,6 +92,11 @@ document.addEventListener('keydown',function(e){var key=e.key,k=e.keyCode;if(k==
 document.addEventListener('visibilitychange',function(){clearTimeout(timer);if(!document.hidden){suspended=false;poll()}});window.addEventListener('pagehide',function(){suspended=true;clearTimeout(timer)});window.addEventListener('pageshow',function(){suspended=false;if(!busy)poll()});
 var cities=[['Den Haag',52.08,4.30,-6,-5],['Leiden',52.16,4.49,5,-4],['Delft',52.01,4.36,-5,9],['Gouda',52.01,4.71,5,-4],['Dordrecht',51.81,4.67,5,12],['Hoek van Holland',51.98,4.13,-6,-5],['Utrecht',52.09,5.12,6,-5],['Amsterdam',52.37,4.90,6,-5],['Breda',51.59,4.78,5,10],['Hellevoetsluis',51.83,4.14,-5,10]];
 cities.forEach(function(c){var g=geo(c[1],c[2]);if(g.x<35||g.x>MAP_W-35||g.y<MAP_MIN_Y+12||g.y>MAP_MAX_Y-20)return;var t=node('text',{x:g.x+c[3],y:g.y+c[4],'text-anchor':c[3]<0?'end':'start'},$('cities'));t.textContent=c[0]});
+// Large airports inside the map frame. A marker that lies behind a card or the
+// footer is left out, as for aircraft.
+var airports=[['AMS',52.3086,4.7639,8,4],['RTM',51.9569,4.4372,8,-5],['EIN',51.4501,5.3745,-8,4],['ANR',51.1894,4.4603,8,4],['BRU',50.9014,4.4844,8,4],['OST',51.1989,2.8622,8,4],['LEY',52.4603,5.5272,-8,4]],airportBoxes=[];
+function renderAirports(){var parent=$('airports');if(!parent)return;while(parent.firstChild)parent.removeChild(parent.firstChild);airportBoxes=[];airports.forEach(function(c){var g=geo(c[1],c[2]);if(g.x<14||g.x>MAP_W-14||g.y<MAP_MIN_Y+14||g.y>MAP_MAX_Y-14||!markerExposed(g))return;var grp=node('g',{class:'airport-marker',transform:'translate('+g.x.toFixed(1)+' '+g.y.toFixed(1)+')'},parent);node('circle',{r:4.5},grp);node('path',{d:'M-2.6 0H2.6'},grp);var t=node('text',{x:c[3],y:c[4],'text-anchor':c[3]<0?'end':'start'},grp);t.textContent=c[0];airportBoxes.push({x:g.x-6,y:g.y-6,w:12,h:12},{x:c[3]<0?g.x+c[3]-24:g.x+c[3],y:g.y+c[4]-10,w:24,h:12})})}
+window.addEventListener('resize',renderAirports);
 function tick(){text('clock',new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'}));if(lastGood&&Date.now()-lastGood>120000){flights=[];byId=new Map();selected='';manual='';render();return}if(!document.hidden&&!suspended){var before=selected,was=manual;selection();if(before!==selected||was!==manual)render();else if(failures)showStatus()}}
-setInterval(tick,1000);tick();poll();
+setInterval(tick,1000);tick();renderAirports();poll();
 })();
