@@ -67,3 +67,32 @@ button.near.own strong { color:var(--cy) }
 #aircraft.own .details div+div { margin-left:0 }
 #aircraft.own .details div:last-child { text-align:right }
 #aircraft.own .details strong { font-size:1.9vw; margin-top:.4vh }
+
+/* 1.4.1: one type scale, one accent colour, no text that repeats the picture.
+   XL = the flight in view, L = its two airports, M = everything to read,
+   S = labels. Cyan belongs to the flight in view. */
+:root { --xl:3.1vw; --l:2.2vw; --m:1.3vw; --s:1.05vw }
+header strong { font-size:var(--m) }
+.range, .foot, #type-category { display:none }
+time { font-size:var(--l) }
+#status, small, .footer-head { font-size:var(--s) }
+main { padding-top:3vh }
+h1 { font-size:var(--xl) }
+#aircraft .sub, #own-status, .speed, .alt-km, .dist-km, .details strong, #registration,
+button.near strong, button.near span, #route-special, #empty p { font-size:var(--m) }
+#aircraft.own .details strong { font-size:var(--m) }
+.airport strong { font-size:var(--l) }
+.airport span, #vertical, .home-label, .details div>span, button.near em, button.more,
+#notice { font-size:var(--s) }
+#empty h1 { font-size:var(--l) }
+#own-status { color:var(--muted) }
+#own-status:empty { display:none }
+.alt-km { font-weight:400 }
+.dist-km { font-weight:400 }
+button.near span, #notice { color:var(--muted) }
+button.near.own strong { color:var(--ink) }
+#aircraft:not(.own) .details div:first-child { display:none }
+#aircraft:not(.own) .details div+div { margin-left:0 }
+.geo, .geo-labels text, .flight-label, .air-marker.selected .flight-label, .geo.center, .airport-marker text { font-size:10px; font-weight:400 }
+#qr-large p { font-size:var(--m) }
+.head-right { margin-left:auto }

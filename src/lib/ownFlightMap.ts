@@ -156,7 +156,7 @@ function scaleBar(t: Theme, stageKm: number): string {
   const km = [50, 100, 250, 500, 1000, 2000].find(v => v * pixelsPerKm >= 60) ?? 2000;
   const x = t.stage.x0 + 8, y = t.stage.y1 - 6, w = km * pixelsPerKm;
   return `<path d="M${n(x)} ${y - 4}V${y}H${n(x + w)}V${y - 4}" fill="none" stroke="${t.label}" stroke-width="1.2"/>` +
-    `<text x="${n(x + w + 5)}" y="${y}" font-size="9.5" fill="${t.label}" ${halo(t)}>${km.toLocaleString("nl-NL")} km</text>`;
+    `<text x="${n(x + w + 5)}" y="${y}" font-size="10" fill="${t.label}" ${halo(t)}>${km.toLocaleString("nl-NL")} km</text>`;
 }
 
 function inset(t: Theme, f: OwnFlight, position: { lat: number; lon: number } | null): string {
@@ -181,8 +181,7 @@ function inset(t: Theme, f: OwnFlight, position: { lat: number; lon: number } | 
     (position ? `<path d="${path({ type: "LineString", coordinates: [a, [position.lon, position.lat]] }) ?? ""}" fill="none" stroke="${INK}" stroke-width="1.8"/>` : "") +
     dot(projection(a), 2.6, INK) + dot(projection(b), 2.6, INK) +
     (position ? dot(projection([position.lon, position.lat]), 4, ACCENT) : "") +
-    `</g><rect x="${INSET.x0}" y="${INSET.y0}" width="${w}" height="${h}" rx="6" fill="none" stroke="${t.insetEdge}" stroke-width="2"/>` +
-    `<text x="${INSET.x0 + 7}" y="${INSET.y0 + 13}" font-size="9" font-weight="700" fill="${t.ink}" ${halo(t)}>${esc(f.dep.code)} → ${esc(f.arr.code)}</text></g>`;
+    `</g><rect x="${INSET.x0}" y="${INSET.y0}" width="${w}" height="${h}" rx="6" fill="none" stroke="${t.insetEdge}" stroke-width="2"/></g>`;
 }
 
 export function renderOwnFlightMap(f: OwnFlight, theme: MapTheme = "day"): string {
@@ -230,7 +229,7 @@ export function renderOwnFlightMap(f: OwnFlight, theme: MapTheme = "day"): strin
     const box: Box = { x: left ? p[0] - 36 : p[0] + 7, y: p[1] - 7, w: 30, h: 13 };
     used.push({ x: p[0] - 6, y: p[1] - 6, w: 12, h: 12 }, box);
     marks += `<g transform="translate(${n(p[0])} ${n(p[1])})"><circle r="4.5" fill="${t.markFill}" stroke="${INK}" stroke-width="1.8"/><path d="M-2.6 0H2.6" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>` +
-      `<text x="${left ? -8 : 8}" y="4" text-anchor="${left ? "end" : "start"}" font-size="10.5" font-weight="700" fill="${INK}" ${halo(t)}>${esc(place.code)}</text></g>`;
+      `<text x="${left ? -8 : 8}" y="4" text-anchor="${left ? "end" : "start"}" font-size="10" fill="${INK}" ${halo(t)}>${esc(place.code)}</text></g>`;
   }
 
   // Place names: most important first, none on top of another.
@@ -261,6 +260,6 @@ export function renderOwnFlightMap(f: OwnFlight, theme: MapTheme = "day"): strin
         : `<circle r="5" fill="${ACCENT}" stroke="${t.halo}"/>`) + `</g>`;
   }
   if (withInset) out += inset(t, f, airborne || e.status === "ground" || e.status === "landed" ? position : null);
-  out += `<text x="${W - 9}" y="${H - 5}" text-anchor="end" font-size="8" fill="${t.label}" paint-order="stroke" stroke="${t.halo}" stroke-width="1.5">Kaart: Natural Earth</text></svg>`;
+  out += `</svg>`;
   return out;
 }

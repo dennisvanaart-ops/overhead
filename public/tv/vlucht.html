@@ -27,7 +27,7 @@ details{margin-top:14px}summary{font-size:15px;color:var(--muted);cursor:pointer
 <form id="key-form" hidden>
 <label for="key">Toegangscode</label>
 <input id="key" type="password" autocomplete="current-password" required>
-<p>De code staat in de instellingen van de Overhead-server (OVERHEAD_OWN_KEY). Deze telefoon onthoudt de code.</p>
+<p>Deze telefoon onthoudt de code.</p>
 <button>Opslaan</button>
 </form>
 
@@ -43,10 +43,9 @@ details{margin-top:14px}summary{font-size:15px;color:var(--muted);cursor:pointer
 <input id="date" type="date" required>
 <details><summary>Vertrek en aankomst zelf invullen</summary>
 <div class="pair"><div><label for="from">Van</label><input id="from" placeholder="AMS" maxlength="4" autocapitalize="characters" autocomplete="off"></div>
-<div><label for="to">Naar</label><input id="to" placeholder="JFK" maxlength="4" autocapitalize="characters" autocomplete="off"></div></div>
-<p>Alleen nodig als de route niet vanzelf wordt gevonden.</p></details>
+<div><label for="to">Naar</label><input id="to" placeholder="JFK" maxlength="4" autocapitalize="characters" autocomplete="off"></div></div></details>
 <button id="add">Toevoegen</button>
-<p>Het vluchtnummer staat op het ticket. Wordt de vlucht na vertrek niet gevonden, vul dan de callsign in (KLM1234) of de registratie van het toestel (PH-BXA).</p>
+<p>Na vertrek niet gevonden? Vul de callsign (KLM1234) of de registratie (PH-BXA) in.</p>
 </form>
 <p id="message" role="status"></p>
 </div>
