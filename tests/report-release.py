@@ -57,9 +57,12 @@ assert s['nest']['normalDetailsHidden'], 'Nest still shows aircraft dimensions'
 assert 'Hoogte' in band['labelHeight'] and 'Afstand' in band['labelDistance'], 'Nest measurement labels missing'
 
 logos={x['prefix']:x for x in s['logoChecks']}
-for prefix in ['KLM','KLC','RYR','DLH','SAS','FIN']:
+for prefix in ['KLM','KLC','RYR','RUK','DLH','SAS','FIN','ACA','SWR','WZZ','EJU','TVF']:
     assert logos[prefix]['visible'] and logos[prefix]['loaded'] and logos[prefix]['width']>=50 and logos[prefix]['height']>=50, 'Airline logo missing or too small: '+prefix
-assert logos['KLC']['hasLogo'] and not logos['KLC']['name'], 'Missing operator-name regression no longer exercised'
+assert s['logoWithoutNameVisible'], 'A valid logo is still hidden without an operator name'
+assert logos['KLC']['name'], 'Existing Cityhopper family identity was lost'
 for prefix in ['DLH','SAS','FIN']:
     assert logos[prefix]['light'] and logos[prefix]['background']=='rgb(237, 241, 243)', 'Dark logo lacks its contrasting background: '+prefix
 assert not logos['RYR']['light'], 'Bright Ryanair logo unnecessarily changed'
+
+assert s['logoAssets']['count']>=183 and not s['logoAssets']['failed'], 'One or more bundled airline logos cannot be decoded by the browser'

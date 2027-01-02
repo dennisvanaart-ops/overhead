@@ -14,7 +14,7 @@ def build_html(source_dir):
     root=Path(source_dir)
     html=(root/'index.html').read_text()
     html=re.sub(r'<link rel="stylesheet"[^>]+>','',html)
-    html=re.sub(r'<script defer src="(?:catalog|app)\.js[^>]*></script>','',html)
+    html=re.sub(r'<script defer src="(?:catalog|brands|app)\.js[^>]*></script>','',html)
     html=html.replace('<body data-range=','<body class="nest-display" data-range=').replace('data-per="5"','data-per="3"')
     image='data:image/png;base64,'+base64.b64encode((root/'rotterdam-map-night.png').read_bytes()).decode()
     html=html.replace('rotterdam-map-night.png',image)
@@ -28,7 +28,7 @@ def build_html(source_dir):
     js=js.replace("per=Math.max(1,(Number(container.getAttribute('data-per'))||5)-own.length)", "per=Math.max(1,(Number(container.getAttribute('data-per'))||3)-own.length)")
     js=js.replace("var box=$('own');if(!box)return;", "var box=$('own');if(!box)return;document.body.classList.toggle('nest-all-own',own.length>=3);")
     heartbeat="""(function(){function beat(){if(document.hidden)return;var a=document.getElementById('aircraft'),m=document.getElementById('type-art'),f=document.querySelector('footer'),r=document.getElementById('registration');if(!a.classList.contains('own'))r=document.getElementById('dist-km');fetch(location.pathname+'/heartbeat?viewport='+innerWidth+'x'+innerHeight+'&rendered='+Number(!a.hidden)+'&model='+encodeURIComponent((m.dataset.aircraftCode||m.dataset.model||'GEN').split('#')[0])+'&tiles='+Array.from(document.querySelectorAll('button.near:not(.more)')).filter(function(b){return b.getClientRects().length}).length+'&clip='+Number(r.getBoundingClientRect().bottom>f.getBoundingClientRect().top),{cache:'no-store'}).catch(function(){});}setInterval(beat,10000);beat();}());"""
-    scripts=''.join('<script>'+s.replace('</script','<\\/script')+'</script>' for s in [(root/'catalog.js').read_text(),js,heartbeat])
+    scripts=''.join('<script>'+s.replace('</script','<\\/script')+'</script>' for s in [(root/'catalog.js').read_text(),(root/'brands.js').read_text(),js,heartbeat])
     return html.replace('</body>',scripts+'</body>')
 
 HANDLER='''def fixed_view_request(handler, parsed, base):

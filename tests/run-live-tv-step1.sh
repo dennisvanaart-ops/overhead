@@ -9,6 +9,7 @@ OVERHEAD_TEST_DIR=$(mktemp -d "${RUNNER_TEMP:-/private/tmp}/overhead-live.XXXXXX
 export OVERHEAD_TEST_OUTPUT="$PWD/coverage/live-tv"
 mkdir -p "$OVERHEAD_TEST_OUTPUT"
 node --version
+python3 tests/check-airline-logos.py
 npm install --no-audit --no-fund > "$OVERHEAD_TEST_DIR/install.log" 2>&1
 npm install --prefix "$OVERHEAD_TEST_DIR/tooling" --no-audit --no-fund playwright@1.66.1 > "$OVERHEAD_TEST_DIR/tools-install.log" 2>&1
 export OVERHEAD_PLAYWRIGHT="$OVERHEAD_TEST_DIR/tooling/node_modules/playwright"
