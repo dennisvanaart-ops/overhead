@@ -176,3 +176,5 @@ button.near em { order:4 }
 .nest-display .details > div:last-child { flex:1 }
 .nest-display .details div > span { font-size:1.8vw }
 .nest-display #aircraft .details strong, .nest-display #registration { font-size:2.1vw;line-height:1.25 }
+.nest-display button.near span { font-size:1.7vw }
+.nest-display button.more { font-size:1.5vw }
