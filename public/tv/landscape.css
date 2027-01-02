@@ -64,7 +64,7 @@ body.nest-display[data-view="landscape"] #aircraft .sub { left:4.7vw;top:50vh;wi
 body.nest-display[data-view="landscape"] #airline { font-size:1.7vw }
 body.nest-display[data-view="landscape"] #own-status { left:4.7vw;top:58.5vh;font-size:1.5vw }
 body.nest-display[data-view="landscape"] #aircraft .type-art { left:55vw;top:29vh;width:41vw;height:24vh }
-body.nest-display[data-view="landscape"] #landscape-metrics:not([hidden]) { left:4.7vw;width:57vw;bottom:calc(var(--flight-row-height) + 5vh) }
+body.nest-display[data-view="landscape"] #landscape-metrics:not([hidden]) { left:4.7vw;width:57vw;bottom:calc(var(--flight-row-height) + 8vh) }
 .nest-display #landscape-metrics span { font-size:1.8vw }
 .nest-display #landscape-metrics strong { font-size:2.7vw }
 body.nest-display[data-view="landscape"] #landscape-arrival:not([hidden]) { left:4.7vw;top:63vh;font-size:1.6vw }
