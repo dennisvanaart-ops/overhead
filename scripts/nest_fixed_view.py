@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 
-VERSION='1.4.7'
+VERSION='1.4.8'
 
 def build_html(source_dir):
     root=Path(source_dir)
@@ -69,7 +69,7 @@ HANDLER='''def fixed_view_request(handler, parsed, base):
         if query.get('rendered',['0'])[0]=='1' and not getattr(srv,'fixed_render_reported',False) and re.fullmatch(r'\\d{2,5}x\\d{2,5}',viewport) and re.fullmatch(r'[A-Z0-9_]{1,24}',model):
             srv.fixed_render_reported=True
             print('Vaste Overhead-weergave getekend door Keuken; viewport='+viewport+'; model='+model+'; tegels='+query.get('tiles',[''])[0][:2]+'; clip='+query.get('clip',[''])[0][:1],flush=True)
-        status=200;data={'ok':True,'viewVersion':'1.4.7'}
+        status=200;data={'ok':True,'viewVersion':'1.4.8'}
     else:
         view=getattr(srv,'web_view',{}) or {}
         snapshot=view.get('_tv_snapshot') or {}

@@ -165,3 +165,14 @@ button.near em { order:4 }
 .footer-row #nearby { margin-top:0 }
 .footer-row > #qr, .nest-display .footer-row > #qr { position:relative;height:auto;align-self:stretch;min-height:0 }
 .footer-row > #qr img { position:absolute;top:.4vh;left:.4vh;width:calc(100% - .8vh);height:calc(100% - .8vh) }
+
+/* Nest: readable measurements, subordinate to the flight and airport codes. */
+.nest-display #aircraft .sub { font-size:1.8vw }
+.nest-display .airport span { font-size:1.6vw }
+.nest-display .speed, .nest-display .alt-km, .nest-display .dist-km { font-size:2.1vw }
+.nest-display #vertical, .nest-display .home-label { font-size:1.6vw }
+.nest-display .details { gap:1.6vw }
+.nest-display .details > div { min-width:0 }
+.nest-display .details > div:last-child { flex:1 }
+.nest-display .details div > span { font-size:1.8vw }
+.nest-display #aircraft .details strong, .nest-display #registration { font-size:2.1vw;line-height:1.25 }
