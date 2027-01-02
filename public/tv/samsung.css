@@ -199,3 +199,10 @@ button.near:not(.more) > em { grid-column:1 / -1;grid-row:3;margin:0;line-height
 .nest-display #aircraft .route { height:8.9vw;min-height:8.9vw;margin-top:4.5vh }
 
 button.near:not(.more) { grid-template-columns:minmax(max-content,1fr) auto }
+
+/* Nest: reserve a separate, readable measurement band below the silhouette. */
+.nest-display #aircraft:not(.own) .type-art { height:7vw }
+.nest-display #aircraft:not(.own) .type-art svg { width:100%;height:100% }
+.nest-display #aircraft:not(.own) .alt-km,
+.nest-display #aircraft:not(.own) .dist-km { top:8.8vw;bottom:auto;line-height:1.25;background:var(--bg);padding:0 .25vw }
+.nest-display #aircraft:not(.own) .home-label { top:9.4vw;bottom:auto;right:0;line-height:1.25 }
