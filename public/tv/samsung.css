@@ -109,3 +109,6 @@ button.near em { order:4 }
 #aircraft .sub { overflow:visible; max-height:none; margin-top:1.2vh; line-height:1.3 }
 #badge { top:.4vh; right:0 }
 #flight { max-width:21vw }
+
+/* Lange plaatsnamen blijven volledig leesbaar onder de luchthavencode. */
+.airport span { white-space:normal; overflow-wrap:break-word; line-height:1.2; max-width:100% }

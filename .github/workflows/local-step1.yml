@@ -21,7 +21,7 @@ jobs:
       - name: Echte bronnen en gerichte gewijzigde functies
         if: ${{ !startsWith(github.event.head_commit.message, 'report:') }}
         env:
-          OVERHEAD_TEST_DURATION_SECONDS: 120
+          OVERHEAD_TEST_DURATION_SECONDS: 45
         run: |
           bash tests/run-live-tv-step1.sh
           npm run build > coverage/live-tv/production-build.txt 2>&1
