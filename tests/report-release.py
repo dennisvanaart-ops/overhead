@@ -46,3 +46,9 @@ assert s['nest']['tileDistanceSize']>=17, 'Nest flight-tile distance is still to
 
 assert s['stableLayout']['tv']['stable'] and s['stableLayout']['nest']['stable'], 'Missing metadata changes row height or left-panel positions'
 assert not s['nest']['normalLayout']['clipped'] and s['nest']['normalInfoBottom']<s['nest']['normalFooterTop'], 'Normal Nest aircraft dimensions do not fit'
+
+band=s['nest']['measurementBand']
+assert min(band['height']['top'],band['distance']['top'])-band['art']['bottom']>=12, 'Nest height/distance are too close to the aircraft silhouette'
+for a,b in [('height','distance'),('distance','home')]:
+    x,y=band[a],band[b]
+    assert min(x['right'],y['right'])<=max(x['left'],y['left']) or min(x['bottom'],y['bottom'])<=max(x['top'],y['top']), 'Nest measurement labels overlap'
