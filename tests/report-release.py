@@ -76,3 +76,5 @@ for key in ['tvOwn','tvNormal','nestOwn','nestNormal']:
     assert scene['date'] and not scene['clipped'] and not scene['overlaps'], 'Landscape text clipped or overlapping: '+key
     assert scene['metrics']['bottom']<scene['footer']['top'] and scene['qr']['width']>0, 'Landscape obscures metrics or QR: '+key
     assert scene['art']['width']>350 and scene['clock']>=70, 'Landscape aircraft or clock too small: '+key
+
+assert all(s['landscape'][k]['stableTypeRow'] for k in ['tvOwn','tvNormal','nestOwn','nestNormal']), 'Missing airline name moves the aircraft-type row'
