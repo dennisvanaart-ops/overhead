@@ -52,3 +52,6 @@ assert min(band['height']['top'],band['distance']['top'])-band['art']['bottom']>
 for a,b in [('height','distance'),('distance','home')]:
     x,y=band[a],band[b]
     assert min(x['right'],y['right'])<=max(x['left'],y['left']) or min(x['bottom'],y['bottom'])<=max(x['top'],y['top']), 'Nest measurement labels overlap'
+
+assert s['nest']['normalDetailsHidden'], 'Nest still shows aircraft dimensions'
+assert 'Hoogte' in band['labelHeight'] and 'Afstand' in band['labelDistance'], 'Nest measurement labels missing'
