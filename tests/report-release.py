@@ -18,4 +18,5 @@ assert s['qrAccess']=={'withoutScreen':401,'unknownScreen':401}, 'Aanvragen zond
 assert not clips, 'Tekst afgekapt; stop uitrol'
 assert s['own'].get('tested') and s['own'].get('mapVisible')
 assert s['own'].get('noOwnerCodeNeeded'), 'QR vereist nog een aparte code'
+assert s['own'].get('tileType') and s['own'].get('orangeMapPlane'), 'Eigen vlucht mist toestelregel of oranje vliegtuig'
 assert s['keyboard']['reachable']==s['keyboard']['nodeCount']
