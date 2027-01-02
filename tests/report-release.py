@@ -80,3 +80,6 @@ for key in ['tvOwn','tvNormal','nestOwn','nestNormal']:
 assert all(s['landscape'][k]['stableTypeRow'] for k in ['tvOwn','tvNormal','nestOwn','nestNormal']), 'Missing airline name moves the aircraft-type row'
 
 assert s['initialView']=='map', 'Existing map must remain the default on a fresh display'
+
+pos=s['tvViewPosition']
+assert pos['inFinalTile'] and not pos['clipped'] and abs(pos['right']-pos['rowRight'])<=1 and abs(pos['bottom']-pos['rowBottom'])<=1 and pos['top']>pos['rowTop'], 'TV view buttons must occupy the lower half of the final footer tile'
