@@ -33,3 +33,6 @@ assert strip['qrFirst'] and strip['ownBeforeNearby'] and strip['qrClear'], 'QR/p
 assert not set(strip['pinnedLabels']) & set(strip['nearbyLabels']), 'Pinned flight duplicated in rotating tiles'
 assert s['nest']['qrFirst'] and s['nest']['qrRight']<=s['nest']['ownLeft']+1, 'Nest QR is not fixed left of pinned flights'
 assert s['nest']['mainTop']<60, 'Nest left panel still starts too low'
+
+for geometry in [strip,s['nest']]:
+    assert abs(geometry['qrHeight']-geometry['rowHeight'])<=1 and abs(geometry['qrWidth']-geometry['qrHeight'])<=1, 'QR must be square and match the flight row height'

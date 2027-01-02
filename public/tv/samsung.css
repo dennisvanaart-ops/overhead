@@ -160,3 +160,8 @@ button.near em { order:4 }
 .nest-display button.near.own { width:25vw;min-width:25vw;flex-basis:25vw }
 
 .nest-display .airport strong.unknown-airport { font-size:2.4vw }
+
+/* The QR occupies one square tile, exactly as high as the flight row. */
+.footer-row #nearby { margin-top:0 }
+.footer-row > #qr, .nest-display .footer-row > #qr { position:relative;height:auto;align-self:stretch;min-height:0 }
+.footer-row > #qr img { position:absolute;top:.4vh;left:.4vh;width:calc(100% - .8vh);height:calc(100% - .8vh) }

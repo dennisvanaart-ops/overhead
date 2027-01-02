@@ -133,8 +133,10 @@ function ownPoll(){clearTimeout(ownTimer);if(!$('own')||suspended||document.hidd
  fetch('/api/own-flights?tv='+tvId,{cache:'no-store'}).then(function(res){if(res.status===401){ownState='locked';return {flights:[]}}if(!res.ok)throw Error('HTTP '+res.status);ownState='on';return res.json()}).then(function(p){own=Array.isArray(p.flights)?p.flights:[];ownById={};own.forEach(function(o){ownById[o.id]=o});selection();render()}).catch(function(){}).then(function(){if(!suspended&&!document.hidden)ownTimer=setTimeout(ownPoll,ownState==='locked'?15000:30000)});
 }
 function toggleQr(open){qrOpen=open;$('qr-large').hidden=!open;clearTimeout(qrTimer);if(open)qrTimer=setTimeout(function(){toggleQr(false)},60000)}
+function fitQr(){var qr=$('qr');if(!qr||qr.hidden||!qr.parentNode.classList.contains('footer-row'))return;for(var i=0;i<4;i++){var size=Math.ceil(qr.parentNode.getBoundingClientRect().height);if(Math.abs(qr.getBoundingClientRect().width-size)<1)break;qr.style.width=size+'px';qr.style.flexBasis=size+'px'}}
+window.addEventListener('resize',fitQr);
 function render(){
- hide('overview',userMode==='auto'||userMode==='overview');document.body.setAttribute('data-selection-mode',userMode);showStatus();renderCard();['dep','arr'].forEach(function(k){var n=$(k);if(n)n.classList.toggle('unknown-airport',n.textContent.length>4)});renderOwnMap();renderNearby();renderOwn();renderMap();
+ hide('overview',userMode==='auto'||userMode==='overview');document.body.setAttribute('data-selection-mode',userMode);showStatus();renderCard();['dep','arr'].forEach(function(k){var n=$(k);if(n)n.classList.toggle('unknown-airport',n.textContent.length>4)});renderOwnMap();renderNearby();renderOwn();fitQr();renderMap();
 }
 function prepare(p){var rows=Array.isArray(p.mapAircraft)?p.mapAircraft:p.aircraft||[];var found=new Map();rows.forEach(function(a){if(!a||a.onGround||!id(a)||!num(a.latitude)||!num(a.longitude)||Math.abs(a.latitude)>90||Math.abs(a.longitude)>180)return;var g=geo(a.latitude,a.longitude);// Keep aircraft outside the cropped map selectable in the Samsung list.
  if(rangeKm ? g.d>rangeKm : (g.x<8||g.x>MAP_W-8||g.y<MAP_MIN_Y+8||g.y>MAP_MAX_Y-8))return;
