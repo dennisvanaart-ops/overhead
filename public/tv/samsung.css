@@ -112,3 +112,34 @@ button.near em { order:4 }
 
 /* Lange plaatsnamen blijven volledig leesbaar onder de luchthavencode. */
 .airport span { white-space:normal; overflow-wrap:break-word; line-height:1.2; max-width:100% }
+
+.nest-display { padding:0 4.7vw 2.2vh }
+.nest-display header { height:15vh }
+.nest-display .head-right { padding-top:.6vh }
+.nest-display time { font-size:7.8vw;line-height:1 }
+.nest-display .range { font-size:1.75vw }
+.nest-display main { width:42vw }
+.nest-display h1 { font-size:4vw;max-width:35vw }
+.nest-display .sub { font-size:1.8vw }
+.nest-display .route { margin-top:1.5vh }
+.nest-display .airport strong { font-size:3.2vw;font-weight:600;line-height:1.1 }
+.nest-display .airport span { font-size:1.4vw }
+.nest-display .route-line { margin-top:2.8vh }
+.nest-display #aircraft .scene { height:12vw;margin-top:1vh }
+.nest-display .type-art { width:26.5vw }
+.nest-display .look strong { font-size:1.8vw }
+.nest-display .look span { font-size:1.45vw }
+.nest-display button.near { width:28% }
+.nest-display button.near strong { font-size:1.8vw }
+.nest-display button.near .near-distance,
+.nest-display button.near .tile-type,
+.nest-display button.near em { font-size:1.5vw }
+.nest-display button.more { width:16%;font-size:1.3vw }
+.nest-display .alt-km { left:3.7vw;right:auto }
+.nest-display .home-label { right:14vw }
+/* Ruimte voor een maatschappij/toestelnaam die op Nest twee regels gebruikt. */
+.nest-display .look { margin-top:.8vh }
+.nest-display .details { margin-top:.8vh;padding-top:.8vh }
+
+.nest-display.nest-all-own #nearby { display:none }
+.nest-display button.near .tile-type, .nest-display button.near em { font-size:1.5vw }
