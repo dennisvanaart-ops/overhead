@@ -18,6 +18,8 @@ for a in s.get('outerRoutes', []):
     distance = 12742 * math.asin(math.sqrt(math.sin((lat-p)/2)**2 + math.cos(p)*math.cos(lat)*math.sin((lon-q)/2)**2))
     if 50 < distance <= 125:
         examples.append(dict(callsign=a['callsign'], km=round(distance, 1), departure=a['from'], arrival=a['to'], source=a['source']))
+all_4xx = collections.Counter((r['host'],r['status']) for r in rows if r['event']=='response' and 400<=r['status']<500)
+other_4xx_text = '; '.join(f"{host}: HTTP {status} × {count}" for (host,status),count in sorted(all_4xx.items()) if host not in ('opendata.adsb.fi','adsb.im')) or 'geen'
 intervals = []
 for host in ('opendata.adsb.fi', 'adsb.im'):
     starts = sorted((r for r in rows if r['event'] == 'start' and r['host'] == host), key=lambda r:r['at'])
@@ -30,7 +32,7 @@ for key in ('initialLayout', 'normalLayout', 'finalLayout'):
 clips.extend(s.get('own', {}).get('layout', {}).get('clipped', []))
 clips = list({(c['selector'],c['text']):c for c in clips}.values())
 result = dict(execution=s.get('execution'), completeTenMinutes=t['completeTenMinutes'], measuredSeconds=t['measuredSeconds'],
-              sources=t['sources'], subLimitIntervals=intervals, outerRouteExamples=examples,
+              sources=t['sources'], allUpstream4xx=[dict(host=h,status=st,count=n) for (h,st),n in sorted(all_4xx.items())], subLimitIntervals=intervals, outerRouteExamples=examples,
               ownFlight=s['own'], keyboard=s['keyboard'], javaScriptExceptions=s['pageErrors'], consoleErrors=s['consoleErrors'],
               clippedText=clips, fixedPanelContainerIntersection=s.get('finalLayout',{}).get('overlaps',[]),
               readyToMerge=False, appSourceUnchanged=True,
@@ -61,7 +63,8 @@ De adsb.fi-meting bevat eenmaal 1,999 s in plaats van minimaal 2 s. Dit is een a
 1 ms in een millisecondeklok. De proef kan niet onderscheiden of het meetresolutie of
 werkelijke scheduler-/starttijdafwijking is. De tolerantie is niet verruimd en de limieten
 zijn niet aangepast. Voorstel: dit met een monotone, fijnere tijdmeting verduidelijken vóór
-wijzigingen aan de wachtroutine. adsb.im voldoet aan minimaal 35 s. Geen upstream HTTP 4xx.
+wijzigingen aan de wachtroutine. adsb.im voldoet aan minimaal 35 s. Geen HTTP 4xx bij adsb.fi of adsb.im.
+Overige geregistreerde upstream HTTP 4xx: {other_4xx_text}.
 
 Na circa twee minuten hadden {len(examples)} zichtbare vluchten buiten 50 km binnen 125 km
 vertrek en aankomst via de echte bron, bijvoorbeeld:
