@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 
-VERSION='1.4.9'
+VERSION='1.4.10'
 
 def build_html(source_dir):
     root=Path(source_dir)
@@ -27,7 +27,7 @@ def build_html(source_dir):
     js=js.replace("'/api/own-flights", "location.pathname+'/api/own-flights")
     js=js.replace("per=Math.max(1,(Number(container.getAttribute('data-per'))||5)-own.length)", "per=Math.max(1,(Number(container.getAttribute('data-per'))||3)-own.length)")
     js=js.replace("var box=$('own');if(!box)return;", "var box=$('own');if(!box)return;document.body.classList.toggle('nest-all-own',own.length>=3);")
-    heartbeat="""(function(){function beat(){if(document.hidden)return;var a=document.getElementById('aircraft'),m=document.getElementById('type-art'),f=document.querySelector('footer'),r=document.getElementById('registration');fetch(location.pathname+'/heartbeat?viewport='+innerWidth+'x'+innerHeight+'&rendered='+Number(!a.hidden)+'&model='+encodeURIComponent((m.dataset.aircraftCode||m.dataset.model||'GEN').split('#')[0])+'&tiles='+Array.from(document.querySelectorAll('button.near:not(.more)')).filter(function(b){return b.getClientRects().length}).length+'&clip='+Number(r.getBoundingClientRect().bottom>f.getBoundingClientRect().top),{cache:'no-store'}).catch(function(){});}setInterval(beat,10000);beat();}());"""
+    heartbeat="""(function(){function beat(){if(document.hidden)return;var a=document.getElementById('aircraft'),m=document.getElementById('type-art'),f=document.querySelector('footer'),r=document.getElementById('registration');if(!a.classList.contains('own'))r=document.getElementById('dist-km');fetch(location.pathname+'/heartbeat?viewport='+innerWidth+'x'+innerHeight+'&rendered='+Number(!a.hidden)+'&model='+encodeURIComponent((m.dataset.aircraftCode||m.dataset.model||'GEN').split('#')[0])+'&tiles='+Array.from(document.querySelectorAll('button.near:not(.more)')).filter(function(b){return b.getClientRects().length}).length+'&clip='+Number(r.getBoundingClientRect().bottom>f.getBoundingClientRect().top),{cache:'no-store'}).catch(function(){});}setInterval(beat,10000);beat();}());"""
     scripts=''.join('<script>'+s.replace('</script','<\\/script')+'</script>' for s in [(root/'catalog.js').read_text(),js,heartbeat])
     return html.replace('</body>',scripts+'</body>')
 
@@ -69,7 +69,7 @@ HANDLER='''def fixed_view_request(handler, parsed, base):
         if query.get('rendered',['0'])[0]=='1' and not getattr(srv,'fixed_render_reported',False) and re.fullmatch(r'\\d{2,5}x\\d{2,5}',viewport) and re.fullmatch(r'[A-Z0-9_]{1,24}',model):
             srv.fixed_render_reported=True
             print('Vaste Overhead-weergave getekend door Keuken; viewport='+viewport+'; model='+model+'; tegels='+query.get('tiles',[''])[0][:2]+'; clip='+query.get('clip',[''])[0][:1],flush=True)
-        status=200;data={'ok':True,'viewVersion':'1.4.9'}
+        status=200;data={'ok':True,'viewVersion':'1.4.10'}
     else:
         view=getattr(srv,'web_view',{}) or {}
         snapshot=view.get('_tv_snapshot') or {}

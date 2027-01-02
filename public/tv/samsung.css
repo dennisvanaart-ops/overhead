@@ -206,3 +206,15 @@ button.near:not(.more) { grid-template-columns:minmax(max-content,1fr) auto }
 .nest-display #aircraft:not(.own) .alt-km,
 .nest-display #aircraft:not(.own) .dist-km { top:8.8vw;bottom:auto;line-height:1.25;background:var(--bg);padding:0 .25vw }
 .nest-display #aircraft:not(.own) .home-label { top:9.4vw;bottom:auto;right:0;line-height:1.25 }
+
+/* Nest: use the former dimensions area for clear height and distance values. */
+.nest-display #aircraft:not(.own) .details { display:none }
+.nest-display #aircraft:not(.own) .scene { height:18vw }
+.nest-display #aircraft:not(.own) .alt-km,
+.nest-display #aircraft:not(.own) .dist-km { top:12vw;font-size:2.3vw }
+.nest-display #aircraft:not(.own) .alt-km::before,
+.nest-display #aircraft:not(.own) .dist-km::before { display:block;font-size:1.8vw;font-weight:400;line-height:1.25;color:var(--muted) }
+.nest-display #aircraft:not(.own) .alt-km::before { content:'Hoogte' }
+.nest-display #aircraft:not(.own) .dist-km::before { content:'Afstand' }
+.nest-display #aircraft:not(.own) .dist-km { left:17vw }
+.nest-display #aircraft:not(.own) .home-label { top:14.7vw }
