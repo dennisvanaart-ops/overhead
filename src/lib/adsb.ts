@@ -483,10 +483,32 @@ const POSITION_PROVIDERS = {
   // only when the independent primary provider is unavailable.
   "adsb.lol": { base: "https://api.adsb.lol/v2", home: "https://www.adsb.lol/", intervalMs: 200_000 },
 } as const;
-const positionState: Record<PositionSource, { nextAt: number; backoffUntil: number }> = {
+const positionState: Record<PositionSource, { nextAt: number; backoffUntil: number; pending?: boolean }> = {
   "adsb.fi": { nextAt: 0, backoffUntil: 0 },
   "adsb.lol": { nextAt: 0, backoffUntil: 0 },
 };
+// Use a monotone clock and recheck after every timer wakeup. A request may
+// start only after the previous response plus the unchanged provider interval.
+// This also prevents fetch setup time from shortening the on-wire interval.
+async function takePositionSlot(source: PositionSource, maxWait: number): Promise<boolean> {
+  const state = positionState[source], started = performance.now();
+  while (true) {
+    if (state.pending || state.backoffUntil > Date.now()) return false;
+    const now = performance.now(), wait = Math.max(0, state.nextAt - now);
+    if (wait > 0 && now - started + wait > maxWait) return false;
+    if (wait > 0) {
+      await new Promise(resolve => setTimeout(resolve, Math.ceil(wait)));
+      continue;
+    }
+    state.pending = true;
+    return true;
+  }
+}
+function releasePositionSlot(source: PositionSource): void {
+  const state = positionState[source];
+  state.nextAt = performance.now() + POSITION_PROVIDERS[source].intervalMs;
+  state.pending = false;
+}
 const POSITION_CACHE_MS = 15_000;
 const positionCache = new Map<string, { snapshot: NearbySnapshot; expires: number }>();
 const positionInFlight = new Map<string, Promise<NearbySnapshot>>();
@@ -524,12 +546,8 @@ async function requestPositions(source: PositionSource, lat: number, lon: number
   const config = POSITION_PROVIDERS[source], state = positionState[source];
   const now = Date.now();
   if (state.backoffUntil > now) throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
-  const wait = Math.max(0, state.nextAt - now);
-  // Never queue a large burst or use the emergency source to defeat its quota.
-  if (wait > (source === "adsb.fi" ? 3000 : 0)) throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
-  state.nextAt = now + wait + config.intervalMs;
-  if (wait) await new Promise(resolve => setTimeout(resolve, wait));
-  if (state.backoffUntil > Date.now()) throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
+  // Keep the existing maximum queue waits and provider quotas.
+  if (!await takePositionSlot(source, source === "adsb.fi" ? 3000 : 0)) throw new AdsbError("RATE_LIMIT", ERROR_MESSAGES.RATE_LIMIT);
 
   const nm = Math.min(250, Math.ceil(radiusKm * KM_TO_NM));
   const url = `${config.base}/lat/${lat.toFixed(4)}/lon/${lon.toFixed(4)}/dist/${nm}`;
@@ -545,6 +563,8 @@ async function requestPositions(source: PositionSource, lat: number, lon: number
     state.backoffUntil = Date.now() + 30_000;
     console.warn(`[${source}] Positiebron niet bereikbaar`);
     throw new AdsbError(error instanceof DOMException && error.name === "TimeoutError" ? "TIMEOUT" : "NETWORK", ERROR_MESSAGES.NETWORK);
+  } finally {
+    releasePositionSlot(source);
   }
   if (response.status === 429 || response.status === 403) {
     state.backoffUntil = Date.now() + providerRetryMs(response, source === "adsb.lol" ? 24 * 60 * 60_000 : (response.status === 403 ? 24 * 60 * 60_000 : 60_000));
@@ -648,6 +668,100 @@ export function prepareNearbyRoutes(snapshot: NearbySnapshot, lat: number, lon: 
   // periods relax to at most 45s, so unexpected new transponders are still found.
   const nextPollSeconds = local.length ? 15 : Math.max(15, Math.min(45, Math.floor(eta / 2 / 5) * 5));
   return { local: local.map(x=>x.a), approaching: approaching.slice(0,12).map(x=>x.a), nextPollSeconds };
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// Single-flight lookups for "Eigen vlucht"
+// ────────────────────────────────────────────────────────────────────────────
+
+export type TrackedLookup = { kind: "callsign" | "registration"; value: string };
+export type TrackedResult =
+  | { status: "found"; aircraft: Aircraft; ageSeconds: number }
+  | { status: "none" }
+  | { status: "busy" };
+
+let trackedBackoffUntil = 0;
+
+/** One aircraft by callsign or registration, anywhere adsb.fi has coverage.
+ * Shares the adsb.fi request slot with the radar and steps aside when the
+ * radar is waiting, so this never adds a burst at the source. */
+export async function fetchTrackedAircraft(lookup: TrackedLookup): Promise<TrackedResult> {
+  const value = lookup.value.trim().toUpperCase();
+  if (!/^[A-Z0-9-]{2,12}$/.test(value)) return { status: "none" };
+  const state = positionState["adsb.fi"], config = POSITION_PROVIDERS["adsb.fi"];
+  const now = Date.now();
+  if (state.backoffUntil > now || trackedBackoffUntil > now) return { status: "busy" };
+  if (!await takePositionSlot("adsb.fi", 1000)) return { status: "busy" };
+  let response: Response;
+  try {
+    response = await fetch(`https://opendata.adsb.fi/api/v2/${lookup.kind}/${encodeURIComponent(value)}`, {
+      headers: { Accept: "application/json", "User-Agent": "Overhead/1.3 (+https://github.com/dennisvanaart-ops/overhead)" },
+      signal: AbortSignal.timeout(6000),
+      cache: "no-store",
+      redirect: "error",
+    });
+  } catch {
+    trackedBackoffUntil = Date.now() + 60_000;
+    return { status: "busy" };
+  } finally {
+    releasePositionSlot("adsb.fi");
+  }
+  if (response.status === 429 || response.status === 403) {
+    // Same consequence as for the radar: the source asked this server to wait.
+    state.backoffUntil = Date.now() + providerRetryMs(response, response.status === 403 ? 24 * 60 * 60_000 : 60_000);
+    return { status: "busy" };
+  }
+  if (!response.ok) {
+    // adsb.fi counts 4xx answers toward a temporary restriction; do not repeat them.
+    trackedBackoffUntil = Date.now() + 15 * 60_000;
+    console.warn(`[adsb.fi] Vluchtopvraging HTTP ${response.status}`);
+    return { status: "busy" };
+  }
+  let data: unknown;
+  try { data = await response.json(); } catch { return { status: "none" }; }
+  const rows = (data as AdsbResponse | null)?.ac;
+  if (!Array.isArray(rows)) return { status: "none" };
+  let best: AdsbAc | null = null;
+  for (const ac of rows) {
+    if (!ac || typeof ac.hex !== "string" || !/^~?[0-9a-f]{6}$/i.test(ac.hex) || !validPosition(ac.lat, ac.lon)) continue;
+    const age = typeof ac.seen_pos === "number" && ac.seen_pos >= 0 ? ac.seen_pos : 0;
+    if (age > 600) continue;
+    if (!best || age < (best.seen_pos ?? 0)) best = ac;
+  }
+  if (!best) return { status: "none" };
+  return { status: "found", aircraft: normalise(best), ageSeconds: Math.round(best.seen_pos ?? 0) };
+}
+
+/** Scheduled route for a callsign the user named, without a position to test
+ * it against. Same directory, same rate limit as the radar fallback. */
+export async function fetchScheduledRoute(callsign: string): Promise<RouteResult> {
+  const key = callsignKey(callsign);
+  if (!/^[A-Z]{3}[0-9][A-Z0-9]{0,5}$/.test(key) || Date.now() < fallbackBackoffUntil) return unknownRoute();
+  fallbackRequests = fallbackRequests.filter(t => Date.now() - t < 60_000);
+  if (fallbackRequests.length >= 10) return unknownRoute();
+  fallbackRequests.push(Date.now());
+  try {
+    const res = await fetch(`https://api.adsbdb.com/v0/callsign/${encodeURIComponent(key)}`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(3_500),
+      cache: "no-store",
+      redirect: "error",
+    });
+    if (res.status === 429 || res.status === 403) fallbackBackoffUntil = Date.now() + retryWait(res, 5 * 60_000);
+    if (!res.ok) return unknownRoute();
+    const route = ((await res.json()) as { response?: { flightroute?: DirectoryRoute } } | null)?.response?.flightroute;
+    if (!route || route.midpoint || !route.origin || !route.destination) return unknownRoute();
+    const a = route.origin, b = route.destination;
+    const matched = pair(`${airportCode(a.icao_code) ?? airportCode(a.iata_code) ?? ""}-${airportCode(b.icao_code) ?? airportCode(b.iata_code) ?? ""}`, "adsbdb");
+    if (!matched.departureAirport || !validPosition(a.latitude, a.longitude) || !validPosition(b.latitude, b.longitude)) return matched;
+    return {
+      ...matched,
+      departureCoordinates: { latitude: a.latitude!, longitude: a.longitude! },
+      arrivalCoordinates: { latitude: b.latitude!, longitude: b.longitude! },
+    };
+  } catch {
+    return unknownRoute();
+  }
 }
 
 // Preserve the original exported helper for any existing server clients.

@@ -14,3 +14,10 @@ button.more{background:rgba(227,240,249,.9)}
 .air-marker{pointer-events:visiblePainted}
 .air-marker[data-map-covered="true"],.air-marker[data-map-covered="true"] *{pointer-events:none!important}
 .airport-marker circle{fill:#fff;stroke:var(--ink);stroke-width:1.8}.airport-marker path{stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}.airport-marker text{font-size:10.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#e5ecef;stroke-width:2.8px;stroke-linejoin:round}
+
+/* Eigen vlucht: QR in the header, dark tiles in the footer, status under the airline. */
+.footer-row{display:flex;gap:1vw;flex:1;min-height:0}#own{display:flex;gap:1vw;flex:none}#own:empty{display:none}#nearby{flex:1;min-width:0}
+button.near.own{flex:0 0 15.5vw;background:var(--ink);border-color:var(--ink);color:#fff}button.near.own span{color:#b9d0e3}button.near.own.active{box-shadow:0 0 0 .3vw var(--accent)}
+#own-status{font-size:1.4vw;font-weight:600;color:var(--ink);margin:.7vh 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qr{display:flex;align-items:center;gap:.7vw;height:8vh;padding:.5vh .6vw;border:1px solid var(--line);border-radius:.8vw;background:rgba(255,255,255,.9);color:var(--ink);font:inherit;font-size:1.1vw;font-weight:700;text-align:left;line-height:1.15;cursor:pointer;pointer-events:auto}#qr img{height:100%;width:auto;display:block}
+#qr-large{position:fixed;top:0;right:0;bottom:0;left:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(16,43,69,.72)}#qr-large>div{background:#fff;border-radius:1.6vw;padding:3vh 3vw;text-align:center;max-width:44vw}#qr-large img{width:46vh;height:46vh;display:block;margin:0 auto}#qr-large p{font-size:2vw;color:var(--ink);font-weight:600;margin:2vh 0 0}

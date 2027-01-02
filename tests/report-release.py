@@ -1,0 +1,27 @@
+from pathlib import Path
+import json, html
+out=Path('coverage/live-tv')
+s=json.loads((out/'browser-status.json').read_text())
+t=json.loads((out/'traffic-report.json').read_text())
+clips=[]
+for key in ['initialLayout','normalLayout','finalLayout']:
+    clips.extend(s.get(key,{}).get('clipped',[]))
+clips.extend(s.get('own',{}).get('layout',{}).get('clipped',[]))
+result={'execution':s['execution'],'traffic':t,'clipped':clips,'keyboard':s['keyboard'],'ownFlight':s['own'],'pageErrors':s['pageErrors'],'consoleErrors':s['consoleErrors'],'qrAccess':s.get('qrAccess'),'native':s.get('native'),'nest':s.get('nest')}
+(out/'release-review.json').write_text(json.dumps(result,indent=2))
+(out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Overhead herstel</title><h1>Overhead herstel — echte bronnen</h1><a href="release-review.json">Meetgegevens</a>'+''.join('<h2>'+html.escape(p.name)+'</h2><img style="width:100%" src="'+p.name+'">' for p in sorted(out.glob('*.png'))))
+print(json.dumps({'clipped':clips,'traffic':t,'keyboard':s['keyboard'],'ownFlightProven':s['own'].get('tested'),'pageErrors':s['pageErrors']},indent=2))
+assert t['measuredSeconds']>=t['requiredSeconds']
+assert all(x['spacingPassed'] for x in t['sources'].values()), 'Strikte bronlimiet niet gehaald; stop uitrol'
+assert not s['pageErrors']
+assert s['native']['ownCardVisible'] and s['native']['qrVisible'], 'Native TV-bundel kon eigen vlucht of QR niet laden'
+assert s['qrAccess']=={'withoutScreen':401,'unknownScreen':401}, 'Aanvragen zonder schermtoegang moeten geweigerd blijven'
+assert not clips, 'Tekst afgekapt; stop uitrol'
+assert s['nest']['width']==1024 and s['nest']['height']==600 and s['nest']['footerBottom']<=600, 'Nest viewport of footer klopt niet'
+assert s['nest']['ownTileWidth']>=256, 'Eigen-vluchttegel is te smal voor drie leesbare regels'
+assert s['nest']['clock']>=79 and s['nest']['tiles']==3, 'Nest mist grote klok of drie tegels'
+assert s['nest']['infoBottom']<s['nest']['footerTop'] and not s['nest']['layout']['clipped'], 'Nest-inhoud overlapt of is afgekapt'
+assert s['own'].get('tested') and s['own'].get('mapVisible')
+assert s['own'].get('noOwnerCodeNeeded'), 'QR vereist nog een aparte code'
+assert s['own'].get('tileType') and s['own'].get('orangeMapPlane'), 'Eigen vlucht mist toestelregel of oranje vliegtuig'
+assert s['keyboard']['reachable']==s['keyboard']['nodeCount']
