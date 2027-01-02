@@ -68,3 +68,6 @@ body.nest-display[data-view="landscape"] #landscape-metrics:not([hidden]) { left
 .nest-display #landscape-metrics span { font-size:1.8vw }
 .nest-display #landscape-metrics strong { font-size:2.7vw }
 body.nest-display[data-view="landscape"] #landscape-arrival:not([hidden]) { left:4.7vw;top:61vh;font-size:1.6vw }
+
+/* Keep the TV choice in the same upper-left position in both views. */
+body:not(.nest-display)[data-view="map"] #view-switch { position:fixed;left:4.2vw;top:3vh }

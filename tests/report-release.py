@@ -80,3 +80,8 @@ for key in ['tvOwn','tvNormal','nestOwn','nestNormal']:
 assert all(s['landscape'][k]['stableTypeRow'] for k in ['tvOwn','tvNormal','nestOwn','nestNormal']), 'Missing airline name moves the aircraft-type row'
 
 assert s['initialView']=='map', 'Existing map must remain the default on a fresh display'
+
+for key in ['tvOwn','tvNormal','nestOwn','nestNormal']:
+    scene=s['landscape'][key]
+    if scene['badgeVisible']:
+        assert scene['badgeGap']>=12, 'Landscape logo must have clear space after the actual flight number: '+key
