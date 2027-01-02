@@ -1,7 +1,7 @@
 name: Overhead gerichte afronding op eigen Mac
 on:
   push:
-    branches: [codex/nest-hoogte-afstand-zonder-afmetingen]
+    branches: [codex/overhead-logo-zichtbaarheid]
     paths: ['tests/**', 'public/tv/**', 'src/**', 'scripts/**', 'tizen-tv/**', 'next.config.ts', '.github/workflows/local-step1.yml']
 permissions:
   contents: read

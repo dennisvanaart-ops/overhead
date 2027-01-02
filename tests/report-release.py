@@ -55,3 +55,11 @@ for a,b in [('height','distance'),('distance','home')]:
 
 assert s['nest']['normalDetailsHidden'], 'Nest still shows aircraft dimensions'
 assert 'Hoogte' in band['labelHeight'] and 'Afstand' in band['labelDistance'], 'Nest measurement labels missing'
+
+logos={x['prefix']:x for x in s['logoChecks']}
+for prefix in ['KLM','KLC','RYR','DLH','SAS','FIN']:
+    assert logos[prefix]['visible'] and logos[prefix]['loaded'] and logos[prefix]['width']>=50 and logos[prefix]['height']>=50, 'Airline logo missing or too small: '+prefix
+assert logos['KLC']['hasLogo'] and not logos['KLC']['name'], 'Missing operator-name regression no longer exercised'
+for prefix in ['DLH','SAS','FIN']:
+    assert logos[prefix]['light'] and logos[prefix]['background']=='rgb(237, 241, 243)', 'Dark logo lacks its contrasting background: '+prefix
+assert not logos['RYR']['light'], 'Bright Ryanair logo unnecessarily changed'
