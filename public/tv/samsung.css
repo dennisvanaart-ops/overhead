@@ -157,7 +157,7 @@ button.near em { order:4 }
 .nest-display .airport strong { font-size:4vw }
 .nest-display .route-line { margin-top:3.3vh }
 .nest-display .footer-row > #qr { width:7vh;height:7vh;flex-basis:7vh;margin-right:1vw }
-.nest-display button.near.own { width:25vw;min-width:25vw;flex-basis:25vw }
+.nest-display #own button.near.own { width:25vw;min-width:25vw;flex-basis:25vw }
 
 .nest-display .airport strong.unknown-airport { font-size:2.4vw }
 

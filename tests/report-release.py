@@ -36,3 +36,6 @@ assert s['nest']['mainTop']<60, 'Nest left panel still starts too low'
 
 for geometry in [strip,s['nest']]:
     assert abs(geometry['qrHeight']-geometry['rowHeight'])<=1 and abs(geometry['qrWidth']-geometry['qrHeight'])<=1, 'QR must be square and match the flight row height'
+
+stress=s['nest']['threePinGeometry']
+assert stress['right']<=stress['rowRight']+1 and abs(stress['qrHeight']-stress['rowHeight'])<=1 and abs(stress['qrWidth']-stress['qrHeight'])<=1, 'Three pinned tiles and full-height QR do not fit Nest'
