@@ -55,7 +55,7 @@ function markerExposed(g){
  return !['header','.info','footer'].some(function(sel){var box=document.querySelector(sel).getBoundingClientRect();return point.x+margin>=box.left&&point.x-margin<=box.right&&point.y+margin>=box.top&&point.y-margin<=box.bottom});
 }
 function renderMap(){
- var parent=$('planes'),used=[{x:CX-42,y:CY-9,w:84,h:33},{x:CX-10,y:CY-R-18,w:20,h:18},{x:CX,y:CY+R-20,w:42,h:22},{x:CX,y:CY+R/2-20,w:42,h:22}].concat(airportBoxes);
+ var parent=$('planes'),used=[{x:CX-42,y:CY-9,w:84,h:33}].concat(airportBoxes);
  var ordered=flights.slice().sort(function(a,b){return (id(a)===selected?-1:id(b)===selected?1:a.geo.d-b.geo.d)});
  ordered.forEach(function(a){used.push({x:a.geo.x-8,y:a.geo.y-8,w:16,h:16})});
  function overlap(b){return used.some(function(q){return !(b.x+b.w<q.x||q.x+q.w<b.x||b.y+b.h<q.y||q.y+q.h<b.y)})}
