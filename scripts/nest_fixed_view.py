@@ -25,7 +25,7 @@ def build_html(source_dir):
     if not api:raise ValueError('Unrecognized public TV API declaration')
     js=js[:api.start()]+"var api=location.pathname+"+json.dumps(api[1])+"+'&viewport='+innerWidth+'x'+innerHeight"+js[api.end():]
     js=js.replace("'/api/own-flights", "location.pathname+'/api/own-flights")
-    js=js.replace("per=Math.max(3,(Number(container.getAttribute('data-per'))||5)-Math.max(0,own.length-1))", "per=Math.max(1,(Number(container.getAttribute('data-per'))||3)-own.length)")
+    js=js.replace("per=Math.max(1,(Number(container.getAttribute('data-per'))||5)-own.length)", "per=Math.max(1,(Number(container.getAttribute('data-per'))||3)-own.length)")
     js=js.replace("var box=$('own');if(!box)return;", "var box=$('own');if(!box)return;document.body.classList.toggle('nest-all-own',own.length>=3);")
     heartbeat="""(function(){function beat(){if(document.hidden)return;var a=document.getElementById('aircraft'),m=document.getElementById('type-art'),f=document.querySelector('footer'),r=document.getElementById('registration');fetch(location.pathname+'/heartbeat?viewport='+innerWidth+'x'+innerHeight+'&rendered='+Number(!a.hidden)+'&model='+encodeURIComponent((m.dataset.aircraftCode||m.dataset.model||'GEN').split('#')[0])+'&tiles='+Array.from(document.querySelectorAll('button.near:not(.more)')).filter(function(b){return b.getClientRects().length}).length+'&clip='+Number(r.getBoundingClientRect().bottom>f.getBoundingClientRect().top),{cache:'no-store'}).catch(function(){});}setInterval(beat,10000);beat();}());"""
     scripts=''.join('<script>'+s.replace('</script','<\\/script')+'</script>' for s in [(root/'catalog.js').read_text(),js,heartbeat])

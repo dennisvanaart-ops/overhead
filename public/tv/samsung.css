@@ -197,3 +197,5 @@ button.near:not(.more) > em { grid-column:1 / -1;grid-row:3;margin:0;line-height
 #aircraft.own #eta-cell[hidden] { display:block!important;visibility:hidden }
 .nest-display main { margin-top:-11vh }
 .nest-display #aircraft .route { height:8.9vw;min-height:8.9vw;margin-top:4.5vh }
+
+button.near:not(.more) { grid-template-columns:minmax(max-content,1fr) auto }
