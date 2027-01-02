@@ -1,0 +1,28 @@
+name: Overhead stap 1 op eigen Mac
+on:
+  push:
+    branches: [codex/tv-live-step1-20270102]
+    paths: ['tests/**', '.github/workflows/local-step1.yml']
+permissions:
+  contents: read
+concurrency:
+  group: overhead-local-step1
+  cancel-in-progress: false
+jobs:
+  local:
+    runs-on: [self-hosted, macOS, overhead-xcode]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Echte bronnen, toetsen en tien minuten verkeer
+        run: bash tests/run-live-tv-step1.sh
+      - name: Bewaar uitsluitend het geschoonde verslag
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: overhead-stap1-mac
+          path: coverage/live-tv/
+          if-no-files-found: warn
+          retention-days: 7
