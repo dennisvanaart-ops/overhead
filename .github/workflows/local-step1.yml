@@ -5,6 +5,7 @@ on:
     paths: ['tests/**', '.github/workflows/local-step1.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: overhead-local-step1
   cancel-in-progress: false
@@ -15,9 +16,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - name: Echte bronnen, toetsen en tien minuten verkeer
+        if: ${{ !startsWith(github.event.head_commit.message, 'report:') }}
         run: bash tests/run-live-tv-step1.sh
+      - name: Haal de voltooide echte proef op voor het verslag
+        if: startsWith(github.event.head_commit.message, 'report:')
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53276200883
+          name: overhead-stap1-mac
+          path: coverage/live-tv/
+      - name: Beoordeel opgeslagen metingen op de eigen Mac
+        if: always()
+        run: |
+          test "$(id -un)" = filterlabrunner
+          test "$RUNNER_NAME" = overhead-mac-xcode273
+          git diff --exit-code e5527110fa6b853cfe1b2ed4c6856b7a6225cddb HEAD -- src public tizen-tv
+          python3 tests/report-live-tv-step1.py
       - name: Bewaar uitsluitend het geschoonde verslag
         if: always()
         uses: actions/upload-artifact@v4
