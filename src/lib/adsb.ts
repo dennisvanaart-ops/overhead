@@ -135,6 +135,8 @@ export interface RouteResult {
 
 type RouteCacheEntry = { result: RouteResult; expires: number };
 type RoutePlane = { callsign: string; lat: number; lng: number; icao?: string };
+// 0 = inside the priority circle or about to enter it, 1 = elsewhere on the map.
+type RoutePriority = 0 | 1;
 
 // ADSB.im requires a contactable User-Agent, non-commercial use, HTTP,
 // and collecting callsigns for at least 30 seconds before a routeset POST.
@@ -142,12 +144,15 @@ type RoutePlane = { callsign: string; lat: number; lng: number; icao?: string };
 const ROUTE_URL = "http://adsb.im/api/0/routeset";
 const ROUTE_AGENT = "Overhead/1.1 (+https://github.com/dennisvanaart-ops/overhead)";
 const ROUTE_WINDOW_MS = 35_000;
-const ROUTE_TTL_MS = 5 * 60_000;
+// A route belongs to one flight; 15 minutes keeps the wider map from asking
+// for the same callsign again while the aircraft is still in view.
+const ROUTE_TTL_MS = 15 * 60_000;
 const UNKNOWN_TTL_MS = 2 * 60_000;
 const MAX_BATCH = 50;
 const primaryCache = new Map<string, RouteCacheEntry>();
 const fallbackCache = new Map<string, RouteCacheEntry>();
-const queue = new Map<string, RoutePlane & { touchedAt: number }>();
+const MAX_QUEUE = 300;
+const queue = new Map<string, RoutePlane & { touchedAt: number; priority: RoutePriority }>();
 const inBatch = new Set<string>();
 const fallbackInFlight = new Map<string, Promise<RouteResult>>();
 let batchTimer: ReturnType<typeof setTimeout> | null = null;
@@ -265,18 +270,21 @@ function scheduleBatch() {
   (batchTimer as unknown as { unref?: () => void }).unref?.();
 }
 
-function enqueueRoute(callsign: unknown, lat: number, lon: number, icao?: string) {
+function enqueueRoute(callsign: unknown, lat: number, lon: number, icao?: string, priority: RoutePriority = 0) {
   const key = callsignKey(callsign);
   if (!key || !validPosition(lat, lon) || cacheGet(primaryCache, key) || inBatch.has(key)) return;
-  if (!queue.has(key) && queue.size >= 100) {
+  if (!queue.has(key) && queue.size >= MAX_QUEUE) {
     for (const [cs, item] of queue) {
       if (Date.now() - item.touchedAt > 120_000) queue.delete(cs);
     }
-    if (queue.size >= 100) return;
+    if (queue.size >= MAX_QUEUE) return;
   }
   queue.set(key, {
     callsign: key,
     touchedAt: Date.now(),
+    // A flight that was first seen far away keeps its place in the Map; the
+    // priority moves it forward once it enters the priority circle.
+    priority: Math.min(priority, queue.get(key)?.priority ?? 1) as RoutePriority,
     lat: Math.round(lat * 10_000) / 10_000,
     lng: Math.round(lon * 10_000) / 10_000,
     ...(typeof icao === "string" && /^[0-9a-f]{6}$/i.test(icao) ? { icao: icao.toLowerCase() } : {}),
@@ -299,7 +307,9 @@ async function flushBatch() {
   }
   if (!queue.size) return;
   batchRunning = true;
-  const planes: RoutePlane[] = [...queue.values()].slice(0, MAX_BATCH).map(({ touchedAt: _touchedAt, ...plane }) => plane);
+  // Stable sort: nearby and approaching flights first, then the rest of the map.
+  const planes: RoutePlane[] = [...queue.values()].sort((a, b) => a.priority - b.priority).slice(0, MAX_BATCH)
+    .map(({ touchedAt: _touchedAt, priority: _priority, ...plane }) => plane);
   for (const plane of planes) {
     queue.delete(plane.callsign);
     inBatch.add(plane.callsign);
@@ -436,19 +446,19 @@ export async function fetchRoute(callsign: string, lat: number, lon: number): Pr
  * The existing nearby request already queues callsigns for a 35-second batch.
  * All clients share those in-process results and the directory rate limit.
  */
-export function routeForSnapshot(a: Aircraft): RouteResult {
+export function routeForSnapshot(a: Aircraft, directoryFallback = true): RouteResult {
   const key = callsignKey(a.callsign);
   if (!key || key.startsWith("LIFELN") || a.latitude == null || a.longitude == null ||
       !validPosition(a.latitude, a.longitude)) return unknownRoute();
   const primary = cacheGet(primaryCache, key);
   if (primary?.departureAirport && primary.arrivalAirport) return primary;
   const fallback = cacheGet(fallbackCache, key);
-  enqueueRoute(key, a.latitude, a.longitude, a.icao24);
+  enqueueRoute(key, a.latitude, a.longitude, a.icao24, directoryFallback ? 0 : 1);
   if (fallback?.departureAirport && fallback.arrivalAirport) return fallback;
   // Give the bulk source the first chance. Only a negative answer or provider
   // backoff permits the bounded directory fallback; never await a per-flight
   // lookup in this endpoint. lookupDirectory deduplicates and rate limits.
-  if (!fallback && (primary || batchBackoffUntil > Date.now())) {
+  if (directoryFallback && !fallback && (primary || batchBackoffUntil > Date.now())) {
     void lookupDirectory(key, a.latitude, a.longitude).catch(() => undefined);
   }
   return unknownRoute();
@@ -626,11 +636,12 @@ export function prepareNearbyRoutes(snapshot: NearbySnapshot, lat: number, lon: 
     if (eta >= 0 && eta <= 300) approaching.push({a,eta});
   }
   local.sort((a,b)=>a.d-b.d); approaching.sort((a,b)=>a.eta-b.eta);
-  // One bounded primary batch: nearby flights first, then incoming aircraft.
+  // Nearby flights first, then incoming aircraft. The rest of the snapshot
+  // follows at low priority via routeForSnapshot(a, false) in the API route.
   // Outside the radar, do not initiate individual directory fallback calls.
   for (const a of [...local.map(x=>x.a), ...approaching.map(x=>x.a)].slice(0, MAX_BATCH)) {
     if (a.callsign && !a.callsign.startsWith("LIFELN") && a.latitude != null && a.longitude != null)
-      enqueueRoute(a.callsign, a.latitude, a.longitude, a.icao24);
+      enqueueRoute(a.callsign, a.latitude, a.longitude, a.icao24, 0);
   }
   const eta = approaching[0]?.eta ?? Infinity;
   // Keep the radar at 15s while traffic is visible or imminent; in quiet

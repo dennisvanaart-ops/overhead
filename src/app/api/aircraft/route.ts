@@ -38,8 +38,8 @@ export async function GET(request: NextRequest) {
     }
     const { local, approaching, nextPollSeconds } = prepareNearbyRoutes(snapshot, latitude, longitude, radiusKm);
     // The local list keeps its original meaning and route budget.
-    const enrich = (a: Aircraft) => {
-      const route = routeForSnapshot(a);
+    const enrich = (a: Aircraft, directoryFallback = true) => {
+      const route = routeForSnapshot(a, directoryFallback);
       const dep = route.departureAirport ? resolveAirport(route.departureAirport) : null;
       const arr = route.arrivalAirport ? resolveAirport(route.arrivalAirport) : null;
       return { ...a, detail: {
@@ -53,17 +53,18 @@ export async function GET(request: NextRequest) {
         routeEstimated: Boolean(dep && arr),
       }};
     };
-    const aircraft = local.slice(0, 80).map(enrich);
+    const aircraft = local.slice(0, 80).map(a => enrich(a));
     const mapEnabled = searchParams.get("map") === "1";
     const focus = searchParams.get("focus")?.toLowerCase() || "";
     const localById = new Map(aircraft.map(a => [a.icao24, a]));
     // No second positions request: context is taken from the very same snapshot.
-    // Outside the priority circle, only a deliberate selection may trigger enrichment.
-    // Incoming flights are already queued by prepareNearbyRoutes.
+    // Every aircraft on the map gets its route from the shared batch source.
+    // Outside the priority circle the per-flight directory fallback stays
+    // reserved for a deliberate selection, so its rate limit serves nearby flights.
     const mapAircraft = mapEnabled ? snapshot.aircraft.map(a => {
       const known = localById.get(a.icao24);
       if (known) return known;
-      return /^[0-9a-f]{6}$/.test(focus) && a.icao24 === focus ? enrich(a) : a;
+      return enrich(a, /^[0-9a-f]{6}$/.test(focus) && a.icao24 === focus);
     }) : undefined;
     return NextResponse.json({ ...snapshot, aircraft, count: local.length, routeBatchVersion: 1, nextPollSeconds, prefetch: approaching.map(a=>({callsign:a.callsign,registration:a.registration,aircraftType:a.aircraftType,operator:a.operator})), ...(mapEnabled ? { mapVersion: 1, scanRadiusKm: scanRadius, mapAircraft } : {}) });
   } catch (error) {

@@ -1,14 +1,11 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overhead · Rotterdam</title><link rel="stylesheet" href="night.css?v=samsung-120"><script defer src="catalog.js"></script><script defer src="app.js?v=samsung-120"></script><link rel="stylesheet" href="samsung.css?v=120"></head>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overhead · Rotterdam</title><link rel="stylesheet" href="night.css?v=samsung-130"><script defer src="catalog.js"></script><script defer src="app.js?v=samsung-130"></script><link rel="stylesheet" href="samsung.css?v=130"></head>
 <body data-range="125"><section class="map" aria-label="Kaart met vliegtuigen rond Rotterdam"><svg id="radar" viewBox="0 12 1024 576" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs><clipPath id="frame"><rect x="0" y="12" width="1024" height="576"/></clipPath>
 <linearGradient id="reading-veil" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#08161f"/><stop offset="33%" stop-color="#08161f"/><stop offset="42%" stop-color="#08161f" stop-opacity="0"/></linearGradient></defs>
 <g clip-path="url(#frame)"><rect width="1024" height="600" fill="#0c1a26"/><image href="rotterdam-map-night.png" xlink:href="rotterdam-map-night.png" x="0" y="0" width="1024" height="600"/>
-<circle cx="837" cy="285" r="128" class="ring"/>
-<circle cx="837" cy="285" r="64" class="ring dashed"/>
-<text x="843" y="344" class="geo">25 km</text>
-<text x="837" y="139" text-anchor="middle" class="geo">N</text><g class="geo-labels" id="cities"></g>
-<text x="837" y="151" text-anchor="middle" class="geo">50 km</text><circle cx="837" cy="285" r="3.5" fill="#dbe6ec"/><text x="845" y="300" class="geo center">Rotterdam</text>
+<g class="geo-labels" id="cities"></g><g id="airports"></g>
+<circle cx="837" cy="285" r="3.5" fill="#dbe6ec"/><text x="845" y="300" class="geo center">Rotterdam</text>
 <g id="planes"></g><rect width="1024" height="600" fill="url(#reading-veil)" pointer-events="none"/>
 <text x="1015" y="458" text-anchor="end" class="credit">Kaart: © Kadaster / PDOK · Natural Earth</text></g></svg></section>
 <header><strong>OVERHEAD</strong><span class="range">Rotterdam &nbsp; · &nbsp; Radar 125 km &nbsp; · &nbsp; Voorrang binnen 50 km</span><div class="head-right"><time id="clock"></time><span id="status"><i></i>Gegevens ophalen</span></div></header>
@@ -25,12 +22,11 @@
 <svg class="lines" viewBox="0 0 300 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="0" y1="52" x2="300" y2="52" class="ground"/><line x1="128" y1="0" x2="128" y2="52" class="drop"/><line x1="292" y1="52" x2="205" y2="0" class="sight"/><line x1="128" y1="52" x2="292" y2="52" class="reach"/><circle cx="292" cy="52" r="4.5" class="home"/></svg>
 <strong class="alt-km" id="alt-km"></strong><strong class="dist-km" id="dist-km"></strong><span class="home-label">Rotterdam</span>
 </div>
-<div class="look"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="44" class="dial"/><g id="needle"><line x1="50" y1="50" x2="50" y2="13" class="needle"/><circle cx="50" cy="13" r="7" class="tip"/></g><circle cx="50" cy="50" r="4" class="hub"/></svg><div><strong id="look"></strong><span id="elevation"></span></div></div>
 <div class="details">
-<div><span>Hoogte</span><strong><span id="alt"></span> m</strong></div>
-<div><span id="direction"></span><strong id="heading"></strong></div>
+<div><span id="alt-label">Hoogte</span><strong><span id="alt"></span> m</strong></div>
+<div><span id="reg-label"></span><strong id="registration"></strong></div>
 </div>
-<p id="registration"></p><span id="distance" hidden></span>
+<span id="distance" hidden></span>
 
 </div>
 </section></main>
